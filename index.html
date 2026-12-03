@@ -3885,6 +3885,11 @@ details.c2cat>summary{min-height:56px;font-size:16px}
 /* ==== RL relay css ==== */
 .exdemo img.exanim{width:100%;height:100%;object-fit:contain;background:#fff;display:block;cursor:zoom-in}
 /* ==== /RL relay css ==== */
+/* ==== RL2 css ==== */
+.rlwrong{display:block;margin:6px auto 4px;min-height:44px;padding:0 14px;border:0;background:none;color:var(--txt);font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.lhrow.rlon{border-color:var(--bio);box-shadow:inset 0 0 0 1px var(--bio)}
+.lhrow.rlon .xi{color:var(--bio)}
+/* ==== /RL2 css ==== */
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7155,7 +7160,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.42.1';
+const APP_VERSION='3.42.2';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -9634,7 +9639,7 @@ let exTab='inst';
 function setExTab(t,exId){ exTab=t; const s=document.getElementById('exdetail-sheet'); if(s){ s.innerHTML=renderExDetail(exId); try{ hydrateDemos(); }catch(e){} } }
 function exDetailFetch(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.type==='stretch') return; const m=exMediaGet(e.name); if(m && !m.err && m.loadedDetail) return;
   const equip=e.equip||''; const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },9000);
-  fetch(exApi()+'?name='+encodeURIComponent(e.name)+(equip?'&equip='+encodeURIComponent(equip):''), ctl?{signal:ctl.signal}:{})
+  fetch(exApi()+'?name='+encodeURIComponent(e.name)+(equip?'&equip='+encodeURIComponent(equip):'')+rlPickQ(e.name), ctl?{signal:ctl.signal}:{})
     .then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to); if(d&&!d.error){ exMediaSet(e.name,{video:d.video||null,image:d.image||null,target:d.target||[],secondary:d.secondary||[],instructions:d.instructions||[],equipment:d.equipment||[],bodyParts:d.bodyParts||[],loadedDetail:1});
       const sh=document.getElementById('exdetail'); if(sh&&sh.classList.contains('open')){ const s=document.getElementById('exdetail-sheet'); if(s){ s.innerHTML=renderExDetail(exId); try{ hydrateDemos(); }catch(e){} } } } }).catch(()=>{ clearTimeout(to); }); }
 function exDetailTabs(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.type==='stretch') return exMuscleLine(exId); const m=exMediaGet(e.name)||{};
@@ -9657,10 +9662,10 @@ function renderExDetail(exId){ const e=exById(exId); if(!e) return ''; const U=w
   const sets=(store.workouts||[]).filter(w=>w.exId===exId&&w.w!=null&&w.reps!=null);
   const dur=(store.workouts||[]).filter(w=>w.exId===exId&&w.dur!=null);
   const hd=`<div class="sheet-hd" style="display:flex;align-items:center;justify-content:space-between"><div class="exdh"><div class="v3k">◇ ${esc(String((e.muscle||'').split(/[\/,·]/)[0]).toUpperCase())} · ${esc(String(e.equip||'').toUpperCase())}</div><h2>${esc(e.name)}</h2></div><button onclick="closeExDetail()" class="ash-x" style="flex-shrink:0" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>`;
-  if(!sets.length&&!dur.length){ return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}<div class="desc">No sets logged yet. Log this lift in Train and your history, records and charts show up here.</div><a class="formvid" href="${demoLink(e.name)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Watch a proper-form video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>`; }
+  if(!sets.length&&!dur.length){ return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}<div class="desc">No sets logged yet. Log this lift in Train and your history, records and charts show up here.</div></div>`; }
   if(dur.length&&!sets.length){ const tot=dur.reduce((a,w)=>a+(+w.dur||0),0); const last=dur[dur.length-1];
     return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}<div class="jtiles"><div class="jtile"><div class="v">${dur.length}</div><div class="l">sessions</div></div><div class="jtile"><div class="v">${tot}</div><div class="l">total min</div></div><div class="jtile"><div class="v">${Math.round(tot/dur.length)}</div><div class="l">avg min</div></div></div>
-      <div class="section-title" style="font-size:12px">History</div>${[...dur].reverse().slice(0,40).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur} min</span></div>`).join('')}<a class="formvid" href="${demoLink(e.name)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Watch a demo<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>`; }
+      <div class="section-title" style="font-size:12px">History</div>${[...dur].reverse().slice(0,40).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur} min</span></div>`).join('')}</div>`; }
   const prW=sets.reduce((m,w)=>{ const dw=toDispW(w.w,w.unit); return dw>m.w?{w:dw,reps:+w.reps}:m; },{w:0,reps:0});
   const prE=Math.round(sets.reduce((m,w)=>Math.max(m,e1rm(toDispW(w.w,w.unit),w.reps)),0));
   const totSets=sets.length, totVol=Math.round(sets.reduce((a,w)=>a+toDispW(w.w,w.unit)*(+w.reps||0),0));
@@ -9673,7 +9678,7 @@ function renderExDetail(exId){ const e=exById(exId); if(!e) return ''; const U=w
     <div class="jtile"><div class="v">${totVol.toLocaleString()}</div><div class="l">total vol ${U}</div></div></div>`;
   const charts=(wpts.length>=2?`<div class="chartcard"><h3>Top-set weight</h3>${lineChart(wpts,'var(--pep)')}</div>`:'')+(epts.length>=2?`<div class="chartcard"><h3>Estimated 1RM</h3>${lineChart(epts,'var(--accent)')}</div>`:'');
   const hist=[...sets].reverse().slice(0,50).map(w=>{ const tm=setTypeMeta(w.type||'work'); const ef=(w.effort!=null)?` · ${(w.em||'rir').toUpperCase()} ${w.effort}`:''; return `<div class="logrow sm"><span class="ld">${w.date}</span><span>${(w.type&&w.type!=='work')?`<span class="settag ${tm.cls} on" style="padding:1px 6px;font-size:9.5px">${tm.lab}</span>`:''}</span><span>${Math.round(toDispW(w.w,w.unit))}${U} × ${w.reps}${ef}</span></div>`; }).join('');
-  return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}${tiles}${charts}<div class="section-title" style="font-size:12px">History (${totSets})</div>${hist}<a class="formvid" href="${demoLink(e.name)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Watch a proper-form video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>`; }
+  return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}${tiles}${charts}<div class="section-title" style="font-size:12px">History (${totSets})</div>${hist}</div>`; }
 function openSwap(exId){ swapFor=exId; document.getElementById('swappick-sheet').innerHTML=renderSwap(); document.getElementById('swappick').classList.add('open'); }
 function closeSwap(){ document.getElementById('swappick').classList.remove('open'); swapFor=null; }
 function refreshSwap(){ const s=document.getElementById('swappick-sheet'); if(s&&document.getElementById('swappick').classList.contains('open')) s.innerHTML=renderSwap(); }
@@ -10305,11 +10310,12 @@ function fedbMatch(name){ if(!FEDB||!FEDB.length) return null; const norm=s=>s.t
   const q=norm(FEDB_ALIAS[name.toLowerCase()]||name); const qw=q.split(' ').filter(w=>w.length>2);
   let best=null,bs=0; FEDB.forEach(x=>{ if(!x.images||!x.images.length) return; const xn=norm(x.name), xw=xn.split(' '); let s=qw.filter(w=>xw.includes(w)).length; if(xn===q)s+=5; else if(xn.includes(q))s+=2; if(s>bs){ bs=s; best=x; } });
   return bs>=1?best:null; }
-function exDemoFail(img){ const d=img.closest('.exdemo'); if(d) d.innerHTML='<div class="exdemo-note">Image unavailable. Use the video link below.</div>'; }
+function exDemoFail(img){ const d=img.closest('.exdemo'); if(d) d.innerHTML='<div class="exdemo-note">Image unavailable.</div>'; }
 /* default visual: clean, watermark-free start/end reference photos (they flip between the two positions, so they animate on their own). A ▶ Play button fetches the smoother API animation on demand (that's where the watermark is, so it only appears if you ask for it). Both zoom. */
 let _exDown=false; /* set when the demo-video service can't be reached, so we stop offering a button that can't work */
 function exPlayBtn(el,name){ const nm=name||(el&&el.getAttribute('data-name'))||'';
-  if(_exDown || (el&&el.dataset.novid)) return `<a class="explay" href="${demoLink(nm)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Watch a form video"><span class="ptri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg></span> Watch video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`;
+  if(el&&el.dataset.novid) return '';
+  if(false) return `<a class="explay" href="${demoLink(nm)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Watch a form video"><span class="ptri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg></span> Watch video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`;
   return `<button class="explay" onclick="event.stopPropagation();exPlayVideo(this.closest('.exdemo'))" aria-label="Play animated demo"><span class="ptri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg></span> Play demo</button>`; }
 function fedbPhoto(el,name){ el.classList.remove('hasvid');
   loadFEDB().then(()=>{ const m=fedbMatch(name||''); const nm=esc((name||(m&&m.name)||'').replace(/'/g,"\\'"));
@@ -10325,17 +10331,18 @@ function demoRender(el,m,name){ // the API animation, after the user taps Play
   el.innerHTML=`<video class="exvid" src="${esc(m.video)}"${m.image?` poster="${esc(m.image)}"`:''} loop muted playsinline preload="metadata" onclick="exZoomVid(this)" onerror="exVidFail(this,'${esc((name||'').replace(/'/g,"\\'"))}')"></video><span class="exvid-tag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>demo loop</span><button class="exzoombtn" onclick="event.stopPropagation();exZoomVid(this.closest('.exdemo').querySelector('video'))" aria-label="Enlarge" title="Enlarge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>`;
   const v=el.querySelector('video'); if(v){ v.muted=true; } const o=exVidObserver(); if(o&&v){ o.observe(v); } else if(v){ const p=v.play&&v.play(); if(p&&p.catch)p.catch(()=>{}); } }
 function exPlayVideo(el){ if(!el) return; const name=el.getAttribute('data-name')||''; const equip=el.getAttribute('data-equip')||'';
+  if(rlPick(name)==='photo'){ fedbPhoto(el,name); rlWrongBtn(el,name,equip); toast('Showing the photo, as you chose.'); return; }
   const cached=exMediaGet(name);
   if(cached && !cached.err && (cached.video||cached.anim)){ (cached.video?demoRender:rlAnimRender)(el,cached,name); return; }
   el.classList.remove('hasvid'); el.innerHTML=`<div class="exdemo-note">Loading animation…</div>`;
   const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },9000);
-  fetch(exApi()+'?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):''), ctl?{signal:ctl.signal}:{})
+  fetch(exApi()+'?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):'')+rlPickQ(name), ctl?{signal:ctl.signal}:{})
     .then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to);
       if(d && !d.error && d.video){ const m={video:d.video,image:d.image||null,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); demoRender(el,m,name); }
       else if(d && !d.error && d.image && rlIsAnim(d.image)){ const m={video:null,anim:d.image,image:d.image,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); rlAnimRender(el,m,name); }
-      else if(d && !d.error){ exMediaSet(name,{err:1}); el.dataset.novid='1'; fedbPhoto(el,name); toast('No animation for this exercise yet. Use "Watch video" instead.'); }
-      else { _exDown=true; fedbPhoto(el,name); toast('Video demos are offline right now. "Watch video" opens one instead.'); } })
-    .catch(()=>{ clearTimeout(to); _exDown=true; fedbPhoto(el,name); toast('Video demos are offline right now. "Watch video" opens one instead.'); }); }
+      else if(d && !d.error){ exMediaSet(name,{err:1}); el.dataset.novid='1'; fedbPhoto(el,name); toast('No animation for this exercise yet. Showing the photo.'); rlWrongBtn(el,name,equip); }
+      else { _exDown=true; fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the photo.'); } })
+    .catch(()=>{ clearTimeout(to); _exDown=true; fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the photo.'); }); }
 function exZoomPhoto(img,name){ const src=img&&img.getAttribute&&img.getAttribute('src'); if(src) openZoom(src,name); }
 function exZoomVid(v){ if(!v) return; const src=v.getAttribute('src'); const ov=document.getElementById('imgzoom'); if(!ov||!src) return;
   ov.querySelector('.iz-body').innerHTML=`<button class="iz-x" onclick="closeZoom()" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><video src="${esc(src)}" loop muted playsinline onclick="closeZoom()"></video>`; ov.classList.add('open');
@@ -10621,8 +10628,7 @@ function renderTraining(){
       const lh=(store.workouts||[]).filter(w=>w.exId===exId).slice().reverse();
       const dhist=lh.length?`<details class="exform exhist"><summary>Recent (${lh.length})</summary>${lh.slice(0,8).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur!=null?w.dur+' min':(w.w?w.w+' min':'done')}</span><span class="lx" onclick="delWorkout('${w.id}')">×</span></div>`).join('')}</details>`:'';
       return `<div class="exrow"><div class="exhd"><b onclick="openExDetail('${exId}')" style="cursor:pointer" title="History, records & charts">${esc(e.name)}</b><span class="extag">${esc(e.muscle)} · ${kindLab}</span><button class="exrm" style="margin-left:auto" onclick="openSwap('${exId}')" title="Swap for an alternative" aria-label="Swap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></svg></button><button class="exrm" onclick="removeExFromDay('${exId}')" title="Remove" aria-label="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-        <div class="exlog"><input id="d-${exId}" type="number" min="0" inputmode="numeric" placeholder="minutes"><span style="font-size:12px;color:var(--mut)">min</span><button class="minibtn" onclick="logDuration('${exId}')">Log</button></div>${dhist}
-        <a class="demolink" href="${demoLink(e.name)}" target="_blank" rel="noopener" style="margin-top:6px;display:inline-block"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Watch a demo<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></div>`; }
+        <div class="exlog"><input id="d-${exId}" type="number" min="0" inputmode="numeric" placeholder="minutes"><span style="font-size:12px;color:var(--mut)">min</span><button class="minibtn" onclick="logDuration('${exId}')">Log</button></div>${dhist}</div>`; }
     const s=suggestNext(exId); const l=lastLog(exId); const F=(window.DATA.exForm||{})[exId]; const pt=pendType(exId); const tm=setTypeMeta(pt); const ss=supersetKey(exId);
     const inner=`<div class="exrow"><div class="exhd"><div class="exthumb" data-name="${esc(e.name)}" onclick="openExDetail('${exId}')" title="${esc(e.name)} details"></div><div class="exhd-txt" onclick="openExDetail('${exId}')" title="History, records & charts"><b>${e.name}</b><span class="extag">${e.muscle} · ${e.type==='compound'?'compound':'isolation'}</span></div><span class="settag adv-only ${ss?'work on':''}" style="cursor:pointer" onclick="toggleSuperset('${exId}')" title="Group with the next lift(s), done back-to-back, 2 is a superset, 3+ is a circuit"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 7H7a5 5 0 0 0 0 10h2M15 7h2a5 5 0 0 1 0 10h-2M8 12h8"/></svg>Group</span><div class="exhd-act"><button class="exrm" onclick="openSwap('${exId}')" title="Swap for an alternative, same muscles, pick your equipment" aria-label="Swap exercise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></svg></button><button class="exrm" onclick="removeExFromDay('${exId}')" title="Remove this exercise from the day" aria-label="Remove exercise"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div></div>
       <div class="exsr">${sets} × ${g.reps[0]}–${g.reps[1]} <span style="color:var(--mut2)">· ${e.equip}</span></div>
@@ -10633,7 +10639,7 @@ function renderTraining(){
       <details class="exform" open><summary>Muscles, demo &amp; form</summary>
         ${exDemo(exId)}
         ${exMuscleLine(exId)}
-        <a class="formvid" href="${demoLink(e.name)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Watch a proper-form video for ${esc(e.name)}<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
+        
         ${F?`<div class="ff"><b>Setup &amp; execution.</b> ${F.cue}</div>
         <div class="ff mis"><b>Common mistake.</b> ${F.mistake}</div>
         <div class="ff saf"><b>Stay safe.</b> ${F.safe}</div>`:`<div class="ff"><b>New to this lift?</b> Watch the video above before you load up, drill the movement light, and keep a rep or two in reserve while you learn it.</div>`}
@@ -10730,7 +10736,7 @@ function renderTraining(){
       ${setTable(fid)}`}
       <div class="sesmedia">${exDemo(fid)}${relayBase()?`<div class="sesmus">${mvExerciseFig(fid,'')}</div>`:''}</div>${muscleCards(fid)}
       <div class="sesacts"><button onclick="openSwap('${fid}')">${ic('swap')}<span>Swap</span></button><button class="${(exMeta(fid).note||exMeta(fid).tempo||exMeta(fid).rest)?'on':''}" onclick="openExNotes('${fid}')">${xi('note')}<span>Notes</span></button><button onclick="openExDetail('${fid}')">${ic('info')}<span>History</span></button>${isCard(fid)?'':`<button class="${exCapDisp(fid)!=null?'on':''}" onclick="setExCap('${fid}')">${ic('cap')}<span>${exCapDisp(fid)!=null?'Max '+exCapDisp(fid):'Max'}</span></button><button class="${supersetKey(fid)?'on':''}" onclick="toggleSuperset('${fid}')">${ic('grp')}<span>Superset</span></button>`}<button onclick="removeExFromDay('${fid}')">${ic('del')}<span>Remove</span></button></div>
-      <details class="sesform"><summary>${ic('form')}<span>Form cues</span></summary>${exMuscleLine(fid)}${F?`<div class="ff"><b>Setup.</b> ${F.cue}</div><div class="ff mis"><b>Mistake.</b> ${F.mistake}</div><div class="ff saf"><b>Safety.</b> ${F.safe}</div>`:''}<a class="formvid" href="${demoLink(e.name)}" target="_blank" rel="noopener"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>Form video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a></details>
+      <details class="sesform"><summary>${ic('form')}<span>Form cues</span></summary>${exMuscleLine(fid)}${F?`<div class="ff"><b>Setup.</b> ${F.cue}</div><div class="ff mis"><b>Mistake.</b> ${F.mistake}</div><div class="ff saf"><b>Safety.</b> ${F.safe}</div>`:''}</details>
       <div class="sesnav"><button class="sesprev" ${fi<=0?'disabled':''} onclick="trStep(-1)" aria-label="Previous lift">${ic('prev')}</button><button class="v3begin" onclick="trStep(1)">${fi>=exs.length-1?'Finish workout':'Next lift'}<span class="arr"><svg class="arrsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z"/></svg></span></button></div>
     </div>`; }
   window._trExs=exs.slice();
@@ -12802,7 +12808,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
-  {v:'3.42',d:'2026-11-30',items:[['imp','Exercise demos now come from BioNyx\'s own relay, and animated demos play in the exercise page'],['new','My stack: plan everything you take, with your own amounts, schedule and time of day'],['new','A daily checklist to tick off what you\'ve taken, with your adherence over the last 30 days'],['new','Stack history: every change is dated; see your stack as it was on any day, or go back to it'],['new','Stack changes show up on your Lab results charts'],['imp','The Changes page has a Stack filter']]},
+  {v:'3.42',d:'2026-11-30',items:[['fix','Exercise animations match the right move more often (Dips shows a plain dip, not ring dips)'],['new','Not the right move? Pick the correct animation, or always show the photo, for any exercise'],['imp','Removed the form-video links, which opened a web search outside the app'],['imp','Exercise demos now come from BioNyx\'s own relay, and animated demos play in the exercise page'],['new','My stack: plan everything you take, with your own amounts, schedule and time of day'],['new','A daily checklist to tick off what you\'ve taken, with your adherence over the last 30 days'],['new','Stack history: every change is dated; see your stack as it was on any day, or go back to it'],['new','Stack changes show up on your Lab results charts'],['imp','The Changes page has a Stack filter']]},
   {v:'3.41',d:'2026-11-30',items:[['new','Lab results: every blood test with the date it was taken, in Natural and Enhanced mode'],['new','Trend charts for each marker against its normal range, with the change since last time'],['new','Compare any two tests side by side, and print a summary for your doctor'],['new','Paste a lab report and the values fill themselves in'],['new','Vitamin D, thyroid (TSH), HbA1c and ferritin added to the markers'],['imp','Saving results in the Bloodwork analyzer now asks for the date the blood was taken']]},
   {v:'3.40',d:'2026-11-28',items:[['fix','Progress photos: a clear Save photos step with the date taken, and unsaved photos are kept if you leave'],['fix','Compare works with any two saved photos, even from the same day'],['imp','Smaller remove buttons on photo thumbnails, so faces stay visible'],['fix','The page behind a pop-up no longer scrolls when you swipe'],['fix','Use this plan, Build a new plan and other "Are you sure?" steps now work in viewers that block pop-ups: BioNyx asks in its own box'],['new','A clear notice when a viewer can\'t save your data, so you know to open BioNyx in Safari or Chrome'],['fix','Photo errors say what went wrong, stay on screen longer, and close with a tap'],['fix','Photos in more formats can be added'],['fix','Fuel: swiping the button row sideways scrolls it instead of changing the day'],['fix','Starting weights: the unit sits inside its box and long names wrap instead of being cut'],['imp','The same shaded muscle figure is used everywhere, including plans'],['fix','The CURRENT label in the setup picker no longer covers the mode name']]},
   {v:'3.39',d:'2026-11-28',items:[['imp','Considering enhancement? is now only in Enhanced mode, at the top of Resources'],['new','One set of terms now covers the whole app, Natural and Enhanced. Everyone reads and accepts them once when they first open BioNyx'],['imp','The terms now cover training, nutrition and your data as well as the PED library'],['imp','Find the terms any time under More > About, or search for Terms']]},
@@ -16827,6 +16833,36 @@ function rlAnimRender(el,m,name){ const src=m.anim||m.image; if(!src){ fedbPhoto
   el.innerHTML=`<img class="exvid exanim" src="${esc(src)}" alt="${esc(name||'Exercise')} animation" onclick="openZoom(this.getAttribute('src'),${esc(JSON.stringify(String(name||'')))})" onerror="rlAnimFail(this)"><span class="exvid-tag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>demo loop</span><button class="exzoombtn" onclick="event.stopPropagation();openZoom(this.closest('.exdemo').querySelector('img').getAttribute('src'),${esc(JSON.stringify(String(name||'')))})" aria-label="Enlarge" title="Enlarge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>`; }
 function rlAnimFail(img){ const d=img&&img.closest('.exdemo'); if(!d) return; d.classList.remove('hasvid'); const nm=d.getAttribute('data-name')||''; try{ const k=nm.toLowerCase().trim(); const c=exMediaCache(); if(c[k]) delete c[k]; }catch(e){} fedbPhoto(d,nm); toast('That animation didn\u2019t load. Showing the photo instead.'); }
 /* ==== /RL relay ==== */
+/* ==== RL2 pick-move ==== */
+/* "Not the right move?": pick the right animation from the closest matches, or keep the photo. Saved per exercise. */
+const rlKey=n=>String(n||'').toLowerCase().trim();
+function rlPicks(){ if(!store.exPick||typeof store.exPick!=='object'||Array.isArray(store.exPick)) store.exPick={}; return store.exPick; }
+function rlPick(name){ const v=rlPicks()[rlKey(name)]; return typeof v==='string'&&/^([0-9A-Za-z_-]{1,20}|photo)$/.test(v)?v:null; }
+function rlPickQ(name){ const v=rlPick(name); return v&&v!=='photo'?'&id='+encodeURIComponent(v):''; }
+function rlBase(){ return String(exApi()).replace(/\/exercise$/,''); }
+function rlWrongBtn(el,name,equip){ if(!el) return; const nx=el.nextElementSibling; if(nx&&nx.classList&&nx.classList.contains('rlwrong')) return;
+  el.insertAdjacentHTML('afterend',`<button class="rlwrong" onclick="event.stopPropagation();rlChoose(${esc(JSON.stringify(String(name||'')))},${esc(JSON.stringify(String(equip||'')))})">Not the right move?</button>`); }
+let _rlCtx=null;
+function rlChoose(name,equip){ _rlCtx={name,equip}; const cur=rlPick(name);
+  xsheet(sheetHd('Pick the right move','xsheet')+`<div class="xbody lhfm"><p class="lhhint">Closest matches for <b>${esc(name)}</b>. Pick the one that shows the move you do. BioNyx remembers your choice on this phone.</p><div class="lhlist" id="rl-list"><p class="lhhint">Loading…</p></div>
+    <div class="lhbtm3" style="margin-top:14px"><button class="xbtn ghost ${cur==='photo'?'on':''}" onclick="rlSet('photo')">Always show the photo</button>${cur?`<button class="xbtn ghost" onclick="rlSet(null)">Use the automatic match</button>`:''}</div></div>`);
+  const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl) ctl.abort(); },9000);
+  fetch(rlBase()+'/candidates?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):''),ctl?{signal:ctl.signal}:{}).then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to);
+    const L=document.getElementById('rl-list'); if(!L) return; const items=(d&&Array.isArray(d.items)?d.items:[]).filter(x=>x&&x.id&&x.name).slice(0,12);
+    const cap=t=>String(t||'').replace(/\b\w/g,c=>c.toUpperCase());
+    L.innerHTML=items.length?items.map(x=>`<button class="lhrow ${cur===String(x.id)?'rlon':''}" aria-pressed="${cur===String(x.id)}" onclick="rlSet(${esc(JSON.stringify(String(x.id)))})"><span class="lhrd"><b>${esc(cap(x.name))}</b><small>${esc([cap(x.equipment),cap(x.target)].filter(Boolean).join(' · '))}</small></span>${cur===String(x.id)?xi('lncheck'):xi('chev','sm')}</button>`).join('')
+      :'<p class="lhhint">No other matches found. You can keep the photo instead.</p>'; })
+   .catch(()=>{ clearTimeout(to); const L=document.getElementById('rl-list'); if(L) L.innerHTML='<p class="lhhint">Couldn’t load the list right now. Try again later.</p>'; }); }
+function rlSet(v){ if(!_rlCtx) return; const k=rlKey(_rlCtx.name); const P=rlPicks(); if(v) P[k]=v; else delete P[k];
+  try{ const c=exMediaCache(); if(c[k]) delete c[k]; }catch(e){} try{ saveStore(); }catch(e){} closeSheet('xsheet');
+  const el=[...document.querySelectorAll('.exdemo')].find(d=>rlKey(d.getAttribute('data-name'))===k);
+  if(el){ const nx=el.nextElementSibling; if(nx&&nx.classList.contains('rlwrong')) nx.remove(); exPlayVideo(el); }
+  toast(v==='photo'?'This exercise will show the photo.':v?'Saved. This exercise now shows that move.':'Back to the automatic match.'); }
+try{ const _rlAR=rlAnimRender; rlAnimRender=function(el,m,name){ const r=_rlAR.apply(this,arguments); try{ rlWrongBtn(el,name,el.getAttribute('data-equip')||''); }catch(e){} return r; }; }catch(e){}
+try{ const _rlDR=demoRender; demoRender=function(el,m,name){ const r=_rlDR.apply(this,arguments); try{ rlWrongBtn(el,name,el.getAttribute('data-equip')||''); }catch(e){} return r; }; }catch(e){}
+/* animations saved before the relay's matching improved may show the wrong move: forget them once */
+setTimeout(()=>{ try{ if(store.exMediaV!==2){ const c=exMediaCache(); Object.keys(c).forEach(k=>{ if(c[k]&&(c[k].anim||c[k].video)) delete c[k]; }); store.exMediaV=2; saveStore(); } }catch(e){} },0);   /* after init has loaded the saved data; running earlier would save over it */
+/* ==== /RL2 pick-move ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
