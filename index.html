@@ -3882,6 +3882,9 @@ details.c2cat>summary{min-height:56px;font-size:16px}
 .msevn{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ms-amb);color:var(--ms-on-amb);font-weight:900;font-size:12px;display:grid;place-items:center;font-family:var(--mono)}
 .msrow .lhrd small{white-space:normal}.mssince{font-family:var(--mono);font-size:13px!important}
 /* ==== /MS my-stack css ==== */
+/* ==== RL relay css ==== */
+.exdemo img.exanim{width:100%;height:100%;object-fit:contain;background:#fff;display:block;cursor:zoom-in}
+/* ==== /RL relay css ==== */
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7152,7 +7155,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.42.0';
+const APP_VERSION='3.42.1';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -10237,7 +10240,7 @@ function demoLink(name){ return 'https://www.youtube.com/results?search_query='+
 /* ---- exercise reference photos from free-exercise-db (public domain). Falls back to the video link. ---- */
 let FEDB=null, FEDB_LOADING=null; const FEDB_BASE='https://cdn.jsdelivr.net/gh/yuhonas/free-exercise-db@main/';
 /* live exercise demos: animated MP4 + still + muscles, via the BioNyx Netlify proxy (keeps the API key server-side). Cached in store so it works offline after first load. */
-const EX_API='https://bionyx-app.netlify.app/.netlify/functions/exercise';
+const EX_API='https://bionyx-relay.bionyx.workers.dev/exercise';   /* BioNyx relay on Cloudflare Workers: holds the RapidAPI key */
 /* BioNyx relay (Cloudflare Worker): hides the RapidAPI key, serves exercise media + Muscle Visualizer figures */
 const RELAY='';
 function relayBase(){ return String(store.relayUrl||RELAY||'').trim().replace(/\/+$/,''); }
@@ -10323,12 +10326,13 @@ function demoRender(el,m,name){ // the API animation, after the user taps Play
   const v=el.querySelector('video'); if(v){ v.muted=true; } const o=exVidObserver(); if(o&&v){ o.observe(v); } else if(v){ const p=v.play&&v.play(); if(p&&p.catch)p.catch(()=>{}); } }
 function exPlayVideo(el){ if(!el) return; const name=el.getAttribute('data-name')||''; const equip=el.getAttribute('data-equip')||'';
   const cached=exMediaGet(name);
-  if(cached && !cached.err && cached.video){ demoRender(el,cached,name); return; }
+  if(cached && !cached.err && (cached.video||cached.anim)){ (cached.video?demoRender:rlAnimRender)(el,cached,name); return; }
   el.classList.remove('hasvid'); el.innerHTML=`<div class="exdemo-note">Loading animation…</div>`;
   const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },9000);
   fetch(exApi()+'?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):''), ctl?{signal:ctl.signal}:{})
     .then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to);
       if(d && !d.error && d.video){ const m={video:d.video,image:d.image||null,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); demoRender(el,m,name); }
+      else if(d && !d.error && d.image && rlIsAnim(d.image)){ const m={video:null,anim:d.image,image:d.image,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); rlAnimRender(el,m,name); }
       else if(d && !d.error){ exMediaSet(name,{err:1}); el.dataset.novid='1'; fedbPhoto(el,name); toast('No animation for this exercise yet. Use "Watch video" instead.'); }
       else { _exDown=true; fedbPhoto(el,name); toast('Video demos are offline right now. "Watch video" opens one instead.'); } })
     .catch(()=>{ clearTimeout(to); _exDown=true; fedbPhoto(el,name); toast('Video demos are offline right now. "Watch video" opens one instead.'); }); }
@@ -12798,7 +12802,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
-  {v:'3.42',d:'2026-11-30',items:[['new','My stack: plan everything you take, with your own amounts, schedule and time of day'],['new','A daily checklist to tick off what you\'ve taken, with your adherence over the last 30 days'],['new','Stack history: every change is dated; see your stack as it was on any day, or go back to it'],['new','Stack changes show up on your Lab results charts'],['imp','The Changes page has a Stack filter']]},
+  {v:'3.42',d:'2026-11-30',items:[['imp','Exercise demos now come from BioNyx\'s own relay, and animated demos play in the exercise page'],['new','My stack: plan everything you take, with your own amounts, schedule and time of day'],['new','A daily checklist to tick off what you\'ve taken, with your adherence over the last 30 days'],['new','Stack history: every change is dated; see your stack as it was on any day, or go back to it'],['new','Stack changes show up on your Lab results charts'],['imp','The Changes page has a Stack filter']]},
   {v:'3.41',d:'2026-11-30',items:[['new','Lab results: every blood test with the date it was taken, in Natural and Enhanced mode'],['new','Trend charts for each marker against its normal range, with the change since last time'],['new','Compare any two tests side by side, and print a summary for your doctor'],['new','Paste a lab report and the values fill themselves in'],['new','Vitamin D, thyroid (TSH), HbA1c and ferritin added to the markers'],['imp','Saving results in the Bloodwork analyzer now asks for the date the blood was taken']]},
   {v:'3.40',d:'2026-11-28',items:[['fix','Progress photos: a clear Save photos step with the date taken, and unsaved photos are kept if you leave'],['fix','Compare works with any two saved photos, even from the same day'],['imp','Smaller remove buttons on photo thumbnails, so faces stay visible'],['fix','The page behind a pop-up no longer scrolls when you swipe'],['fix','Use this plan, Build a new plan and other "Are you sure?" steps now work in viewers that block pop-ups: BioNyx asks in its own box'],['new','A clear notice when a viewer can\'t save your data, so you know to open BioNyx in Safari or Chrome'],['fix','Photo errors say what went wrong, stay on screen longer, and close with a tap'],['fix','Photos in more formats can be added'],['fix','Fuel: swiping the button row sideways scrolls it instead of changing the day'],['fix','Starting weights: the unit sits inside its box and long names wrap instead of being cut'],['imp','The same shaded muscle figure is used everywhere, including plans'],['fix','The CURRENT label in the setup picker no longer covers the mode name']]},
   {v:'3.39',d:'2026-11-28',items:[['imp','Considering enhancement? is now only in Enhanced mode, at the top of Resources'],['new','One set of terms now covers the whole app, Natural and Enhanced. Everyone reads and accepts them once when they first open BioNyx'],['imp','The terms now cover training, nutrition and your data as well as the PED library'],['imp','Find the terms any time under More > About, or search for Terms']]},
@@ -16816,6 +16820,13 @@ try{ const _msRS=renderSupps; renderSupps=function(){ const r=_msRS.apply(this,a
   h.insertAdjacentHTML('afterbegin',`<button class="lhrow msentry" onclick="go('mystack')"><span class="lhrd"><b>My stack</b><small>${n?n+' item'+(n>1?'s':'')+' in your plan':'Plan what you take and tick it off each day'}</small></span>${xi('chev','sm')}</button>`); } }catch(e){} return r; }; }catch(e){}
 /* ==== /MS my-stack ==== */
 
+/* ==== RL relay ==== */
+/* The exercise animation from the relay can be an animated image (classic ExerciseDB) instead of a video. */
+function rlIsAnim(u){ return /\/image\?id=|\.gif(\?|$)|exercisedb\.io\/image/i.test(String(u||'')); }
+function rlAnimRender(el,m,name){ const src=m.anim||m.image; if(!src){ fedbPhoto(el,name); return; } el.classList.add('hasvid');
+  el.innerHTML=`<img class="exvid exanim" src="${esc(src)}" alt="${esc(name||'Exercise')} animation" onclick="openZoom(this.getAttribute('src'),${esc(JSON.stringify(String(name||'')))})" onerror="rlAnimFail(this)"><span class="exvid-tag"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg>demo loop</span><button class="exzoombtn" onclick="event.stopPropagation();openZoom(this.closest('.exdemo').querySelector('img').getAttribute('src'),${esc(JSON.stringify(String(name||'')))})" aria-label="Enlarge" title="Enlarge"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button>`; }
+function rlAnimFail(img){ const d=img&&img.closest('.exdemo'); if(!d) return; d.classList.remove('hasvid'); const nm=d.getAttribute('data-name')||''; try{ const k=nm.toLowerCase().trim(); const c=exMediaCache(); if(c[k]) delete c[k]; }catch(e){} fedbPhoto(d,nm); toast('That animation didn\u2019t load. Showing the photo instead.'); }
+/* ==== /RL relay ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
