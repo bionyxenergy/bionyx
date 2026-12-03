@@ -3740,6 +3740,148 @@ details.c2cat>summary{min-height:56px;font-size:16px}
 .overlay{overscroll-behavior:contain}
 .overlay .sheet,.overlay .termsbox,.overlay [class*="scroll"],.overlay .xbody{overscroll-behavior:contain}
 /* ==== /SL scroll-lock css ==== */
+/* ==== PS photo-save css ==== */
+.psbox{display:grid;grid-template-columns:minmax(0,1fr);gap:10px 12px;align-items:end;margin:12px 0 4px;padding:14px;border-radius:16px;border:2px solid var(--bio);background:var(--card)}
+.psnote{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:16px;font-weight:800;color:var(--txt)}
+.psdot{width:10px;height:10px;border-radius:50%;background:#e8b13a;box-shadow:0 0 0 3px rgba(232,177,58,.25)}
+.psdate{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.psdate input{width:100%;box-sizing:border-box;min-height:48px;font-size:16px;padding:0 10px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);-webkit-appearance:none;appearance:none}
+.psbox .pssave{min-height:52px;font-size:16px;padding:0 18px;gap:8px;white-space:nowrap;width:100%;justify-content:center}
+/* remove buttons: small round mark in the corner, full 44px tap area, faces stay visible */
+:root .pthumb button{top:0!important;right:0!important;width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;border-radius:0 0 0 14px!important;background:transparent!important;padding:0!important}
+:root .pthumb button::before{content:'';position:absolute;top:5px;right:5px;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.62);box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+:root .pthumb button svg{position:absolute;top:10px;right:10px;width:16px;height:16px;stroke:#fff;stroke-width:2.6;z-index:1}
+/* ==== /PS photo-save css ==== */
+/* ==== LH lab-history css ==== */
+.lhacts{display:flex;flex-wrap:wrap;gap:10px;margin:6px 0 14px}
+.lhacts .xbtn{min-height:52px;font-size:16px;padding:0 18px;gap:8px}
+.lhacts .xbtn{flex:1 1 0;justify-content:center}
+.lhacts .xbtn:first-child{flex:1 1 100%}
+.lhempty{display:flex;flex-direction:column;gap:10px;padding:20px;border-radius:18px;border:1.5px dashed var(--line);background:var(--card);font-size:15px;line-height:1.45}
+.lhempty b{font-size:18px}.lhempty span{color:var(--mut)}
+.lhempty .xbtn{min-height:48px;align-self:flex-start}
+.lhchips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lhchips::-webkit-scrollbar{display:none}
+.lhc{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;font-weight:700;white-space:nowrap;cursor:pointer}
+.lhc.on{border-color:var(--bio);box-shadow:inset 0 0 0 1px var(--bio)}
+.lhfd{width:9px;height:9px;border-radius:50%;background:#e5484d;flex:0 0 9px}
+.lhsr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lhchips,.lhc{position:relative}   /* keeps the hidden screen-reader text inside the scrolling chip row, so it cannot widen the page */
+.lhcard{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin-bottom:6px}
+.lhth{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.lhth b{font-size:19px;font-weight:900}.lhth span{font-size:14px;color:var(--mut)}
+.lhab{font-size:15px;line-height:1.45;color:var(--mut);margin:6px 0 8px}
+.lhsvg{display:block;width:100%;height:auto;margin:4px 0 8px;overflow:visible}
+.lhband{fill:rgba(47,240,166,.13);stroke:rgba(47,240,166,.45);stroke-dasharray:4 4}
+:root:not([data-theme="dark"]) .lhband{fill:rgba(18,160,110,.10);stroke:rgba(18,140,96,.5)}
+.lhline{fill:none;stroke:var(--txt);stroke-width:2;opacity:.55}
+.lhdot{stroke:var(--card);stroke-width:2.5}.lhdot.ok{fill:var(--pep)}.lhdot.bord{fill:var(--gold)}.lhdot.hi,.lhdot.crit{fill:#e5484d}.lhdot.lo{fill:#4a9eff}
+.lhax{font-size:13px;fill:var(--mut);font-family:var(--mono)}
+.lhhint{font-size:14px;color:var(--mut);margin:6px 0 10px;line-height:1.4}
+.lhvals{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.lhvr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"d c" "v x";align-items:center;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lhvr:last-child{border-bottom:0}
+.lhvd{grid-area:d;font-size:15px;color:var(--mut)}.lhvv{grid-area:v;font-size:17px}.lhvv small{font-size:13px;color:var(--mut);font-weight:600}
+.lhvr .lhchip{grid-area:c;justify-self:end}.lhvr .lhd{grid-area:x;text-align:right}
+.lhchip{white-space:nowrap;font-size:13px}
+.lhd{position:relative;font-size:13px;font-weight:800;font-family:var(--mono);white-space:nowrap;color:var(--mut)}
+.lhd.good{color:var(--pep)}.lhd.bad{color:#e5484d}
+:root:not([data-theme="dark"]) .lhd.good{color:#0d7a52}:root:not([data-theme="dark"]) .lhd.bad{color:#c62f35}
+.lhlist{display:flex;flex-direction:column;gap:8px}
+.lhrow{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--txt);text-align:left;cursor:pointer}
+.lhrd{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}.lhrd b{font-size:16px}.lhrd small{max-width:100%;font-size:14px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lhrm{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin-top:4px}
+.lhrn{font-size:14px;color:var(--mut);white-space:nowrap}
+.lhrow .xi{width:18px;height:18px;flex:0 0 18px;color:var(--mut)}
+.lhnote{font-size:14px;color:var(--mut);line-height:1.45;margin:14px 2px 6px}
+.lhfm{padding-bottom:20px}
+.lhtop{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 12px}
+@media (max-width:360px){.lhtop{grid-template-columns:1fr}}
+.lhf{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mut);min-width:0}
+.lhf span i{font-style:normal;color:var(--mut2,var(--mut));font-size:13px}
+.lhf input,.lhf select{width:100%;box-sizing:border-box;min-height:48px;font-size:16px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);-webkit-appearance:none;appearance:none}
+.lhseg{margin:2px 0 8px}
+.lhta{width:100%;box-sizing:border-box;min-height:120px;font-size:15px;margin-bottom:8px}
+.lhph{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:16px 0 8px}
+.lhgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lhbtm{display:grid;grid-template-columns:1fr 1.4fr;gap:10px;margin-top:20px;position:sticky;bottom:0;padding:10px 0 4px;background:var(--bg2)}
+.lhbtm .xbtn,.lhbtm3 .xbtn,.lhan{min-height:52px;font-size:16px;justify-content:center;gap:8px}
+.lhsub{font-size:15px;color:var(--mut);margin:0 0 4px}
+.lhtr{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n v" "c d";align-items:center;gap:4px 10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.lhtr .lhtn{grid-area:n}
+.lhtn{display:flex;flex-direction:column;gap:1px;min-width:0}.lhtn b{font-size:15px}.lhtn small{font-size:13px;color:var(--mut)}
+.lhtr .lhtv{grid-area:v}
+.lhtv{text-align:right;font-size:15px}.lhtv b{font-size:17px}.lhtv small{font-size:13px;color:var(--mut)}
+.lhtr .lhchip{grid-area:c;justify-self:start}.lhtr .lhd{grid-area:d;text-align:right}
+.lhbtm3{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:18px}
+.lhdel{color:#e5484d!important;border-color:rgba(229,72,77,.5)!important}
+:root:not([data-theme="dark"]) .lhdel{color:#b4232a!important}
+.lhan{margin-top:10px}
+.lhch,.lhcr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:4px 8px}
+.lhcr .lhtn{grid-column:1/-1}
+.lhch{font-size:13px;color:var(--mut);font-family:var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:6px 0;border-bottom:1px solid var(--line)}
+.lhch span,.lhcv,.lhcr .lhd{text-align:right}
+.lhcr{padding:10px 0;border-bottom:1px solid var(--line)}
+.lhcr .lhtn small{font-size:13px}
+.lhcv{font-size:16px;font-weight:800;font-family:var(--mono)}.lhcv.fl{color:#e5484d}
+:root:not([data-theme="dark"]) .lhcv.fl{color:#c62f35}
+#lhprint{display:none}
+@media print{ html.lhprinting body>*:not(#lhprint){display:none!important} html.lhprinting #lhprint{display:block!important;color:#000;background:#fff;font:12px/1.4 Arial,sans-serif;padding:12px}
+  #lhprint h1{font-size:20px;margin:0 0 6px}#lhprint table{border-collapse:collapse;width:100%;margin:10px 0}#lhprint th,#lhprint td{border:1px solid #999;padding:4px 6px;text-align:left}#lhprint td.fl{font-weight:700;background:#fde2e2} }
+/* ==== /LH lab-history css ==== */
+/* ==== MS my-stack css ==== */
+:root{--ms-amb:#9c6a0a;--ms-on-amb:#ffffff}:root[data-theme="dark"]{--ms-amb:#e8b13a;--ms-on-amb:#1a1400}
+.mscard{padding:16px;border-radius:18px;border:1px solid var(--line);background:var(--card);margin:0 0 10px}
+.msth{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.msth b{font-size:19px;font-weight:900}.msth span{font-size:15px;color:var(--mut);font-weight:700}
+.msbar{height:8px;border-radius:6px;background:var(--line);margin:10px 0 4px;overflow:hidden}
+.msbar i{display:block;height:100%;background:var(--bio);border-radius:6px;transition:width .25s}
+.msgh{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+.mstr{display:flex;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.mstr:last-child{border-bottom:0}
+.mschk{flex:0 0 48px;width:48px;height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);display:grid;place-items:center;cursor:pointer;color:var(--on-accent);padding:0}
+.mstr.on .mschk{background:var(--bio);border-color:var(--bio)}
+.mschk .xi{width:24px;height:24px;stroke-width:3}
+.mstn{flex:1;min-width:0;min-height:48px;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;background:none;border:0;color:var(--txt);padding:0;cursor:pointer}
+.mstn b{font-size:16px}.mstn small{font-size:14px;color:var(--mut)}
+.mstr.on .mstn b{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.75}
+.msadh{font-size:15px;color:var(--mut);margin:4px 2px 8px}.msadh b{color:var(--txt)}
+.msrow{min-height:60px}
+.msstop{margin-top:12px}.msstop summary{min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:800;cursor:pointer;color:var(--mut)}
+.msseg{margin:2px 0 10px}
+.msseg button{min-height:44px;font-size:14px}
+.msq{width:100%;box-sizing:border-box;min-height:48px;font-size:16px;padding:0 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);color:var(--txt);margin-bottom:10px}
+.msplist .lhrow .xi{color:var(--bio)}
+.msname{font-size:22px;font-weight:900;margin:2px 0 6px;line-height:1.2}
+.msamt{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:10px;margin:8px 0 4px}
+.msopts{display:flex;flex-wrap:wrap;gap:8px}
+.msopt{min-height:44px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;font-weight:700;cursor:pointer}
+.msopt.on{border-color:var(--bio);box-shadow:inset 0 0 0 1px var(--bio)}
+.msdays{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.msday{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-size:15px;font-weight:800;cursor:pointer;padding:0}
+.msday.on{background:var(--bio);border-color:var(--bio);color:var(--on-accent)}
+.msnw{display:flex;align-items:center;gap:14px;margin-top:10px}.msnw b{font-size:17px;flex:1 1 0;min-width:0;white-space:nowrap;text-align:center}.msnw .lub{flex:0 0 52px}
+.msbtm{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}.msbtm .xbtn{min-width:0;padding-left:10px;padding-right:10px}
+.msnote{width:100%;box-sizing:border-box;min-height:70px;font-size:15px}
+.msstat{margin-top:14px}.msstat p{font-size:15px;color:var(--mut);margin:0 0 6px}.msstat p b{color:var(--txt)}
+.msrl{list-style:none;padding:0;margin:0 0 6px}
+.msrl li{font-size:15px;line-height:1.4;padding:8px 0;border-bottom:1px solid var(--line)}
+.msrl li span{display:block;font-size:13px;color:var(--mut);font-family:var(--mono)}
+.msmh{font-weight:900;font-size:16px;margin:14px 0 2px}
+.mstag{font-style:normal;font-size:13px;font-weight:800;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--txt);margin-right:4px}
+.mstag.add,.mstag.resume,.mstag.restore{background:rgba(47,240,166,.16);color:var(--txt)}
+.mstag.stop,.mstag.remove{background:rgba(229,72,77,.16)}
+.ms-snap{margin-top:12px}.ms-snap .xbtn{margin-top:8px;min-height:48px}
+.msentry{margin-bottom:12px;background:none}
+.revtag.st{background:rgba(232,177,58,.18);color:var(--txt)}
+.lhev{stroke:var(--ms-amb);stroke-width:1.5;stroke-dasharray:3 3}
+.lhevm circle{fill:var(--ms-amb)}.lhevm text{font-size:12px;font-weight:800;fill:var(--ms-on-amb);font-family:var(--mono)}
+.msev{margin:2px 0 10px;padding:10px 12px;border-radius:12px;background:rgba(232,177,58,.10);border:1px solid rgba(232,177,58,.35)}
+.msev b{font-size:14px}.msev ol{list-style:none;padding:0;margin:6px 0 0}
+.msev li{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.4;padding:3px 0}
+.msevn{flex:0 0 22px;height:22px;border-radius:50%;background:var(--ms-amb);color:var(--ms-on-amb);font-weight:900;font-size:12px;display:grid;place-items:center;font-family:var(--mono)}
+.msrow .lhrd small{white-space:normal}.mssince{font-family:var(--mono);font-size:13px!important}
+/* ==== /MS my-stack css ==== */
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -3852,7 +3994,7 @@ details.c2cat>summary{min-height:56px;font-size:16px}
   <!-- LABS -->
   <section class="view" id="v-labs">
     <div class="phd"><div class="v3k">◇ ENHANCED</div><h1 class="phd-t">Bloodwork</h1><p class="phd-l">Your results, explained.</p><details class="phd-more"><summary>More about this page</summary><p>Enter, paste or upload your results. The app flags each value against the handbook's healthy ranges, explains what moves it, and surfaces the handbook's protective measures for your goal. <b style="color:var(--b3a-amber)">It flags and educates. It does not prescribe drug doses.</b></p></details></div>
-    <div class="b3anote warn"><span class="b3ahx warn"><svg class="b3ahxs" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2l21 12v26L24 52 3 40V14z"/></svg><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span><div>This is not a diagnosis and not a substitute for a clinician reading your labs. Anything flagged here, especially high hematocrit, liver enzymes or blood pressure, needs a real doctor. Nothing is stored; values stay in your browser.</div></div>
+    <div class="b3anote warn"><span class="b3ahx warn"><svg class="b3ahxs" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2l21 12v26L24 52 3 40V14z"/></svg><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span><div>This is not a diagnosis and not a substitute for a clinician reading your labs. Anything flagged here, especially high hematocrit, liver enzymes or blood pressure, needs a real doctor. Saved results stay on this phone, in Lab results.</div></div>
     <div class="b3anote fem female-only"><span class="b3ahx fem"><svg class="b3ahxs" viewBox="0 0 48 54" aria-hidden="true"><path d="M24 2l21 12v26L24 52 3 40V14z"/></svg><svg class="xi" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 22 20H2z"/><path d="M12 10v4.5M12 17.4v.1"/></svg></span><div><b>Women's ranges applied.</b> Testosterone, estradiol, SHBG, LH/FSH, hematocrit, hemoglobin, RBC and creatinine are being judged against female reference ranges. Female hormone levels also shift a lot across the menstrual cycle and with contraception, so one reading is a snapshot, interpret trends with a doctor. For women, the enhancement concern is less about recovery/PCT and more about keeping androgen-sensitive markers in check and watching for virilization.</div></div>
     <div class="xsec">01 · Your goal right now</div>
     <div class="xchips b3achips" id="goalrow"></div>
@@ -7010,7 +7152,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.40.1';
+const APP_VERSION='3.42.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -9658,11 +9800,11 @@ function weekLabel(wk){ const now=weekKeyOf(Date.now()); if(wk===now) return 'Th
 function renderHistory(){ const host=document.getElementById('history-body'); if(!host) return;
   const all=(store.revisions||[]).slice().reverse();
   const revs=all.filter(r=>histFilter==='all'||r.area===histFilter);
-  const chips=[['all','All'],['training','Training'],['nutrition','Nutrition']].map(([k,l])=>`<button class="daytab ${histFilter===k?'on':''}" onclick="setHistFilter('${k}')">${l}</button>`).join('');
+  const chips=[['all','All'],['training','Training'],['nutrition','Nutrition'],['stack','Stack']].map(([k,l])=>`<button class="daytab ${histFilter===k?'on':''}" onclick="setHistFilter('${k}')">${l}</button>`).join('');
   let body='';
   if(!revs.length){ body=`<div class="calc"><div class="desc">No changes recorded yet. As you tweak your training days or meal plan, swapping an exercise, changing targets, adding a meal, each change shows up here so you can see how your plan evolves week to week.</div></div>`; }
   else { const groups={}; const order=[]; revs.forEach(r=>{ const wk=weekKeyOf(r.ts); if(!groups[wk]){groups[wk]=[];order.push(wk);} groups[wk].push(r); });
-    body=order.map(wk=>`<div class="section-title">${weekLabel(wk)}</div><div class="calc" style="padding:6px 0"><div class="revlist">${groups[wk].map(r=>`<div class="revrow"><span class="revtag ${r.area==='training'?'tr':'nu'}">${r.area==='training'?'Training':'Nutrition'}</span><div class="revtxt">${esc(r.text)}<div class="revtime">${timeAgo(r.ts)}</div></div></div>`).join('')}</div></div>`).join(''); }
+    body=order.map(wk=>`<div class="section-title">${weekLabel(wk)}</div><div class="calc" style="padding:6px 0"><div class="revlist">${groups[wk].map(r=>`<div class="revrow"><span class="revtag ${r.area==='training'?'tr':r.area==='stack'?'st':'nu'}">${r.area==='training'?'Training':r.area==='stack'?'Stack':'Nutrition'}</span><div class="revtxt">${esc(r.text)}<div class="revtime">${timeAgo(r.ts)}</div></div></div>`).join('')}</div></div>`).join(''); }
   host.innerHTML=`<div class="calc" style="padding-bottom:10px;margin-bottom:12px"><div class="daytabs">${chips}</div></div>${body}`; }
 /* progression should track the top WORKING set, not warm-ups / back-offs / drops.
    Take the most recent training date for this lift, then its heaviest working/top set. */
@@ -12656,7 +12798,9 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
-  {v:'3.40',d:'2026-11-28',items:[['fix','The page behind a pop-up no longer scrolls when you swipe'],['fix','Use this plan, Build a new plan and other "Are you sure?" steps now work in viewers that block pop-ups: BioNyx asks in its own box'],['new','A clear notice when a viewer can\'t save your data, so you know to open BioNyx in Safari or Chrome'],['fix','Photo errors say what went wrong, stay on screen longer, and close with a tap'],['fix','Photos in more formats can be added'],['fix','Fuel: swiping the button row sideways scrolls it instead of changing the day'],['fix','Starting weights: the unit sits inside its box and long names wrap instead of being cut'],['imp','The same shaded muscle figure is used everywhere, including plans'],['fix','The CURRENT label in the setup picker no longer covers the mode name']]},
+  {v:'3.42',d:'2026-11-30',items:[['new','My stack: plan everything you take, with your own amounts, schedule and time of day'],['new','A daily checklist to tick off what you\'ve taken, with your adherence over the last 30 days'],['new','Stack history: every change is dated; see your stack as it was on any day, or go back to it'],['new','Stack changes show up on your Lab results charts'],['imp','The Changes page has a Stack filter']]},
+  {v:'3.41',d:'2026-11-30',items:[['new','Lab results: every blood test with the date it was taken, in Natural and Enhanced mode'],['new','Trend charts for each marker against its normal range, with the change since last time'],['new','Compare any two tests side by side, and print a summary for your doctor'],['new','Paste a lab report and the values fill themselves in'],['new','Vitamin D, thyroid (TSH), HbA1c and ferritin added to the markers'],['imp','Saving results in the Bloodwork analyzer now asks for the date the blood was taken']]},
+  {v:'3.40',d:'2026-11-28',items:[['fix','Progress photos: a clear Save photos step with the date taken, and unsaved photos are kept if you leave'],['fix','Compare works with any two saved photos, even from the same day'],['imp','Smaller remove buttons on photo thumbnails, so faces stay visible'],['fix','The page behind a pop-up no longer scrolls when you swipe'],['fix','Use this plan, Build a new plan and other "Are you sure?" steps now work in viewers that block pop-ups: BioNyx asks in its own box'],['new','A clear notice when a viewer can\'t save your data, so you know to open BioNyx in Safari or Chrome'],['fix','Photo errors say what went wrong, stay on screen longer, and close with a tap'],['fix','Photos in more formats can be added'],['fix','Fuel: swiping the button row sideways scrolls it instead of changing the day'],['fix','Starting weights: the unit sits inside its box and long names wrap instead of being cut'],['imp','The same shaded muscle figure is used everywhere, including plans'],['fix','The CURRENT label in the setup picker no longer covers the mode name']]},
   {v:'3.39',d:'2026-11-28',items:[['imp','Considering enhancement? is now only in Enhanced mode, at the top of Resources'],['new','One set of terms now covers the whole app, Natural and Enhanced. Everyone reads and accepts them once when they first open BioNyx'],['imp','The terms now cover training, nutrition and your data as well as the PED library'],['imp','Find the terms any time under More > About, or search for Terms']]},
   {v:'3.38',d:'2026-11-28',items:[['new','Line up progress photos: move, resize, turn and tilt the newer photo, or tap head and feet to match them'],['new','Text size: Standard, Large or Larger in More > Display'],['imp','Bigger buttons and text everywhere, with one clear style for main, other and delete buttons'],['imp','Fewer words on every screen; extra detail sits behind the (i) button'],['imp','Settings always sit behind the gear at the top right'],['imp','Screen readers read every button, chart and muscle map with the real numbers, and keyboard users get a Skip to content link'],['imp','All text meets WCAG AA contrast in dark and light'],['fix','Natural mode no longer mentions PEDs on the supplement, substance, learn and guide pages'],['fix','Dose slider labels no longer overlap, and the LIVE workout clock fits on small phones'],['fix','Erase everything no longer causes a false missing-data warning']]},
 {v:'3.37',d:'2026-11-27',items:[['new','Search packaged foods online and scan barcodes to add them'],['new','Every exercise has a picture: a photo or an animated figure with the worked muscles lit'],['new','Plans run in weekly phases (Base, Build, Push, then a lighter week)'],['new','Report issue: a private note of what went wrong that you can copy or share'],['imp','Compounds, Bloodwork, Cycles and the other reference screens rebuilt in the new style'],['imp','Calculators, Backup and the small forms rebuilt with bigger fields and steppers'],['imp','Bigger Play demo button'],['imp','Muscle maps easier to read in dark and light'],['fix','Exercise photos no longer show the wrong move for some exercises']]},
@@ -13718,7 +13862,7 @@ const _a5RenderPT=renderPhotoTimeline;
 renderPhotoTimeline=function(){ const r=_a5RenderPT.apply(this,arguments); try{ a5PhotoEntry(); }catch(e){} return r; };
 function a5PhotoEntry(){ const host=document.getElementById('tracker-photos'); if(!host) return; const old=host.querySelector('.a5cmpentry'); if(old) old.remove();
   const n=a5Photos().length, can=n>=2;
-  host.insertAdjacentHTML('afterbegin',`<button class="frlink a5cmpentry ${can?'':'off'}" ${can?'':'aria-disabled="true"'} onclick="a5OpenCompare()"><span class="qic">${xi('compare')}</span><span class="qt"><b>Compare photos</b><small>${can?'Side by side, or slide one over the other':(n?'Add one more photo on another day to compare':'Add photos on two different days to compare them')}</small></span>${can?xi('chev','sm'):`<span class="a5cnt">${n}/2</span>`}</button>`); }
+  host.insertAdjacentHTML('afterbegin',`<button class="frlink a5cmpentry ${can?'':'off'}" ${can?'':'aria-disabled="true"'} onclick="a5OpenCompare()"><span class="qic">${xi('compare')}</span><span class="qt"><b>Compare photos</b><small>${can?'Side by side, or slide one over the other':(n?'Add one more photo to compare':'Add two photos to compare them')}</small></span>${can?xi('chev','sm'):`<span class="a5cnt">${n}/2</span>`}</button>`); }
 function a5OpenCompare(){ const ph=a5Photos();
   if(ph.length<2){ toast(ph.length?'You need a second photo to compare. Add one with your next weigh-in.':'Add progress photos on two different days, then compare them here.'); return; }
   a5C.a=ph[0].id; a5C.b=ph[ph.length-1].id; a5C.side='b'; a5C.pos=50;
@@ -13736,7 +13880,7 @@ function a5Hyd(root){ (root||document).querySelectorAll('img[data-a5ph]').forEac
   phGet(id).then(d=>{ if(d){ a5PhC[id]=d; img.src=d; } else { const w=img.parentNode; if(w&&w.classList) w.classList.add('a5miss'); } }).catch(()=>{}); }); }
 function a5CPaint(){ const el=document.getElementById('a5cmp'); if(!el) return; const ph=a5Photos();
   const top=`<div class="a5ctop"><span></span><h2>Compare</h2><button class="a5cx close" onclick="a5CloseCompare()" aria-label="Close">${si('x')}</button></div>`;
-  if(ph.length<2){ el.innerHTML=`<div class="a5cv">${top}<div class="a5empty"><span class="a5eic">${xi('camera')}</span><b>Two photos needed</b><span>Add progress photos on two different days and they will line up here.</span></div></div>`; return; }
+  if(ph.length<2){ el.innerHTML=`<div class="a5cv">${top}<div class="a5empty"><span class="a5eic">${xi('camera')}</span><b>Two photos needed</b><span>Add two progress photos and they will line up here.</span></div></div>`; return; }
   const oldStrip=el.querySelector('.a5strip'); const sl=oldStrip?oldStrip.scrollLeft:null;
   const A=ph.find(p=>p.id===a5C.a)||ph[0], B=ph.find(p=>p.id===a5C.b)||ph[ph.length-1]; a5C.a=A.id; a5C.b=B.id;
   const ia=a5PhInfo(A), ib=a5PhInfo(B), U=bwUnit();
@@ -16152,6 +16296,525 @@ document.addEventListener('touchmove',e=>{ const top=slTop(); if(!top) return; i
 document.addEventListener('wheel',e=>{ const top=slTop(); if(!top) return; const tg=e.target&&e.target.nodeType===1?e.target:null;
   if(!tg||!top.contains(tg)||!slCanScroll(tg,top,-e.deltaX,-e.deltaY)) e.preventDefault(); },{passive:false,capture:true});
 /* ==== /SL scroll-lock ==== */
+
+/* ==== PS photo-save ==== */
+/* Photos picked in Progress photos are only kept once they are saved as an entry. Make that step visible:
+   a "not saved yet" note with the date and a Save photos button right under the thumbnails; unsaved picks
+   survive a reload; Compare explains what to do instead of just saying two days are needed. */
+let psReady=false;   /* stays false until unsaved picks from last time are back, so an early render can't forget them */
+function psSyncPending(){ if(!psReady) return; try{ const ids=pendingPhotos.map(p=>p.id); if(ids.length) store.pendingPh=ids; else delete store.pendingPh; saveStore(); }catch(e){} }
+try{ const _psR=renderPendingPhotos; renderPendingPhotos=function(){ const r=_psR.apply(this,arguments);
+  try{ const el=document.getElementById('pending-photos'); const old=document.getElementById('ps-box'); if(old) old.remove();
+    if(el&&pendingPhotos.length){ const n=pendingPhotos.length; const tk=document.getElementById('tk-date'); const d=(tk&&tk.value)||todayKey();
+      const box=document.createElement('div'); box.id='ps-box'; box.className='psbox';
+      box.innerHTML=`<div class="psnote" role="status"><span class="psdot" aria-hidden="true"></span>${n} photo${n>1?'s':''} not saved yet</div>
+        <label class="psdate"><span>Date taken</span><input type="date" id="ps-date" value="${d}" max="${todayKey()}"></label>
+        <button class="xbtn pssave" onclick="psSave()">${xi('lncheck')}Save photo${n>1?'s':''}</button>`;
+      el.insertAdjacentElement('afterend',box); } }catch(e){}
+  psSyncPending(); return r; }; }catch(e){}
+function psSave(){ const d=(document.getElementById('ps-date')||{}).value||todayKey(); const tk=document.getElementById('tk-date'); if(tk) tk.value=d;
+  const n=pendingPhotos.length; const before=(store.tracker||[]).length; addTrackEntry();
+  if((store.tracker||[]).length>before){ delete store.pendingPh; try{ saveStore(); }catch(e){} toast(n>1?n+' photos saved':'Photo saved'); try{ renderTracker(); }catch(e){} } }
+try{ const _psCmp=a5OpenCompare; a5OpenCompare=function(){ const ph=a5Photos();
+  if(ph.length<2&&pendingPhotos.length){ if(ph.length+pendingPhotos.length>=2) toast('Save your photos first: tap Save photos under them, then compare.'); else toast('Save this photo, then add one more to compare.'); const b=document.getElementById('ps-box'); if(b) try{ b.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} return; }
+  if(ph.length<2){ toast(ph.length?'Add one more photo to compare. Any day works, even today.':'Add two progress photos, then compare them here.'); return; }
+  return _psCmp.apply(this,arguments); }; }catch(e){}
+/* picks that were never saved come back after a reload */
+function psRestore(tries){ const ids=Array.isArray(store.pendingPh)?store.pendingPh.slice(0,8):[]; if(!ids.length){ psReady=true; return; }
+  Promise.all(ids.map(id=>phGet(id).then(data=>data?{id,data}:null))).then(list=>{ const got=list.filter(Boolean);
+    if(got.length<ids.length&&tries<4){ setTimeout(()=>psRestore(tries+1),400); return; }   /* photo storage can be slow to open right after a reload */
+    psReady=true; const have=new Set(pendingPhotos.map(p=>p.id)); got.forEach(p=>{ if(!have.has(p.id)) pendingPhotos.push(p); }); try{ renderPendingPhotos(); }catch(e){} },()=>{ psReady=true; }); }
+setTimeout(()=>{ try{ psRestore(0); }catch(e){ psReady=true; } },0);   /* after init has loaded the store */
+/* ==== /PS photo-save ==== */
+
+/* ==== LH lab-history ==== */
+/* Lab results: every blood test with the date it was taken, trends per marker against the normal range,
+   side-by-side comparison of two tests, and a printable summary. Works in Natural and Enhanced mode.
+   Tests live in store.labs (the same list the Bloodwork analyzer saves to), so Backup already covers them. */
+try{
+  LB.panels.push({ id:'general', name:'General Health', markers:[
+    {id:'vitd', name:'Vitamin D (25-OH)', unit:'ng/mL', low:30, high:100, concern:'both',
+     means:'Vitamin D status. Low levels are common in winter and with little sun.', drivers:'Sun exposure, diet and supplements.',
+     guidLow:['Low vitamin D is common. Ask your doctor whether a supplement makes sense for you.'], guidHigh:['Very high usually comes from high-dose supplements. Check your dose with a doctor.']},
+    {id:'tsh', name:'TSH (thyroid)', unit:'mIU/L', low:0.4, high:4.0, concern:'both',
+     means:'Thyroid-stimulating hormone, the main thyroid screening test.', drivers:'Thyroid health, some medications, illness.',
+     guidLow:['Low TSH can point to an overactive thyroid. Worth a doctor\u2019s review.'], guidHigh:['High TSH can point to an underactive thyroid. Worth a doctor\u2019s review.']},
+    {id:'a1c', name:'HbA1c', unit:'%', low:4.0, high:5.6, concern:'high',
+     means:'Average blood sugar over the last 2 to 3 months.', drivers:'Diet, activity, body weight and genetics.',
+     guidHigh:['5.7 to 6.4% is the prediabetes range; 6.5% and up needs a doctor.']},
+    {id:'ferritin', name:'Ferritin', unit:'ng/mL', low:24, high:336, lowF:11, highF:307, concern:'both',
+     means:'Your body\u2019s iron stores.', drivers:'Diet, blood loss or donation, inflammation.',
+     guidLow:['Low iron stores can cause tiredness. Ask a doctor before taking iron.'], guidHigh:['High ferritin can follow inflammation or iron overload. Worth a doctor\u2019s review.']}
+  ]});
+  Object.assign(LB_ALIAS,{ vitd:['vitamin d, 25','25-hydroxy','25-oh','25 oh','vitamin d','vit d'], tsh:['thyroid stimulating','tsh'],
+    a1c:['hemoglobin a1c','haemoglobin a1c','hba1c','a1c','glycated'], ferritin:['ferritin'] });
+}catch(e){}
+const LH_ABOUT={ total_t:'Main male sex hormone. Affects energy, muscle, mood and libido.', free_t:'The part of testosterone that is free to act in the body.',
+  shbg:'Protein that carries sex hormones in the blood. More SHBG leaves less of them free to act.', lh:'Brain signal that drives your body\u2019s own hormone production.',
+  fsh:'Brain signal involved in fertility.', e2:'The main estrogen. Men need some too, for bones, joints and libido.',
+  tc:'All the cholesterol in your blood.', hdl:'The \u201cgood\u201d cholesterol that helps clear the rest. Higher is better.',
+  ldl:'The cholesterol most linked to heart disease. Lower is better.', trig:'Fat in the blood. Rises with sugar, alcohol and big late meals.',
+  ast:'Liver and muscle enzyme. Hard training can raise it for a few days, so test rested.', alt:'Liver enzyme. Hard training can nudge it up too.',
+  glucose:'Blood sugar after not eating for 8 hours or more.', bun:'Waste cleared by the kidneys. A high-protein diet can raise it.',
+  creatinine:'Muscle waste cleared by the kidneys. Muscular people often read a little high.', rbc:'Number of red blood cells, which carry oxygen.',
+  hct:'Share of your blood made of red cells. Too high thickens the blood.', hgb:'The oxygen-carrying protein in red cells.',
+  vitd:'Vitamin D status. Low levels are common in winter.', tsh:'The main thyroid screening test.', a1c:'Average blood sugar over the last 2 to 3 months.', ferritin:'Your body\u2019s iron stores.' };
+const LH={ sel:null, a:null, b:null, form:null, ent:'type' };
+/* Natural mode leaves out the two testosterone markers, matching how the rest of Natural mode avoids that wording. Their values are kept. */
+const LH_NAT_HIDE=['total_t','free_t'];
+const lhVis=m=>!(store.mode==='natural'&&LH_NAT_HIDE.includes(m.id));
+const lhM=()=>LB.panels.flatMap(p=>p.markers).filter(lhVis);
+const lhById=id=>lhM().find(m=>m.id===id);
+/* ---------- safe readers: saved data can be old, partial or hand-edited ---------- */
+function lhAll(){ return Array.isArray(store.labs)?store.labs:[]; }
+function lhFind(id){ return id==null?null:lhAll().find(t=>t&&typeof t==='object'&&String(t.id)===String(id))||null; }
+function lhV(t,id){ const o=t&&t.vals&&typeof t.vals==='object'?t.vals:null; const v=o?o[id]:null; if(v==null||v===''||typeof v==='boolean') return null; const n=+v; return isFinite(n)?n:null; }
+function lhBp(t){ const b=t&&t.bp; if(!b||typeof b!=='object') return null; const s=+b.sys, d=+b.dia; if(b.sys==null||!isFinite(s)||s<=0) return null; return {sys:s,dia:(b.dia!=null&&isFinite(d)&&d>0)?d:null}; }
+function lhBpStat(bp){ return (bp.sys>=140||bp.dia>=90)?'hi':(bp.sys>=130||bp.dia>=85)?'bord':'ok'; }
+function lhBpTxt(bp){ return lhNum(bp.sys)+'/'+(bp.dia!=null?lhNum(bp.dia):'--'); }
+/* the date the blood was taken, as local YYYY-MM-DD, or '' when a saved test has none */
+function lhDay(t){ const d=t&&t.date; if(typeof d==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(d)) return d;   /* a full timestamp becomes the local day it falls on */
+  try{ const x=d?new Date(d):null; if(x&&!isNaN(x)) return fmtLocal(x); }catch(e){} return typeof d==='string'&&/^\d{4}-\d{2}-\d{2}/.test(d)?d.slice(0,10):''; }
+/* an id as a JS string literal that is safe inside a double-quoted onclick attribute */
+function lhQ(id){ return esc(JSON.stringify(String(id))); }
+function lhFocus(sel){ setTimeout(()=>{ try{ const e=document.querySelector(sel); if(e) e.focus(); }catch(x){} },160); }
+/* oldest first; tests from the same day keep the order they were added in (new tests are added at the front of store.labs) */
+function lhTests(){ return lhAll().map((t,i)=>[t,i]).filter(([t])=>t&&typeof t==='object'&&!Array.isArray(t))
+  .map(x=>{ if(x[0].id==null||x[0].id==='') x[0].id=uid(); return x; })
+  .sort((a,b)=>lhDay(a[0]).localeCompare(lhDay(b[0]))||b[1]-a[1]).map(x=>x[0]); }
+function lhFmt(d){ if(!d) return 'Date not set'; try{ const x=new Date(String(d)+'T12:00:00'); if(isNaN(x)) return String(d); return x.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return String(d); } }
+function lhNum(v){ const n=+v; if(!isFinite(n)) return ''; return Math.abs(n)>=100?String(Math.round(n*10)/10):String(Math.round(n*100)/100); }
+function lhRange(m){ const lo=mLow(m), hi=mHigh(m); if(hi>=900) return 'over '+lo; if(!(lo>0)) return 'under '+hi; return lo+'\u2013'+hi; }
+function lhStat(m,v){ try{ return labStatus(m,+v); }catch(e){ return 'ok'; } }
+const lhBad=s=>s==='hi'||s==='lo'||s==='crit';
+function lhCount(t){ return lhM().filter(m=>lhV(t,m.id)!=null).length+(lhBp(t)?1:0); }
+function lhFlagged(t){ const bp=lhBp(t); return lhM().filter(m=>{ const v=lhV(t,m.id); return v!=null&&lhBad(lhStat(m,v)); }).length+(bp&&lhBpStat(bp)==='hi'?1:0); }
+function lhChip(s){ const st=ST[s]||ST.ok; return `<span class="statuschip ${st[1]} lhchip">${st[0]}</span>`; }
+/* Change from prev to cur. Green/red only when the direction is clearly better/worse for this marker:
+   concern 'high' = lower is better, 'low' = higher is better, but never "better" when it moves out of the range on the other side.
+   concern 'both' stays neutral. Screen readers get "up/down ..., better/worse" instead of the triangle. */
+function lhDelta(m,prev,cur){ if(prev==null||cur==null||!isFinite(prev)||!isFinite(cur)) return ''; const d=cur-prev; if(Math.abs(d)<1e-9) return `<span class="lhd same">no change</span>`;
+  const lo=mLow(m), hi=mHigh(m), hasLo=lo>0&&!m.noLow, hasHi=hi<900; let dir=0;
+  if(m.concern==='high') dir=d<0?(hasLo&&cur<lo?-1:1):(hasLo&&prev<lo&&cur<=hi?1:-1);
+  else if(m.concern==='low') dir=d>0?(hasHi&&cur>hi?-1:1):(hasHi&&prev>hi&&cur>=lo?1:-1);
+  const n=lhNum(Math.abs(d));
+  return `<span class="lhd ${dir>0?'good':dir<0?'bad':''}"><span aria-hidden="true">${d>0?'\u25b2':'\u25bc'} ${n}</span><span class="lhsr">${d>0?'up':'down'} ${n}${dir>0?', better':dir<0?', worse':''}</span></span>`; }
+/* ---------- chart ---------- */
+function lhChart(m,pts,W){ W=W||330; const H=170,pl=44,pr=12,pt=14,pb=30; const lo=mLow(m), hi=mHigh(m);
+  const vs=pts.map(p=>p.v); let ymin=Math.min(...vs), ymax=Math.max(...vs); if(lo>0) ymin=Math.min(ymin,lo); if(hi<900) ymax=Math.max(ymax,hi);
+  if(ymax===ymin){ ymax+=1; ymin=Math.max(0,ymin-1); } const pad=(ymax-ymin)*0.12; ymin=Math.max(0,ymin-pad); ymax+=pad;
+  const tm=pts.map(p=>p.d?new Date(p.d+'T12:00:00').getTime():NaN), byTime=tm.every(isFinite), t0=tm[0], t1=tm[tm.length-1];
+  const X=i=>pts.length<2?pl+(W-pl-pr)/2:byTime?(t1===t0?pl+(W-pl-pr)/2:pl+(W-pl-pr)*((tm[i]-t0)/(t1-t0))):pl+(W-pl-pr)*(i/(pts.length-1));
+  const Y=v=>pt+(H-pt-pb)*(1-(v-ymin)/(ymax-ymin)); const r1=v=>Math.round(v*10)/10;
+  const bLo=lo>0?Math.max(lo,ymin):ymin, bHi=hi<900?Math.min(hi,ymax):ymax;
+  const band=`<rect class="lhband" x="${pl}" y="${r1(Y(bHi))}" width="${W-pl-pr}" height="${r1(Math.max(0,Y(bLo)-Y(bHi)))}" rx="4"/>`;
+  const xy=pts.map((p,i)=>[r1(X(i)),r1(Y(p.v))]);
+  const line=xy.length>1?`<polyline class="lhline" points="${xy.map(a=>a.join(',')).join(' ')}"/>`:'';
+  const dots=pts.map((p,i)=>`<circle class="lhdot ${lhStat(m,p.v)}" cx="${xy[i][0]}" cy="${xy[i][1]}" r="5.5"/>`).join('');
+  const tk=v=>{ const r=ymax-ymin; return r>=20?String(Math.round(v)):r>=2?String(Math.round(v*10)/10):String(Math.round(v*100)/100); };
+  const yl=[ymax,(ymin+ymax)/2,ymin].map(v=>`<text class="lhax" x="${pl-6}" y="${r1(Y(v)+4)}" text-anchor="end">${tk(v)}</text>`).join('');
+  /* axis dates: full dates when they fit side by side (13px mono is about 8px a character), month and year when the chart is narrow */
+  const d0=lhFmt(pts[0].d), d1=lhFmt(pts[pts.length-1].d), fits=(d0.length+d1.length)*8+16<=W-pl-pr;
+  const short=d=>{ try{ const x=new Date(d+'T12:00:00'); return isNaN(x)?lhFmt(d):x.toLocaleDateString(undefined,{month:'short',year:'numeric'}); }catch(e){ return lhFmt(d); } };
+  const xa=fits?d0:short(pts[0].d), xb=fits?d1:short(pts[pts.length-1].d);
+  const xl=`<text class="lhax" x="${pl}" y="${H-8}">${esc(xa)}</text>`+(pts.length>1?`<text class="lhax" x="${W-pr}" y="${H-8}" text-anchor="end">${esc(xb)}</text>`:'');
+  const last=pts[pts.length-1], ls=(ST[lhStat(m,last.v)]||ST.ok)[0].toLowerCase();
+  const lab=`${m.name}: ${pts.length} test${pts.length>1?'s':''}${pts.length>1?` from ${lhFmt(pts[0].d)} to ${lhFmt(last.d)}, ${lhNum(pts[0].v)} to ${lhNum(last.v)} ${m.unit}`:`, ${lhNum(last.v)} ${m.unit}`}. Latest is ${ls}. Normal range ${lhRange(m)} ${m.unit}.`;
+  const evs=(typeof msEvents==='function'&&byTime&&pts.length>1&&t1>t0)?msEvents(pts[0].d,pts[pts.length-1].d):[];
+  const evl=evs.map((e,i)=>{ const x=r1(pl+(W-pl-pr)*((new Date(e.date+'T12:00:00').getTime()-t0)/(t1-t0))); return `<line class="lhev" x1="${x}" x2="${x}" y1="${pt}" y2="${H-pb}"/><g class="lhevm"><circle cx="${x}" cy="${pt}" r="9"/><text x="${x}" y="${pt+4}" text-anchor="middle">${i+1}</text></g>`; }).join('');
+  const lab2=evs.length?lab+` ${evs.length} stack change${evs.length>1?'s':''} in this period, listed below the chart.`:lab;
+  return `<svg class="lhsvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(lab2)}">${band}${evl}${yl}${line}${dots}${xl}</svg>`; }
+/* ---------- page ---------- */
+function lhPick(id){ LH.sel=id; lhRender(); lhFocus(`.lhc[data-k="${id}"]`); }
+function lhRender(){ const host=document.getElementById('labhist-body'); if(!host) return; const T=lhTests(); const enh=store.mode!=='natural';
+  const head=`<div class="phd"><div class="v3k">\u25c7 HEALTH</div><h1 class="phd-t">Lab results</h1><p class="phd-l">Every blood test, over time.</p></div>`;
+  const acts=`<div class="lhacts"><button class="xbtn" onclick="lhAdd()">${xi('plus')}Add a test</button>${T.length>1?`<button class="xbtn ghost" onclick="lhCompare()">Compare</button>`:''}${T.length?`<button class="xbtn ghost" onclick="lhPrint()">Print</button>`:''}</div>`;
+  if(!T.length){ host.innerHTML=head+acts+`<div class="lhempty"><b>No tests yet</b><span>Add your first blood test. Use the date the blood was taken, so older reports land in the right place. Once you have two, each marker gets a trend chart.</span>${enh?`<button class="xbtn ghost" onclick="go('labs')">Open the Bloodwork analyzer</button>`:''}</div>`; return; }
+  const have=lhM().filter(m=>T.some(t=>lhV(t,m.id)!=null));
+  const latest=T[T.length-1];
+  if(!LH.sel||!have.some(m=>m.id===LH.sel)){ const fl=have.find(m=>{ const v=lhV(latest,m.id); return v!=null&&lhBad(lhStat(m,v)); }); LH.sel=(fl||have[0]||{}).id||null; }
+  const chips=have.length?`<div class="lhchips" role="group" aria-label="Pick a marker">${have.map(m=>{ const lt=[...T].reverse().find(t=>lhV(t,m.id)!=null); const fl=!!lt&&lhBad(lhStat(m,lhV(lt,m.id)));
+    return `<button class="lhc ${LH.sel===m.id?'on':''} ${fl?'fl':''}" data-k="${m.id}" aria-pressed="${LH.sel===m.id}" onclick="lhPick('${m.id}')">${fl?'<i class="lhfd" aria-hidden="true"></i>':''}${esc(m.name)}${fl?'<span class="lhsr">, out of range</span>':''}</button>`; }).join('')}</div>`
+    :`<p class="lhhint">No marker values yet. Trend charts appear here once a test has lab values.</p>`;
+  let trend=''; const m=lhById(LH.sel);
+  if(m){ const pts=T.filter(t=>lhV(t,m.id)!=null).map(t=>({d:lhDay(t),v:lhV(t,m.id),id:t.id}));
+    const cw=host.clientWidth>0?Math.round(Math.max(240,Math.min(640,host.clientWidth-34))):330;
+    const rows=[...pts].reverse().map((p,i,a)=>{ const prev=a[i+1]; return `<div class="lhvr"><span class="lhvd">${esc(lhFmt(p.d))}</span><b class="lhvv">${lhNum(p.v)} <small>${esc(m.unit)}</small></b>${lhChip(lhStat(m,p.v))}${prev?lhDelta(m,prev.v,p.v):'<span class="lhd"></span>'}</div>`; }).join('');
+    trend=`<div class="lhcard"><div class="lhth"><b>${esc(m.name)}</b><span>Normal ${esc(lhRange(m))} ${esc(m.unit)}</span></div><p class="lhab">${esc(LH_ABOUT[m.id]||'')}</p>${lhChart(m,pts,cw)}${(typeof msEvList==='function'&&pts.length>1)?msEvList(pts[0].d,pts[pts.length-1].d):''}${pts.length<2?'<p class="lhhint">Add another test to see a trend.</p>':''}<div class="lhvals">${rows}</div></div>`; }
+  const list=[...T].reverse().map(t=>{ const n=lhCount(t), f=lhFlagged(t), nm=t.lab||t.name;
+    return `<button class="lhrow" data-id="${esc(String(t.id))}" onclick="lhOpen(${lhQ(t.id)})"><span class="lhrd"><b>${esc(lhFmt(lhDay(t)))}</b><small>${esc(nm!=null&&nm!==''?String(nm):'Blood test')}</small><span class="lhrm">${n?(f?`<span class="statuschip st-hi lhchip">${f} flagged</span>`:`<span class="statuschip st-ok lhchip">All in range</span>`):''}<span class="lhrn">${n?`${n} result${n===1?'':'s'}`:'No values to show'}</span></span></span>${xi('chev','sm')}</button>`; }).join('');
+  host.innerHTML=head+acts+`<div class="xsec">Trends</div>`+chips+trend+`<div class="xsec">Tests</div><div class="lhlist">${list}</div>`
+    +`<p class="lhnote">Ranges are typical adult ranges${store.sex==='female'?' for women':''}. Your lab\u2019s own ranges may differ slightly. This is not medical advice; review results with your doctor.</p>`;
+  try{ const on=host.querySelector('.lhc.on'); if(on){ const r=on.parentNode; if(on.offsetLeft+on.offsetWidth>r.clientWidth) r.scrollLeft=on.offsetLeft-16; } }catch(e){} }
+/* ---------- add / edit ---------- */
+function lhAdd(pre){ pre=pre||{}; const ex=pre.id!=null?lhFind(pre.id):null; const src=ex?ex.vals:pre.vals; const vals={};
+  if(src&&typeof src==='object') Object.keys(src).forEach(k=>{ const n=lhV({vals:src},k); if(n!=null) vals[k]=n; });
+  const bp=lhBp(ex||{bp:pre.bp});
+  LH.form={ id:ex?ex.id:null, date:(ex&&lhDay(ex))||pre.date||todayKey(), lab:(ex&&typeof ex.lab==='string')?ex.lab:'', vals, bp:bp?{sys:bp.sys,dia:bp.dia}:{sys:null,dia:null}, goal:(ex&&ex.goal)||pre.goal||null };
+  LH.ent='type'; lhForm(); }
+function lhEnt(e){ LH.ent=e; lhForm(); lhFocus(`#xsheet .lhseg button[data-e="${e}"]`); }
+function lhForm(){ const F=LH.form; if(!F) return;
+  const grid=LB.panels.filter(p=>p.markers.some(lhVis)).map(p=>`<div class="lhph">${esc(p.name)}</div><div class="lhgrid">${p.markers.filter(lhVis).map(m=>`<label class="lhf"><span>${esc(m.name)} <i>${esc(m.unit)}</i></span><input inputmode="decimal" type="text" data-k="${m.id}" value="${F.vals[m.id]!=null?esc(String(F.vals[m.id])):''}" oninput="lhSetV(this)" aria-label="${esc(m.name)} in ${esc(m.unit)}"></label>`).join('')}</div>`).join('')
+    +`<div class="lhph">Blood pressure</div><div class="lhgrid"><label class="lhf"><span>Systolic <i>mmHg</i></span><input inputmode="numeric" type="text" data-bp="sys" value="${F.bp.sys!=null?esc(String(F.bp.sys)):''}" oninput="lhSetBp(this)"></label><label class="lhf"><span>Diastolic <i>mmHg</i></span><input inputmode="numeric" type="text" data-bp="dia" value="${F.bp.dia!=null?esc(String(F.bp.dia)):''}" oninput="lhSetBp(this)"></label></div>`;
+  xsheet(sheetHd(F.id?'Edit test':'Add a test','xsheet')+`<div class="xbody lhfm">
+    <div class="lhtop"><label class="lhf"><span>Date taken</span><input type="date" id="lh-date" value="${esc(F.date)}" max="${todayKey()}" onchange="LH.form.date=this.value"></label>
+    <label class="lhf"><span>Lab or clinic <i>(optional)</i></span><input type="text" id="lh-lab" maxlength="60" value="${esc(F.lab)}" oninput="LH.form.lab=this.value" placeholder="e.g. Quest"></label></div>
+    <div class="xseg lhseg" role="group" aria-label="How to enter results"><button data-e="type" class="${LH.ent==='type'?'on':''}" aria-pressed="${LH.ent==='type'}" onclick="lhEnt('type')">Type values</button><button data-e="paste" class="${LH.ent==='paste'?'on':''}" aria-pressed="${LH.ent==='paste'}" onclick="lhEnt('paste')">Paste report</button></div>
+    ${LH.ent==='paste'?`<p class="lhhint">Paste the text of your lab report. Recognised markers are filled in for you to check.</p><textarea class="xta lhta" id="lh-paste" aria-label="Lab report text" placeholder="HDL 52 mg/dL&#10;LDL 96 mg/dL&#10;Vitamin D 34 ng/mL"></textarea><button class="xbtn ghost wide" onclick="lhParse()">Fill in values</button><p class="lhhint" id="lh-pst" role="status"></p>`:''}
+    <p class="lhhint">Fill in only what your report has. Units are shown next to each marker.</p>${grid}
+    <div class="lhbtm"><button class="xbtn ghost" onclick="closeSheet('xsheet')">Cancel</button><button class="xbtn" onclick="lhSave()">${xi('lncheck')}Save test</button></div></div>`);
+}
+function lhSetV(el){ const k=el.dataset.k, s=String(el.value||'').trim().replace(',','.'); if(s===''){ delete LH.form.vals[k]; return; } const n=parseFloat(s); if(isFinite(n)) LH.form.vals[k]=n; }
+function lhSetBp(el){ const k=el.dataset.bp, n=parseFloat(String(el.value||'').trim()); LH.form.bp[k]=isFinite(n)?n:null; }
+/* Paste parser. For each marker name it takes the first number after the name on the same line (or on the next line when the
+   report puts each column on its own line). It skips numbers that are part of a name or code (25-OH, FT4, lab code 01) and gives up
+   on a line whose first number is a reference limit (> OR = 40, <200) or a range (65-99), so it never reads the range as the result. */
+const LH_UNIT=/^(mg|ng|pg|ug|mcg|g\/|u\/|iu|miu|mmol|nmol|pmol|umol|mm|ml|x10|k\/|m\/)/;
+function lhPickNum(s,e){ const nl=s.indexOf('\n',e); let line=s.slice(e,nl<0?s.length:nl);
+  if(!/\d/.test(line)&&nl>=0){ const nx=s.slice(nl+1).split('\n')[0]; if(/^\s*[<>]?\s*\d/.test(nx)) line=' '+nx; }
+  const re=/\d+(?:\.\d+|,\d{1,2}(?!\d))?/g; let m;
+  while((m=re.exec(line))){ const i=m.index, pre=line.slice(0,i), post=line.slice(i+m[0].length);
+    if(/[a-z0-9.,]$/.test(pre)) continue;
+    if(/^-?[a-z]/.test(post)&&!LH_UNIT.test(post)) continue;
+    if(/^0\d+$/.test(m[0])) continue;
+    if(/(<|>|=|\bor|\bto)\s*$/.test(pre)) return null;
+    if(/^\s*-\s*\d/.test(post)) return null;
+    return parseFloat(m[0].replace(',','.')); }
+  return null; }
+function lhParseText(txt){ const out={}; let low=String(txt||'').toLowerCase().replace(/\r/g,'').replace(/[\u2010-\u2015\u2212]/g,'-').replace(/\u2264/g,'<').replace(/\u2265/g,'>');
+  const list=[]; lhM().forEach(m=>(LB_ALIAS[m.id]||[m.name.toLowerCase()]).forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);   /* longest names first, so "hemoglobin a1c" is not read as hemoglobin */
+  list.forEach(([id,a])=>{ if(out[id]!=null) return; const re=new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'); let mm;
+    while((mm=re.exec(low))){ const s=mm.index, e=s+mm[0].length;
+      if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*\//.test(low.slice(e,e+3))) continue;   /* non-HDL, estimated average glucose, BUN/creatinine ratio */
+      const v=lhPickNum(low,e); if(v!=null){ out[id]=v; low=low.slice(0,s)+' '.repeat(e-s)+low.slice(e); break; } } });
+  let bp=null; const bre=/(^|[^\d\/.])(\d{2,3})\s*\/\s*(\d{2,3})(?![\d\/.])/g; let b;
+  while((b=bre.exec(low))){ const s=+b[2], d=+b[3]; if(s>=70&&s<=260&&d>=30&&d<=160&&s>d){ bp={sys:s,dia:d}; break; } }
+  return {vals:out,bp}; }
+function lhParse(){ const ta=document.getElementById('lh-paste'); const r=lhParseText(ta?ta.value:''); const n=Object.keys(r.vals).length+(r.bp?1:0);
+  Object.assign(LH.form.vals,r.vals); if(r.bp) LH.form.bp=r.bp; const keep=ta?ta.value:'';
+  if(n){ LH.ent='type'; lhForm(); const k=Object.keys(r.vals)[0]; lhFocus(k?`#xsheet input[data-k="${k}"]`:'#xsheet input[data-bp="sys"]'); toast(`Filled in ${n} value${n>1?'s':''}. Check them, then Save test.`); }
+  else{ const st=document.getElementById('lh-pst'); if(st) st.textContent='No markers recognised. You can type the values instead.'; toast('No markers recognised. You can type the values instead.'); if(ta) ta.focus(); } }
+function lhSave(){ const F=LH.form; if(!F) return; const d=(document.getElementById('lh-date')||{}).value||F.date;
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast('Pick the date the blood was taken'); return; } if(d>todayKey()){ toast('The date can\u2019t be in the future'); return; }
+  const vals={}; Object.keys(F.vals).forEach(k=>{ const n=+F.vals[k]; if(lhById(k)&&isFinite(n)&&n>=0&&n<100000) vals[k]=n; });
+  const bp=(F.bp&&F.bp.sys>0)?{sys:F.bp.sys,dia:F.bp.dia>0?F.bp.dia:null}:{sys:null,dia:null};
+  if(!Object.keys(vals).length&&!bp.sys){ toast('Enter at least one value'); return; }
+  const lab=String((document.getElementById('lh-lab')||{}).value||F.lab||'').trim().slice(0,60);
+  store.labs=lhAll(); const t=F.id!=null?lhFind(F.id):null; let id;
+  if(t){ /* markers the form does not show (hidden in Natural mode, or from an older version) keep their stored values */
+    const shown=new Set(lhM().map(m=>m.id)), old=t.vals&&typeof t.vals==='object'?t.vals:{}; Object.keys(old).forEach(k=>{ if(!shown.has(k)&&vals[k]==null) vals[k]=old[k]; });
+    const name=lab||((t.lab==null&&t.name)?t.name:'Blood test');   /* panels saved before Lab results have a name but no lab: keep the name */
+    Object.assign(t,{date:d,lab,name,vals,bp}); id=t.id; }
+  else{ id=uid(); store.labs.unshift({id,name:lab||'Blood test',lab,date:d,vals,bp,goal:F.goal||(store.mode!=='natural'?labGoal:'health')}); }
+  saveStore(); closeSheet('xsheet'); LH.form=null; toast(t?'Test updated':'Test saved to Lab results'); if(curView==='labhist') lhRender(); else go('labhist');
+  lhFocus(`.lhrow[data-id="${id}"]`); }
+/* ---------- one test ---------- */
+function lhPrev(t){ const T=lhTests(); const i=T.indexOf(t); return i>0?T[i-1]:null; }
+function lhOpen(id){ const t=lhFind(id); if(!t) return; const prev=lhPrev(t), bp=lhBp(t);
+  let rows=LB.panels.map(p=>{ const ms=p.markers.filter(m=>lhVis(m)&&lhV(t,m.id)!=null); if(!ms.length) return '';
+    return `<div class="lhph">${esc(p.name)}</div>`+ms.map(m=>{ const v=lhV(t,m.id), pv=prev?lhV(prev,m.id):null;
+      return `<div class="lhtr"><span class="lhtn"><b>${esc(m.name)}</b><small>Normal ${esc(lhRange(m))}</small></span><span class="lhtv"><b>${lhNum(v)}</b> <small>${esc(m.unit)}</small></span>${lhChip(lhStat(m,v))}${lhDelta(m,pv,v)||'<span class="lhd"></span>'}</div>`; }).join(''); }).join('')
+    +(bp?`<div class="lhph">Blood pressure</div><div class="lhtr"><span class="lhtn"><b>Blood pressure</b><small>Under 130/85</small></span><span class="lhtv"><b>${lhBpTxt(bp)}</b> <small>mmHg</small></span>${lhChip(lhBpStat(bp))}<span class="lhd"></span></div>`:'');
+  if(!rows) rows='<p class="lhhint">This test has no values to show.</p>';
+  const nm=t.lab||t.name;
+  xsheet(sheetHd(lhFmt(lhDay(t)),'xsheet')+`<div class="xbody lhfm"><p class="lhsub">${esc(nm!=null&&nm!==''?String(nm):'Blood test')}${prev?` \u00b7 changes are against ${esc(lhFmt(lhDay(prev)))}`:''}</p>${rows}
+    <div class="lhbtm3"><button class="xbtn ghost" onclick="lhAdd({id:${lhQ(t.id)}})">Edit</button>${prev?`<button class="xbtn ghost" onclick="lhCompare(${lhQ(prev.id)},${lhQ(t.id)})">Compare</button>`:''}<button class="xbtn ghost lhdel" onclick="lhDel(${lhQ(t.id)})">${xi('trash')}Delete</button></div>
+    ${store.mode!=='natural'?`<button class="xbtn ghost wide lhan" onclick="closeSheet('xsheet');loadSavedLabs(${lhQ(t.id)})">Open in Bloodwork analyzer</button>`:''}</div>`); }
+function lhDel(id){ const t=lhFind(id); if(!t) return; if(!confirm('Delete the test from '+lhFmt(lhDay(t))+'?\n\nThis removes it from Lab results and its trends.')) return;
+  const i=store.labs.indexOf(t); store.labs=store.labs.filter(x=>x!==t); saveStore(); closeSheet('xsheet'); lhRender(); lhFocus('.lhacts .xbtn');
+  const undo=()=>{ const L=lhAll().slice(); if(!L.includes(t)) L.splice(Math.min(Math.max(i,0),L.length),0,t); store.labs=L; saveStore(); lhRender(); };   /* put back where it was, without dropping anything added since */
+  if(typeof toastUndo==='function') toastUndo('Test deleted','Undo',undo); else toast('Test deleted'); }
+/* ---------- compare ---------- */
+function lhCompare(a,b,foc){ const T=lhTests(); if(T.length<2){ toast('Add a second test to compare'); return; }
+  const ids=T.map(t=>String(t.id)); a=a!=null?String(a):LH.a; b=b!=null?String(b):LH.b;
+  if(!ids.includes(a)) a=ids[ids.length-2]; if(!ids.includes(b)) b=ids[ids.length-1]; if(ids.indexOf(a)>ids.indexOf(b)) [a,b]=[b,a];   /* "Earlier" is always the older test */
+  LH.a=a; LH.b=b; const A=T[ids.indexOf(a)], B=T[ids.indexOf(b)];
+  const opt=sel=>T.map(t=>`<option value="${esc(String(t.id))}" ${String(t.id)===sel?'selected':''}>${esc(lhFmt(lhDay(t)))}${t.lab?' \u00b7 '+esc(String(t.lab)):''}</option>`).join('');
+  const ms=lhM().filter(m=>lhV(A,m.id)!=null||lhV(B,m.id)!=null), shared=ms.filter(m=>lhV(A,m.id)!=null&&lhV(B,m.id)!=null).length;
+  const pa=lhBp(A), pb=lhBp(B);
+  const rows=ms.map(m=>{ const va=lhV(A,m.id), vb=lhV(B,m.id); const s=vb!=null?lhStat(m,vb):null;
+    return `<div class="lhcr"><span class="lhtn"><b>${esc(m.name)}</b><small>${esc(m.unit)} \u00b7 normal ${esc(lhRange(m))}</small></span><span class="lhcv">${va!=null?lhNum(va):'\u2013'}</span><span class="lhcv ${s&&lhBad(s)?'fl':''}">${vb!=null?lhNum(vb):'\u2013'}</span>${lhDelta(m,va,vb)||'<span class="lhd"></span>'}</div>`; }).join('')
+    +(pa||pb?`<div class="lhcr"><span class="lhtn"><b>Blood pressure</b><small>mmHg \u00b7 under 130/85</small></span><span class="lhcv">${pa?lhBpTxt(pa):'\u2013'}</span><span class="lhcv ${pb&&lhBpStat(pb)==='hi'?'fl':''}">${pb?lhBpTxt(pb):'\u2013'}</span><span class="lhd"></span></div>`:'');
+  const note=a===b?'<p class="lhhint">Pick two different tests.</p>':!rows?'<p class="lhhint">Neither test has values to compare.</p>':(!shared&&!(pa&&pb))?'<p class="lhhint">These two tests have no markers in common, so there is no change to show.</p>':'';
+  xsheet(sheetHd('Compare tests','xsheet')+`<div class="xbody lhfm"><div class="lhtop"><label class="lhf"><span>Earlier</span><select id="lh-ca" onchange="lhCompare(this.value,LH.b,'a')">${opt(a)}</select></label><label class="lhf"><span>Later</span><select id="lh-cb" onchange="lhCompare(LH.a,this.value,'b')">${opt(b)}</select></label></div>
+    ${note}${rows?`<div class="lhch" aria-hidden="true"><span>Earlier</span><span>Later</span><span>Change</span></div>${rows}`:''}
+    <p class="lhnote">\u25b2\u25bc show the change from the earlier to the later test. Green means it moved the healthy way, red the other way.</p></div>`);
+  if(foc) lhFocus('#lh-c'+foc); }
+/* ---------- print ---------- */
+function lhPrint(){ const T=lhTests().slice(-6); if(!T.length) return; const ms=lhM().filter(m=>T.some(t=>lhV(t,m.id)!=null)), anyBp=T.some(t=>lhBp(t));
+  const sex=store.sex==='female'?' (women\u2019s ranges)':''; let el=document.getElementById('lhprint'); if(!el){ el=document.createElement('div'); el.id='lhprint'; document.body.appendChild(el); }
+  const cell=(txt,fl)=>`<td${fl?' class="fl"':''}>${txt}${fl?' *':''}</td>`;
+  el.innerHTML=`<h1>Lab results summary</h1><p>Made ${esc(lhFmt(todayKey()))}${sex}. Values outside the typical range are marked with *.</p>
+    <table><thead><tr><th>Marker</th><th>Unit</th><th>Typical range</th>${T.map(t=>`<th>${esc(lhFmt(lhDay(t)))}${t.lab?'<br>'+esc(String(t.lab)):''}</th>`).join('')}</tr></thead><tbody>
+    ${ms.map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.unit)}</td><td>${esc(lhRange(m))}</td>${T.map(t=>{ const v=lhV(t,m.id); return v==null?'<td>\u2013</td>':cell(lhNum(v),lhBad(lhStat(m,v))); }).join('')}</tr>`).join('')}
+    ${anyBp?`<tr><td>Blood pressure</td><td>mmHg</td><td>under 130/85</td>${T.map(t=>{ const bp=lhBp(t); return bp?cell(lhBpTxt(bp),lhBpStat(bp)==='hi'):'<td>\u2013</td>'; }).join('')}</tr>`:''}</tbody></table>
+    <p>Typical adult reference ranges; the lab\u2019s own ranges may differ. For discussion with a doctor, not a diagnosis.</p>`;
+  document.documentElement.classList.add('lhprinting'); const done=()=>document.documentElement.classList.remove('lhprinting');
+  try{ window.addEventListener('afterprint',done,{once:true}); }catch(e){}
+  let t0=Date.now(); try{ window.print(); }catch(e){} if(Date.now()-t0<80){ setTimeout(()=>{ done(); toast('Printing isn\u2019t available here. Open BioNyx in Safari or Chrome to print.'); },50); } }
+/* ---------- wiring: page, menu, search, analyzer save ---------- */
+(function(){ if(!document.getElementById('v-labhist')){ const sec=document.createElement('section'); sec.className='view'; sec.id='v-labhist'; sec.innerHTML='<div id="labhist-body"></div>'; const ref=document.getElementById('v-terms'); (ref&&ref.parentNode||document.querySelector('main.wrap')||document.body).insertBefore(sec,ref||null); } })();
+try{ const _lhGo=go; go=function(t){ const r=_lhGo.apply(this,arguments); try{ if(curView==='labhist') lhRender(); }catch(e){} return r; }; }catch(e){}
+try{ MORE_ICONS.labhist='<path d="M3 20h18"/><path d="M5 16l4-5 3 3 5-7 2 3"/><path d="M17 3.5c-1 1.4-1.6 2.3-1.6 3a1.6 1.6 0 0 0 3.2 0c0-.7-.6-1.6-1.6-3z"/>'; const g=MORE_GROUPS.find(x=>x.h==='Track'); if(g&&!g.items.some(i=>i.ic==='labhist')) g.items.splice(2,0,{ic:'labhist',t:'Lab results',act:"go('labhist')",modes:['enh','nat']}); }catch(e){}
+try{ const _lhSI=searchIndex; searchIndex=function(){ const out=_lhSI.apply(this,arguments); try{ if(Array.isArray(out)&&!out.some(x=>x&&/'labhist'/.test(x.act||''))) out.push({t:'Page',label:'Lab results',s:'lab results blood test bloodwork history trend compare cholesterol hdl ldl vitamin d thyroid tsh a1c iron ferritin'+(store.mode!=='natural'?' testosterone hormones':''),act:"searchGo('view','labhist')"}); }catch(e){} return out; }; }catch(e){}
+saveCurrentLabs=function(){ const vals={}; Object.keys(labVals).forEach(k=>{ if(labVals[k]!=null&&!isNaN(labVals[k])) vals[k]=labVals[k]; });
+  if(!Object.keys(vals).length&&bpVals.sys==null){ toast('Enter some lab values first'); return; } lhAdd({vals,bp:bpVals,goal:labGoal}); };
+/* ==== /LH lab-history ==== */
+
+/* ==== MS my-stack ==== */
+/* My stack: everything you take in one plan (supplements and OTC in both modes; library items in Enhanced; your own items),
+   a dated revision history with "as it was on" and restore, a daily "taken" checklist with adherence, and stack changes
+   marked on Lab results charts. The app records what you enter; it never suggests a dose. */
+const MS_UNITS=['mg','mcg','g','IU','mL','units','caps','tabs','scoops','drops','servings'];
+const MS_TIMES=[['am','Morning'],['noon','Midday'],['pm','Evening'],['bed','Bedtime'],['train','Around training'],['any','Any time']];
+const MS_DOW=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const MS_FREQ=['daily','eod','days','week'];
+const MS_TAG={add:'Added',edit:'Changed',stop:'Stopped',resume:'Restarted',remove:'Removed',restore:'Restored'};
+const MS={ tab:'otc', q:'', f:null, hd:null, _ok:null };
+const msHas=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+/* a value for a JS string argument inside an onclick="" attribute */
+const msJ=v=>esc(JSON.stringify(String(v==null?'':v)));
+const msD=k=>new Date(String(k)+'T12:00:00');
+const msKey=d=>{ try{ return fmtLocal(d); }catch(e){ return d.toISOString().slice(0,10); } };
+const msDk=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(msD(v))?v:'';
+const msAdd=(k,n)=>{ const d=msD(k); d.setDate(d.getDate()+n); return msKey(d); };
+const msDiff=(a,b)=>Math.round((msD(b)-msD(a))/864e5);
+const msDow=k=>(msD(k).getDay()+6)%7;
+/* stored items are checked once per store object: anything malformed is repaired or dropped, never thrown on */
+function msClean(i){ if(!i||typeof i!=='object'||Array.isArray(i)) return null;
+  const id=i.id!=null?String(i.id):'', name=i.name!=null&&typeof i.name!=='object'?String(i.name).trim():''; if(!id||!name) return null;
+  i.id=id; i.name=name.slice(0,80); if(!['otc','cmp','custom'].includes(i.kind)) i.kind='custom'; i.ref=i.ref==null||typeof i.ref==='object'?null:String(i.ref);
+  i.dose=i.dose!=null&&i.dose!==''&&typeof i.dose!=='object'&&isFinite(+i.dose)&&+i.dose>=0?+i.dose:null;
+  i.unit=typeof i.unit==='string'&&i.unit&&i.unit.length<=16?i.unit:'mg'; if(!MS_FREQ.includes(i.freq)) i.freq='daily';
+  i.days=Array.isArray(i.days)?[...new Set(i.days.map(Number).filter(x=>Number.isInteger(x)&&x>=0&&x<=6))].sort((a,b)=>a-b):[];
+  i.n=i.freq==='week'?Math.min(7,Math.max(1,Math.round(+i.n)||1)):null; if(!MS_TIMES.some(t=>t[0]===i.time)) i.time='any';
+  i.start=msDk(i.start); i.end=msDk(i.end); i.notes=typeof i.notes==='string'?i.notes.slice(0,300):''; return i; }
+function msS(){ let s=store.ms; if(!s||typeof s!=='object'||Array.isArray(s)) s=store.ms={}; if(MS._ok===s) return s;
+  const seen=new Set(); s.items=(Array.isArray(s.items)?s.items:[]).map(msClean).filter(i=>i&&!seen.has(i.id)&&seen.add(i.id));
+  s.revs=(Array.isArray(s.revs)?s.revs:[]).filter(r=>r&&typeof r==='object'&&msDk(r.date)).map(r=>{ r.text=String(r.text==null||typeof r.text==='object'?'':r.text); if(!msHas(MS_TAG,r.type)) r.type='edit'; if(r.kind!=='cmp') r.kind=r.kind==null?null:String(r.kind); return r; });
+  s.snaps=(Array.isArray(s.snaps)?s.snaps:[]).filter(x=>x&&typeof x==='object'&&msDk(x.date)&&Array.isArray(x.items)).map(x=>{ x.items=x.items.map(msClean).filter(Boolean); return x; });
+  const L=s.log&&typeof s.log==='object'&&!Array.isArray(s.log)?s.log:{}; Object.keys(L).forEach(k=>{ if(!msDk(k)||!L[k]||typeof L[k]!=='object'||Array.isArray(L[k])) delete L[k]; }); s.log=L;
+  MS._ok=s; return s; }
+const msNat=()=>store.mode==='natural';
+const msVis=i=>!(msNat()&&i&&i.kind==='cmp');
+const msCopy=o=>JSON.parse(JSON.stringify(o));
+function msFmt(k){ try{ const d=msD(k); return isNaN(d)?String(k||''):d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}); }catch(e){ return String(k||''); } }
+function msNum(v){ const n=+v; return isFinite(n)?String(Math.round(n*1000)/1000):''; }
+function msDose(i){ return i&&i.dose!=null&&isFinite(+i.dose)?(msNum(i.dose)+' '+(i.unit||'')).trim():''; }
+function msSched(i){ const f=i.freq||'daily'; if(f==='eod') return 'Every other day'; if(f==='week') return (i.n||1)+'× a week';
+  if(f==='days'){ const d=(Array.isArray(i.days)?i.days:[]).slice().sort((a,b)=>a-b); return d.length===7?'Every day':d.length?d.map(x=>MS_DOW[x]).join(', '):'No days set'; } return 'Every day'; }
+const msTimeLab=t=>(MS_TIMES.find(x=>x[0]===t)||MS_TIMES[5])[1];
+const msActive=(i,k)=>!!i&&(!i.start||i.start<=k)&&(!i.end||i.end>=k);
+const msStopped=(i,T)=>!!(i.end&&i.end<T);
+function msDue(i,k){ if(!msActive(i,k)) return false; const f=i.freq||'daily';
+  if(f==='eod') return !i.start||msDiff(i.start,k)%2===0; if(f==='days') return (i.days||[]).includes(msDow(k)); return true; }
+function msTaken(k,id){ const L=msS().log[k]; return !!(L&&L[id]); }
+function msWeekCount(i,k){ const mon=msAdd(k,-msDow(k)); let n=0; for(let j=0;j<7;j++){ const d=msAdd(mon,j); if(d>k) break; if(msTaken(d,i.id)) n++; } return n; }
+/* Share of planned doses ticked over the last `days` days, counting only days the item was in the plan.
+   Today counts once it is ticked (the day isn't over). Times-a-week items count up to n in each Mon-Sun week;
+   a week cut short by the start or end of the item or of the window counts pro rata, and the current week only counts what's ticked. */
+function msAdh(i,days,end){ const T=todayKey(); end=end||T; const from=msAdd(end,-(days-1));
+  const a=i.start&&i.start>from?i.start:from, b=i.end&&i.end<end?i.end:end; if(!(a<=b)) return null;
+  const cnt=d=>d<T||msTaken(d,i.id); let due=0,got=0,guard=0;
+  if((i.freq||'daily')==='week'){ const n=i.n||1; let d=a;
+    while(d<=b&&guard++<60){ const sun=msAdd(d,6-msDow(d)), e=sun<b?sun:b; let len=0,tk=0;
+      for(let x=d;x<=e;x=msAdd(x,1)){ if(cnt(x)) len++; if(msTaken(x,i.id)) tk++; }
+      if(sun>=T){ const w=Math.min(tk,n); due+=w; got+=w; } else { const w=n*len/7; due+=w; got+=Math.min(tk,w); }
+      d=msAdd(e,1); }
+    due=Math.round(due*10)/10; got=Math.round(got*10)/10; return due>0?{due,got}:null; }
+  for(let d=a;d<=b&&guard++<400;d=msAdd(d,1)){ if(msDue(i,d)&&cnt(d)){ due++; if(msTaken(d,i.id)) got++; } } return due?{due,got}:null; }
+function msAdhAll(days){ let due=0,got=0; msS().items.filter(msVis).forEach(i=>{ const a=msAdh(i,days); if(a){ due+=a.due; got+=a.got; } }); return due?Math.round(got/due*100):null; }
+/* ---------- history ---------- */
+/* kind: 'cmp' keeps the entry out of Natural mode (defaults to the item's kind) */
+function msRev(type,i,text,kind){ const s=msS(); kind=kind!==undefined?kind:(i?i.kind:null);
+  const r={id:uid(),ts:Date.now(),date:todayKey(),type,itemId:i?i.id:null,name:i?i.name:'',kind,text};
+  s.revs.push(r); if(s.revs.length>800) s.revs=s.revs.slice(-800);
+  /* one snapshot per day (the stack at the end of that day); notes aren't shown in history, so they aren't copied */
+  const items=s.items.map(x=>{ const c=msCopy(x); delete c.notes; delete c.created; return c; }); const last=s.snaps[s.snaps.length-1];
+  if(last&&last.date===r.date){ last.ts=r.ts; last.items=items; } else { s.snaps.push({ts:r.ts,date:r.date,items}); if(s.snaps.length>400) s.snaps=s.snaps.slice(-400); }
+  try{ logRevision('stack',text); const R=store.revisions; if(Array.isArray(R)&&R.length){ R[R.length-1].cmp=kind==='cmp'; } }catch(e){}
+  saveStore(); }
+/* the stack on day k: the last snapshot on or before k, plus items first recorded later with a start date on or before k (back-dated) */
+function msSnapOn(k){ const S=msS().snaps; let bi=-1; for(let j=0;j<S.length;j++) if(S[j].date<=k) bi=j;
+  const out=[], seen=new Set();
+  if(bi>=0) S[bi].items.forEach(i=>{ seen.add(i.id); if(msActive(i,k)) out.push(i); });
+  for(let j=bi+1;j<S.length;j++) S[j].items.forEach(i=>{ if(seen.has(i.id)) return; seen.add(i.id); if(i.start&&msActive(i,k)) out.push(i); });
+  return out; }
+function msEvents(from,to){ try{ const s=msS(); const by={}; s.revs.filter(r=>r.date>=from&&r.date<=to&&!(msNat()&&r.kind==='cmp')).forEach(r=>{ (by[r.date]=by[r.date]||[]).push(r.text); });
+  /* an item started on a back-dated day shows on that day too */
+  s.items.filter(msVis).forEach(i=>{ if(i.start&&i.start>=from&&i.start<=to){ const t='Started '+i.name+(msDose(i)?', '+msDose(i):''); const arr=(by[i.start]=by[i.start]||[]); if(!arr.some(x=>x.indexOf(i.name)>=0)) arr.push(t); } });
+  return Object.keys(by).sort().slice(-8).map(d=>({date:d,items:by[d]})); }catch(e){ return []; } }
+function msEvList(from,to){ const ev=msEvents(from,to); if(!ev.length) return '';
+  return `<div class="msev"><b>Stack changes in this period</b><ol>${ev.map((e,i)=>`<li><span class="msevn" aria-hidden="true">${i+1}</span><span>${esc(msFmt(e.date))}: ${e.items.map(esc).join('; ')}</span></li>`).join('')}</ol></div>`; }
+/* ---------- page ---------- */
+function msRender(){ const host=document.getElementById('mystack-body'); if(!host) return; const s=msS(); const T=todayKey(); const enh=!msNat();
+  const items=s.items.filter(msVis); const cur=items.filter(i=>!msStopped(i,T)&&(msActive(i,T)||(i.start&&i.start>T))); const stopped=items.filter(i=>msStopped(i,T));
+  const head=`<div class="phd"><div class="v3k">◇ STACK</div><h1 class="phd-t" tabindex="-1">My stack</h1><p class="phd-l">What you take, and how it changes.</p></div>`;
+  const bstack=enh&&typeof stack!=='undefined'&&Array.isArray(stack)&&stack.length;
+  const acts=`<div class="lhacts"><button class="xbtn" onclick="msPick()">${xi('plus')}Add to stack</button>${s.revs.length?`<button class="xbtn ghost" onclick="MS.hd=null;msHist()">History</button>`:''}${bstack?`<button class="xbtn ghost" onclick="msFromBuilder()">From Stack builder</button>`:''}</div>`;
+  if(!items.length){ host.innerHTML=head+acts+`<div class="lhempty"><b>Nothing here yet</b><span>Add the supplements${enh?' and anything else':''} you take, with your own amounts and schedule. Each day gets a checklist, and every change is dated so you can look back later.</span></div>`; return; }
+  const due=cur.filter(i=>msDue(i,T));
+  /* a times-a-week item already done n times this week stays on the list but isn't counted as due today */
+  const met=i=>i.freq==='week'&&!msTaken(T,i.id)&&msWeekCount(i,T)>=(i.n||1); const counted=due.filter(i=>!met(i)); const done=counted.filter(i=>msTaken(T,i.id)).length;
+  const row=i=>{ const on=msTaken(T,i.id); const extra=i.freq==='week'?` · ${msWeekCount(i,T)} of ${i.n||1} this week`:'';
+    return `<div class="mstr ${on?'on':''}"><button class="mschk" data-id="${esc(i.id)}" aria-pressed="${on}" aria-label="${esc(i.name)}, taken today" onclick="msTick(${msJ(i.id)})">${on?xi('lncheck'):''}</button><button class="mstn" onclick="msItem(${msJ(i.id)})"><b>${esc(i.name)}</b><small>${esc(msDose(i)||'Amount not set')}${esc(extra)}</small></button></div>`; };
+  const groups=MS_TIMES.map(([k,l])=>{ const g=due.filter(i=>(i.time||'any')===k); return g.length?`<div class="msgh">${l}</div>`+g.map(row).join(''):''; }).join('');
+  const pct=counted.length?Math.round(done/counted.length*100):0;
+  const bar=counted.length?`<div class="msbar" role="progressbar" aria-label="Taken today" aria-valuemin="0" aria-valuemax="${counted.length}" aria-valuenow="${done}" aria-valuetext="${done} of ${counted.length} taken"><i style="width:${pct}%"></i></div>`:'';
+  const today=`<div class="mscard"><div class="msth"><b>Today</b><span>${counted.length?`${done} of ${counted.length} taken`:due.length?'All done for the week':''}</span></div>${bar}${due.length?groups:'<p class="lhhint">Nothing planned for today.</p>'}</div>`;
+  const adh=msAdhAll(30); const adhL=adh!=null?`<p class="msadh">Last 30 days: <b>${adh}%</b> of planned doses ticked.</p>`:'';
+  const kinds=[['otc','Supplements & OTC'],['cmp','From the library'],['custom','Your own']];
+  const prow=i=>`<button class="lhrow msrow" data-id="${esc(i.id)}" onclick="msItem(${msJ(i.id)})"><span class="lhrd"><b>${esc(i.name)}</b><small>${esc([msDose(i),msSched(i),msTimeLab(i.time)].filter(Boolean).join(' · '))}</small>${i.start?`<small class="mssince">${i.start>T?'Starts ':'Since '}${esc(msFmt(i.start))}</small>`:''}</span>${xi('chev','sm')}</button>`;
+  const plan=kinds.map(([k,l])=>{ const g=cur.filter(i=>i.kind===k); return g.length?`<div class="msgh">${l}</div><div class="lhlist">${g.map(prow).join('')}</div>`:''; }).join('');
+  const srow=i=>`<button class="lhrow msrow" data-id="${esc(i.id)}" onclick="msItem(${msJ(i.id)})"><span class="lhrd"><b>${esc(i.name)}</b><small>${esc([msDose(i),i.start&&i.end<i.start?'never started':'last day '+msFmt(i.end)].filter(Boolean).join(' · '))}</small></span>${xi('chev','sm')}</button>`;
+  const stop=stopped.length?`<details class="msstop"><summary>Stopped (${stopped.length})</summary><div class="lhlist">${stopped.map(srow).join('')}</div></details>`:'';
+  host.innerHTML=head+acts+today+adhL+`<div class="xsec">Your plan</div>`+(plan||'<p class="lhhint">Nothing active right now.</p>')+stop
+    +`<p class="lhnote">Amounts are what you enter. BioNyx doesn’t recommend doses; check anything new with your doctor or pharmacist.</p>`; }
+/* after a sheet closes, put focus back on the item's row, or on the page heading */
+function msFocus(id){ try{ const e=(id&&document.querySelector(`#v-mystack .msrow[data-id="${CSS.escape(id)}"]`))||document.querySelector('#v-mystack .phd-t'); if(e) e.focus(); }catch(e){} }
+function msTick(id){ const s=msS(); const T=todayKey(); const L=s.log[T]=s.log[T]||{}; if(L[id]) delete L[id]; else L[id]=Date.now();
+  const ks=Object.keys(s.log).sort(); ks.forEach(k=>{ if(k!==T&&!Object.keys(s.log[k]).length) delete s.log[k]; });
+  const left=Object.keys(s.log).sort(); if(left.length>420) left.slice(0,left.length-420).forEach(k=>delete s.log[k]);
+  saveStore(); msRender(); try{ const b=document.querySelector(`#v-mystack .mschk[data-id="${CSS.escape(id)}"]`); if(b) b.focus(); }catch(e){} }
+/* ---------- add: pick from lists ---------- */
+const msOtc=o=>(msNat()&&typeof c4NatOtc==='function')?c4NatOtc(o):o;   /* Natural-mode wording for supplement labels */
+function msPickList(){ const q=(MS.q||'').toLowerCase().trim();
+  const otc=(window.DATA&&window.DATA.otc)||[]; const comp=(typeof C!=='undefined'&&Array.isArray(C))?C:[];
+  if(MS.tab==='otc'){ const L=otc.map((o,ix)=>[o,ix]).filter(([o])=>o&&(!q||(o.name+' '+(msOtc(o).cat||'')).toLowerCase().includes(q))).slice(0,80);
+    return L.map(([o,ix])=>`<button class="lhrow msrow" onclick="msNew('otc',${ix})"><span class="lhrd"><b>${esc(o.name)}</b><small>${esc(msOtc(o).cat||'')}</small></span>${xi('plus','sm')}</button>`).join('')||'<p class="lhhint">Nothing matches. Try Your own.</p>'; }
+  if(MS.tab==='cmp'&&!msNat()){ const L=comp.filter(c=>!q||(c.name+' '+(c.aliases||[]).join(' ')+' '+(c.category||'')).toLowerCase().includes(q)).slice(0,120);
+    const BK={peptide:'Peptide',anabolic:'Anabolic',sarm:'SARM',glp1:'GLP-1',ancillary:'Support'};
+    return L.map(c=>`<button class="lhrow msrow" onclick="msNew('cmp',${msJ(c.id)})"><span class="lhrd"><b>${esc(c.name)}</b><small>${esc(BK[c.book]||c.book||'')}${c.category?' · '+esc(c.category):''}</small></span>${xi('plus','sm')}</button>`).join('')||'<p class="lhhint">Nothing matches. Try Your own.</p>'; }
+  return `<p class="lhhint">Anything that isn’t in the lists: a prescription, a brand-name product, a protein shake.</p><button class="xbtn wide" onclick="msNew('custom')">${xi('plus')}Add your own item</button>`; }
+function msPick(tab){ const fk=tab; if(tab) MS.tab=tab; if(msNat()&&MS.tab==='cmp') MS.tab='otc'; const enh=!msNat();
+  const tabs=[['otc','Supplements'],...(enh?[['cmp','Library']]:[]),['custom','Your own']];
+  xsheet(sheetHd('Add to stack','xsheet')+`<div class="xbody lhfm"><div class="xseg msseg" role="group" aria-label="Where from">${tabs.map(([k,l])=>`<button class="${MS.tab===k?'on':''}" data-k="tab-${k}" aria-pressed="${MS.tab===k}" onclick="MS.q='';msPick('${k}')">${l}</button>`).join('')}</div>
+    ${MS.tab!=='custom'?`<input class="msq" type="search" id="ms-q" placeholder="Search" aria-label="Search" aria-controls="ms-plist" value="${esc(MS.q||'')}" oninput="MS.q=this.value;msPickRefresh()">`:''}
+    <div class="lhlist msplist" id="ms-plist">${msPickList()}</div></div>`);
+  if(fk){ try{ const e=document.querySelector(`#xsheet [data-k="tab-${fk}"]`); if(e) e.focus(); }catch(e){} } }
+function msPickRefresh(){ const l=document.getElementById('ms-plist'); if(l) l.innerHTML=msPickList(); }
+function msNew(kind,ref){ const otc=(window.DATA&&window.DATA.otc)||[]; let name='',unit='mg',refTxt='';
+  if(kind==='otc'){ const o0=otc[ref]; if(!o0) return; const o=msOtc(o0); name=o0.name; ref=o0.name; const m=String(o.dose||'').match(/\b(mcg|mg|g|IU|mL)\b/i); if(m) unit=MS_UNITS.find(u=>u.toLowerCase()===m[1].toLowerCase())||'mg'; refTxt=o.dose?`Typical: ${o.dose}. Reference only, not advice.`:''; }
+  else if(kind==='cmp'){ const c=(typeof C!=='undefined'&&C||[]).find(x=>x.id===ref); if(!c||msNat()) return; name=c.name; const d=c.dose; if(d&&d.unit) unit=MS_UNITS.find(u=>u.toLowerCase()===String(d.unit).toLowerCase())||'mg';
+    if(d&&d.min!=null) refTxt=`Library reference: ${d.min}–${d.max} ${d.unit} per ${d.per}. Reference only, not advice.`; }
+  else kind='custom';
+  MS.f={ id:null, kind, ref:ref??null, name, dose:null, doseTxt:'', unit, freq:'daily', days:[0,1,2,3,4], n:3, time:'am', start:todayKey(), end:'', notes:'', refTxt };
+  msForm(); }
+/* the whole sheet re-renders when an option is tapped: keep the scroll position and put focus back on the tapped control */
+function msForm(fk){ const F=MS.f; if(!F) return; const ex=F.id?msS().items.find(i=>i.id===F.id):null; const nameEd=F.kind==='custom';
+  const sh=document.getElementById('xsheet-sheet'); const keep=sh&&document.getElementById('xsheet').classList.contains('open')&&sh.querySelector('#ms-dose')?[sh.scrollTop,...[...sh.querySelectorAll('.xbody')].map(e=>e.scrollTop)]:null;
+  const freq=[['daily','Every day'],['eod','Every other day'],['days','Set days'],['week','Times a week']];
+  const n=Math.min(7,Math.max(1,+F.n||1)); const doseV=F.doseTxt!=null?F.doseTxt:(F.dose!=null?msNum(F.dose):'');
+  xsheet(sheetHd(ex?'Edit item':'Add to stack','xsheet')+`<div class="xbody lhfm">
+    ${nameEd?`<label class="lhf"><span>Name</span><input type="text" id="ms-name" maxlength="60" value="${esc(F.name)}" oninput="MS.f.name=this.value" placeholder="e.g. Magnesium glycinate"></label>`:`<h2 class="msname">${esc(F.name)}</h2>`}
+    ${F.refTxt?`<p class="lhhint">${esc(F.refTxt)}</p>`:''}
+    <div class="msamt"><label class="lhf"><span>Amount per dose</span><input type="text" inputmode="decimal" id="ms-dose" value="${esc(doseV)}" oninput="MS.f.doseTxt=this.value" placeholder="e.g. 500"></label>
+      <label class="lhf"><span>Unit</span><select id="ms-unit" onchange="MS.f.unit=this.value">${(MS_UNITS.includes(F.unit)?MS_UNITS:[F.unit,...MS_UNITS]).map(u=>`<option ${u===F.unit?'selected':''}>${esc(u)}</option>`).join('')}</select></label></div>
+    <div class="lhph" id="ms-fl">How often</div><div class="msopts" role="group" aria-labelledby="ms-fl">${freq.map(([k,l])=>`<button class="msopt ${F.freq===k?'on':''}" data-k="f-${k}" aria-pressed="${F.freq===k}" onclick="MS.f.freq='${k}';msForm('f-${k}')">${l}</button>`).join('')}</div>
+    ${F.freq==='days'?`<div class="msdays" role="group" aria-label="Days">${MS_DOW.map((d,ix)=>`<button class="msday ${F.days.includes(ix)?'on':''}" data-k="d-${ix}" aria-pressed="${F.days.includes(ix)}" aria-label="${d}" onclick="msDay(${ix})">${d.slice(0,2)}</button>`).join('')}</div>`:''}
+    ${F.freq==='week'?`<div class="msnw"><button class="lub" data-k="n-1" aria-label="Fewer times a week" onclick="MS.f.n=Math.max(1,(+MS.f.n||1)-1);msForm('n-1')">−</button><b aria-live="polite">${n}× a week</b><button class="lub" data-k="n+1" aria-label="More times a week" onclick="MS.f.n=Math.min(7,(+MS.f.n||1)+1);msForm('n+1')">+</button></div>`:''}
+    <div class="lhph" id="ms-tl">Time of day</div><div class="msopts" role="group" aria-labelledby="ms-tl">${MS_TIMES.map(([k,l])=>`<button class="msopt ${F.time===k?'on':''}" data-k="t-${k}" aria-pressed="${F.time===k}" onclick="MS.f.time='${k}';msForm('t-${k}')">${l}</button>`).join('')}</div>
+    <div class="lhtop" style="margin-top:14px"><label class="lhf"><span>Start date</span><input type="date" id="ms-start" value="${esc(F.start)}" onchange="MS.f.start=this.value"></label>
+      <label class="lhf"><span>End date <i>(optional)</i></span><input type="date" id="ms-end" value="${esc(F.end||'')}" onchange="MS.f.end=this.value"></label></div>
+    <label class="lhf"><span>Notes <i>(optional)</i></span><textarea class="xta msnote" id="ms-notes" maxlength="300" oninput="MS.f.notes=this.value" placeholder="e.g. with food">${esc(F.notes||'')}</textarea></label>
+    ${ex?msItemStats(ex):''}
+    <div class="lhbtm msbtm"><button class="xbtn ghost" onclick="closeSheet('xsheet');msFocus(${msJ(ex?ex.id:'')})">Cancel</button><button class="xbtn" onclick="msSave()">${xi('lncheck')}${ex?'Save changes':'Add to stack'}</button></div>
+    ${ex?`<div class="lhbtm3">${msStopped(ex,todayKey())?`<button class="xbtn ghost" onclick="msResume(${msJ(ex.id)})">Start again</button>`:`<button class="xbtn ghost" onclick="msStop(${msJ(ex.id)})">Stop taking</button>`}<button class="xbtn ghost lhdel" onclick="msRemove(${msJ(ex.id)})">${xi('trash')}Remove</button></div>`:''}</div>`);
+  try{ if(keep){ const sh2=document.getElementById('xsheet-sheet'); sh2.scrollTop=keep[0]; [...sh2.querySelectorAll('.xbody')].forEach((e,j)=>{ if(keep[j+1]!=null) e.scrollTop=keep[j+1]; }); }
+    if(fk){ const e=document.querySelector(`#xsheet [data-k="${fk}"]`); if(e) e.focus({preventScroll:true}); } }catch(e){} }
+function msDay(ix){ const d=MS.f.days; const k=d.indexOf(ix); if(k>=0) d.splice(k,1); else d.push(ix); d.sort((a,b)=>a-b); msForm('d-'+ix); }
+function msItemStats(i){ const a30=msAdh(i,30); const revs=msS().revs.filter(r=>r.itemId===i.id).slice(-6).reverse();
+  return `<div class="msstat">${a30?`<p><b>${Math.round(a30.got/a30.due*100)}%</b> of planned doses ticked in the last 30 days.</p>`:''}${revs.length?`<div class="lhph">Changes</div><ul class="msrl">${revs.map(r=>`<li><span>${esc(msFmt(r.date))}</span>${esc(r.text)}</li>`).join('')}</ul>`:''}</div>`; }
+function msDesc(i){ return [msDose(i),msSched(i),msTimeLab(i.time)].filter(Boolean).join(', '); }
+function msSave(){ const F=MS.f; if(!F) return; const s=msS(); const T=todayKey();
+  const name=String(F.kind==='custom'?((document.getElementById('ms-name')||{}).value||F.name):F.name).trim().slice(0,60); if(!name){ toast('Give it a name'); return; }
+  const dEl=document.getElementById('ms-dose'); const dt=String(dEl?dEl.value:(F.doseTxt!=null?F.doseTxt:(F.dose!=null?F.dose:''))).trim().replace(',','.'); let dose=null;
+  if(dt!==''){ const v=Number(dt); if(!isFinite(v)||v<0){ toast('Type the amount as a number, or leave it empty'); try{ dEl&&dEl.focus(); }catch(e){} return; } dose=v; }
+  const start=(document.getElementById('ms-start')||{}).value||F.start||T, end=(document.getElementById('ms-end')||{}).value||'';
+  if(!msDk(start)){ toast('Pick a start date'); return; } if(end&&!msDk(end)){ toast('Pick an end date, or leave it empty'); return; } if(end&&end<start){ toast('The end date is before the start date'); return; }
+  if(F.freq==='days'&&!(F.days||[]).length){ toast('Pick at least one day'); return; }
+  const unit=(document.getElementById('ms-unit')||{}).value||F.unit; const notes=String((document.getElementById('ms-notes')||{}).value||'').slice(0,300);
+  const rec={kind:F.kind,ref:F.ref,name,dose,unit,freq:F.freq,days:F.freq==='days'?F.days.slice():[],n:F.freq==='week'?Math.min(7,Math.max(1,+F.n||1)):null,time:F.time,start,end,notes};
+  let fid=null;
+  if(F.id){ const i=s.items.find(x=>x.id===F.id); if(!i){ MS.f=null; closeSheet('xsheet'); msRender(); return; } const ch=[];
+    if(i.name!==rec.name) ch.push(`renamed to ${rec.name}`);
+    if(msDose(i)!==msDose(rec)) ch.push(`amount ${msDose(i)||'not set'} → ${msDose(rec)||'not set'}`);
+    if(msSched(i)!==msSched(rec)) ch.push(`schedule ${msSched(i)} → ${msSched(rec)}`);
+    if((i.time||'any')!==rec.time) ch.push(`time ${msTimeLab(i.time).toLowerCase()} → ${msTimeLab(rec.time).toLowerCase()}`);
+    if((i.start||'')!==rec.start) ch.push(i.start?`start date ${msFmt(i.start)} → ${msFmt(rec.start)}`:`start date ${msFmt(rec.start)}`);
+    if((i.end||'')!==rec.end) ch.push(rec.end?(i.end?`end date ${msFmt(i.end)} → ${msFmt(rec.end)}`:`end date ${msFmt(rec.end)}`):'end date removed');
+    if((i.notes||'')!==rec.notes) ch.push(rec.notes?'notes updated':'notes removed');
+    const old=i.name; Object.assign(i,rec); fid=i.id;
+    if(ch.length) msRev('edit',i,`Changed ${old}: ${ch.join(', ')}`); else saveStore();
+    toast(ch.length?'Changes saved':'Saved'); }
+  else { const i=Object.assign({id:uid(),created:Date.now()},rec); s.items.push(i); fid=i.id; msRev('add',i,`Added ${i.name}${msDesc(i)?': '+msDesc(i):''}${i.start!==T?' (from '+msFmt(i.start)+')':''}`); toast('Added to your stack'); }
+  MS.f=null; closeSheet('xsheet'); if(curView==='mystack') msRender(); else go('mystack'); msFocus(fid); }
+function msItem(id){ const i=msS().items.find(x=>x.id===id); if(!i) return; MS.f=Object.assign(msCopy(i),{days:Array.isArray(i.days)?i.days.slice():[],n:i.n||3,end:i.end||'',doseTxt:null,refTxt:''});
+  if(i.kind==='otc'){ const o0=((window.DATA&&window.DATA.otc)||[]).find(x=>x&&x.name===i.ref); const o=o0&&msOtc(o0); if(o&&o.dose) MS.f.refTxt=`Typical: ${o.dose}. Reference only, not advice.`; } msForm(); }
+/* Stop: yesterday was the last day (an item that hadn't started yet never starts). Undo puts the dates back as they were. */
+function msStop(id){ const i=msS().items.find(x=>x.id===id); if(!i) return; const T=todayKey(); const prev={start:i.start,end:i.end}; i.end=msAdd(T,-1);
+  msRev('stop',i,`Stopped ${i.name}`); closeSheet('xsheet'); msRender(); msFocus();
+  if(typeof toastUndo==='function') toastUndo(i.name+' stopped','Undo',()=>{ const j=msS().items.find(x=>x.id===id); if(!j) return; j.start=prev.start; j.end=prev.end; msRev('resume',j,`Kept ${j.name} in the plan (undo)`); msRender(); }); }
+/* Start again: after a break it restarts from today, so the break doesn't count as missed doses */
+function msResume(id){ const i=msS().items.find(x=>x.id===id); if(!i) return; const T=todayKey();
+  const brk=!(i.end&&i.end>=msAdd(T,-1)); if(brk||!i.start||i.start>T) i.start=T; i.end='';
+  msRev('resume',i,`Started ${i.name} again`); closeSheet('xsheet'); msRender(); msFocus(id); toast(i.name+' is back in your plan'); }
+function msRemove(id){ const s=msS(); const i=s.items.find(x=>x.id===id); if(!i) return;
+  if(!confirm('Remove '+i.name+' from your stack?\n\nIts history stays in Stack history. To keep it on record as finished, use Stop taking instead.')) return;
+  const ix=s.items.indexOf(i); s.items.splice(ix,1); msRev('remove',i,`Removed ${i.name}`); closeSheet('xsheet'); msRender(); msFocus();
+  if(typeof toastUndo==='function') toastUndo(i.name+' removed','Undo',()=>{ const ss=msS(); if(!ss.items.some(x=>x.id===i.id)) ss.items.splice(Math.min(ix,ss.items.length),0,i); msRev('restore',i,`Put ${i.name} back`); msRender(); }); }
+/* Copies the Stack builder list. An amount is copied only when you changed it from the library's starting value. */
+function msFromBuilder(){ if(msNat()||typeof stack==='undefined'||!Array.isArray(stack)||!stack.length) return; const s=msS(); const T=todayKey(); let n=0,blank=0;
+  stack.forEach(id=>{ const c=(typeof C!=='undefined'&&C||[]).find(x=>x.id===id); if(!c) return; if(s.items.some(i=>i.kind==='cmp'&&i.ref===id&&!msStopped(i,T))) return;
+    const d=c.dose||{}; const per=String(d.per||''); const freq=/eod/i.test(per)?'eod':/week/i.test(per)?'week':'daily';
+    const ud=(typeof userDose!=='undefined'&&userDose)?userDose[id]:null; const def=d.typ||d.min||0;
+    const dose=ud!=null&&ud!==''&&isFinite(+ud)&&+ud>0&&+ud!==+def?+ud:null; if(dose==null) blank++;
+    const i={id:uid(),created:Date.now(),kind:'cmp',ref:id,name:c.name,dose,unit:MS_UNITS.find(u=>u.toLowerCase()===String(d.unit||'mg').toLowerCase())||'mg',freq,days:[],n:freq==='week'?1:null,time:'am',start:T,end:'',notes:''};
+    s.items.push(i); msRev('add',i,`Added ${i.name}${msDesc(i)?': '+msDesc(i):''}`); n++; });
+  toast(n?`Added ${n} item${n>1?'s':''} from Stack builder. ${blank?'Add your amounts and check':'Check'} the schedule.`:'Everything in Stack builder is already in your plan'); go('mystack'); }
+/* ---------- history sheet ---------- */
+function msHist(day){ const s=msS(); MS.hd=msDk(day)||MS.hd||todayKey(); const T=todayKey(); const D=MS.hd>T?T:MS.hd;
+  const sig=L=>L.map(i=>i.id+':'+msDesc(i)+i.name).sort().join('|');
+  const snap=msSnapOn(D).filter(msVis); const nowL=s.items.filter(i=>msActive(i,T)&&msVis(i));
+  const revs=s.revs.filter(r=>!(msNat()&&r.kind==='cmp')).slice().reverse(); const byM={}; const order=[];
+  revs.forEach(r=>{ const m=String(r.date||'').slice(0,7); if(!byM[m]){ byM[m]=[]; order.push(m); } byM[m].push(r); });
+  const mLab=m=>{ try{ return msD(m+'-01').toLocaleDateString(undefined,{month:'long',year:'numeric'}); }catch(e){ return m; } };
+  xsheet(sheetHd('Stack history','xsheet')+`<div class="xbody lhfm">
+    <label class="lhf"><span>Show my stack as it was on</span><input type="date" id="ms-hd" value="${esc(D)}" max="${T}" onchange="msHist(this.value)"></label>
+    <div class="mscard ms-snap" aria-live="polite"><div class="msth"><b>${esc(msFmt(D))}</b><span>${snap.length} item${snap.length===1?'':'s'}</span></div>
+      ${snap.length?`<ul class="msrl">${snap.map(i=>`<li><b>${esc(i.name)}</b> ${esc(msDesc(i))}</li>`).join('')}</ul>`:'<p class="lhhint">Nothing was in your stack on this day.</p>'}
+      ${D<T&&snap.length&&sig(snap)!==sig(nowL)?`<button class="xbtn ghost wide" onclick="msRestore(${msJ(D)})">Make this my current stack</button>`:''}</div>
+    <div class="lhph">All changes</div>
+    ${order.map(m=>`<div class="msmh">${esc(mLab(m))}</div><ul class="msrl">${byM[m].map(r=>`<li><span>${esc(msFmt(r.date))}</span>${(t=>`<em class="mstag ${t}">${MS_TAG[t]}</em>`)(msHas(MS_TAG,r.type)?r.type:'edit')} ${esc(r.text)}</li>`).join('')}</ul>`).join('')||'<p class="lhhint">No changes yet.</p>'}</div>`);
+  try{ const e=document.getElementById('ms-hd'); if(day&&e) e.focus(); }catch(e){} }
+/* Make an old version current: items added since are stopped (yesterday was their last day); items from then that
+   aren't in the plan now start again from today, with their old settings; nothing is deleted.
+   In Natural mode library items are left exactly as they are. */
+function msRestore(day){ const s=msS(); const snap=msSnapOn(day).filter(msVis); if(!snap.length) return;
+  if(!confirm('Make your stack from '+msFmt(day)+' your current stack?\n\nItems you’ve added since then are stopped from today, and the older items start again from today. Nothing is deleted.')) return;
+  const T=todayKey(), Y=msAdd(T,-1); const ids=new Set(snap.map(i=>i.id)); const did={nat:[],cmp:[]}; const note=(i,t)=>(i.kind==='cmp'?did.cmp:did.nat).push(t);
+  s.items.forEach(i=>{ if(!ids.has(i.id)&&msVis(i)&&!msStopped(i,T)){ i.end=Y; note(i,'stopped '+i.name); } });
+  snap.forEach(o=>{ const i=s.items.find(x=>x.id===o.id); const live=!!i&&msActive(i,T);
+    const rec=Object.assign(msCopy(o),{start:live?i.start:T,end:o.end&&o.end>=T?o.end:''});
+    if(i){ const changed=i.name!==rec.name||msDesc(i)!==msDesc(rec); Object.assign(i,rec);
+      if(!live) note(i,'started '+i.name+' again'); else if(changed) note(i,i.name+' back to '+msDesc(rec)); }
+    else { rec.notes=''; s.items.push(rec); note(rec,'put '+rec.name+' back'); } });
+  const head='Restored the stack from '+msFmt(day);
+  if(did.nat.length||!did.cmp.length) msRev('restore',null,head+(did.nat.length?': '+did.nat.join(', '):''),null);
+  if(did.cmp.length) msRev('restore',null,head+': '+did.cmp.join(', '),'cmp');
+  closeSheet('xsheet'); msRender(); msFocus(); toast('Stack restored'); }
+/* ---------- wiring ---------- */
+(function(){ if(!document.getElementById('v-mystack')){ const sec=document.createElement('section'); sec.className='view'; sec.id='v-mystack'; sec.innerHTML='<div id="mystack-body"></div>'; const ref=document.getElementById('v-terms'); (ref&&ref.parentNode||document.querySelector('main.wrap')||document.body).insertBefore(sec,ref||null); } })();
+try{ const _msGo=go; go=function(t){ const r=_msGo.apply(this,arguments); try{ if(curView==='mystack') msRender(); }catch(e){} return r; }; }catch(e){}
+try{ MORE_ICONS.mystack='<rect x="4" y="3" width="16" height="5" rx="2"/><rect x="4" y="10" width="16" height="5" rx="2"/><path d="M8 20h8"/><path d="M7 5.5h2M7 12.5h2"/>'; const g=MORE_GROUPS.find(x=>x.h==='Track'); if(g&&!g.items.some(i=>i.ic==='mystack')) g.items.splice(3,0,{ic:'mystack',t:'My stack',act:"go('mystack')",modes:['enh','nat']}); }catch(e){}
+try{ const _msSI=searchIndex; searchIndex=function(){ const out=_msSI.apply(this,arguments); try{ if(Array.isArray(out)&&!out.some(x=>x&&/'mystack'/.test(x.act||''))) out.push({t:'Page',label:'My stack',s:'my stack supplements vitamins plan schedule checklist taken history otc',act:"searchGo('view','mystack')"}); }catch(e){} return out; }; }catch(e){}
+/* Changes page: a Stack filter, and library items stay out of it in Natural mode */
+try{ const _msRH=renderHistory; renderHistory=function(){ const all=store.revisions; let r;
+  try{ if(Array.isArray(all)&&msNat()) store.revisions=all.filter(x=>!(x&&x.area==='stack'&&x.cmp)); r=_msRH.apply(this,arguments); } finally{ store.revisions=all; } return r; }; }catch(e){}
+/* Supps page: a way into My stack */
+try{ const _msRS=renderSupps; renderSupps=function(){ const r=_msRS.apply(this,arguments); try{ const h=document.getElementById('supps-body'); if(h&&!h.querySelector('.msentry')){ const n=msS().items.filter(i=>msVis(i)&&msActive(i,todayKey())).length;
+  h.insertAdjacentHTML('afterbegin',`<button class="lhrow msentry" onclick="go('mystack')"><span class="lhrd"><b>My stack</b><small>${n?n+' item'+(n>1?'s':'')+' in your plan':'Plan what you take and tick it off each day'}</small></span>${xi('chev','sm')}</button>`); } }catch(e){} return r; }; }catch(e){}
+/* ==== /MS my-stack ==== */
 
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
