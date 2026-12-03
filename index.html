@@ -3948,6 +3948,43 @@ details.c2cat>summary{min-height:56px;font-size:16px}
 .sesacts button{font-family:inherit;font-size:13px;letter-spacing:0;text-transform:none;font-weight:600;min-height:64px;padding:10px 4px 9px}
 .sesacts button>span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 /* ==== /FO ==== */
+/* ==== AC accent-colour ==== */
+:root{--mus:#2ff0a6;--acc15:rgba(47,240,166,.15)}
+.acrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.acsw{display:flex;flex-direction:column;align-items:center;gap:6px;min-height:64px;padding:8px 2px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.acsw i{width:22px;height:22px;border-radius:50%;box-shadow:0 0 0 2px var(--card2),0 0 0 3px var(--line)}
+.acsw.on{border-color:var(--bio);box-shadow:0 0 0 1px var(--bio) inset}
+.acsw.on i{box-shadow:0 0 0 2px var(--card2),0 0 0 4px var(--bio)}
+/* ==== /AC ==== */
+/* ==== AI activity-bars ==== */
+.actic.actbars{gap:2px}
+.actic.actbars svg{width:34px;height:30px;stroke:none!important}
+.actic.actbars rect{fill:currentColor;opacity:.22}
+.actic.actbars rect.on{opacity:1}
+.actic.actbars b{font-family:var(--mono);font-size:10px;font-weight:700;line-height:1;letter-spacing:.3px}
+.actic.actbars b small{font-size:9px;opacity:.85;color:inherit!important}
+/* ==== /AI ==== */
+/* ==== MX muscle-info ==== */
+.mcard.fmbtn{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.mcard.fmbtn:active .mmap{transform:scale(.97)}
+.mcard.fmbtn small{display:inline-flex;align-items:center;gap:4px}
+.fmmore{font-size:15px;line-height:1;color:var(--bio);font-weight:700}
+.fminfo .fmibig{display:flex;gap:8px;margin:2px 0 12px}
+.fminfo .fmip{flex:1;aspect-ratio:1;max-height:220px;border-radius:16px;overflow:hidden;background:#05080b;display:block}
+.fminfo .fmip svg{display:block;width:100%;height:100%;isolation:isolate}
+.fmirole{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-bottom:10px}
+.fmirole.pri{color:var(--bio);border-color:var(--bio)}
+.fmip1{font-size:15px;line-height:1.5;margin:0 0 10px;color:var(--txt)}
+.fmiolist{display:flex;flex-direction:column;gap:6px}
+.fmio{display:flex;align-items:center;gap:12px;width:100%;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font:inherit;text-align:left;cursor:pointer;min-height:56px}
+.fmio .b2pic{position:relative;flex:0 0 44px;width:44px;height:44px;border-radius:10px;overflow:hidden}
+.acrow{margin-top:10px!important}
+.acsw{min-height:48px!important;flex-direction:row!important;justify-content:center}
+.acsw i{width:26px!important;height:26px!important;display:grid;place-items:center}
+.acsw i svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.fminfo .fmip{height:180px}@supports (aspect-ratio:1){.fminfo .fmip{height:auto}}
+.fmio>span{flex:1;min-width:0;display:flex;flex-direction:column}.fmio b{font-size:14.5px}.fmio small{color:var(--mut);font-size:12.5px}
+/* ==== /MX ==== */
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7218,7 +7255,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.45.0';
+const APP_VERSION='3.46.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -8141,7 +8178,7 @@ function labStatus(m,v){ const near=(x,edge)=>edge>0&&Math.abs(x-edge)/edge<=0.0
   if(m.concern==='high'){ if(v>hi)return'hi'; if(lo>0&&!m.noLow&&v<lo)return'lo'; if(v<=hi&&near(v,hi))return'bord'; return'ok'; }
   if(m.concern==='low'){ if(v<lo)return'lo'; if(v>=lo&&near(v,lo))return'bord'; return'ok'; }
   if(v<lo)return'lo'; if(v>hi)return'hi'; if(near(v,lo)||near(v,hi))return'bord'; return'ok'; }
-const ST={ok:['In range','st-ok','var(--pep)'],hi:['High','st-hi','var(--ana)'],lo:['Low','st-lo','var(--accent)'],bord:['Borderline','st-bord','var(--gold)'],crit:['Very high, urgent','st-hi','var(--sev)']};
+const ST={ok:['In range','st-ok','var(--ok,var(--pep))'],hi:['High','st-hi','var(--ana)'],lo:['Low','st-lo','var(--accent)'],bord:['Borderline','st-bord','var(--gold)'],crit:['Very high, urgent','st-hi','var(--sev)']};
 const onCycleExpected=id=>['bulk','cut','trt'].includes(labGoal)&&['lh','fsh'].includes(id);
 function analyzeLabs(){
   const entered=allMarkers().filter(m=>labVals[m.id]!=null&&!isNaN(labVals[m.id]));
@@ -8823,8 +8860,8 @@ function todayActionsHTML(){
   return `<div class="v3sl">Today<span class="cnt">${all.length} TO DO</span></div><div class="v3list">${all.join('')}</div>`;
 }
 function hexPip(done,today){
-  if(done) return `<svg viewBox="0 0 30 34"><path d="M15 1l13 7.5v17L15 33 2 25.5v-17z" fill="rgba(47,240,166,.15)" stroke="#2ff0a6" stroke-width="1.5"/><path d="M10 17.5l3.5 3.5L20 13.5" fill="none" stroke="#2ff0a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-  if(today) return `<svg viewBox="0 0 30 34"><path d="M15 1l13 7.5v17L15 33 2 25.5v-17z" fill="none" stroke="#2ff0a6" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
+  if(done) return `<svg viewBox="0 0 30 34"><path d="M15 1l13 7.5v17L15 33 2 25.5v-17z" style="fill:var(--acc15);stroke:var(--mus)" stroke-width="1.5"/><path d="M10 17.5l3.5 3.5L20 13.5" fill="none" style="stroke:var(--mus)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  if(today) return `<svg viewBox="0 0 30 34"><path d="M15 1l13 7.5v17L15 33 2 25.5v-17z" fill="none" style="stroke:var(--mus)" stroke-width="2" stroke-dasharray="3 3"/></svg>`;
   return `<svg viewBox="0 0 30 34"><path d="M15 1l13 7.5v17L15 33 2 25.5v-17z" fill="none" style="stroke:var(--hx0)" stroke-width="1.4"/></svg>`;
 }
 function dashHighlights(){
@@ -8880,7 +8917,7 @@ function v3Fuel(){ let tg={}; try{ tg=targets()||{}; }catch(e){} const fmt=n=>Ma
   const bar=(k,v,t,c)=>`<div class="v3mb"><span>${k}</span><div class="tr"><i style="width:${t?Math.min(100,Math.round(v/t*100)):0}%;background:${c}"></i></div></div>`;
   return `<div class="v3sl">Fuel today<button class="lnk" onclick="go('journal')">Log →</button></div>
     <div class="v3fuel" onclick="go('journal')"><div class="ff"><div class="fk">Calories</div><div class="fbig">${fmt(mac.kcal)}<span class="u"> / ${fmt(tg.kcal)}</span></div><div class="fmeta">${fmt(left)} LEFT · ${pl?pl+'G PROTEIN TO GO':'PROTEIN HIT'}</div></div>
-    <div class="v3mac">${bar('P',mac.p,tg.p,'var(--bio)')}${bar('C',mac.cb,tg.cb,'#45e6ff')}${bar('F',mac.f,tg.f,'var(--ember)')}</div></div>`; }
+    <div class="v3mac">${bar('P',mac.p,tg.p,'var(--prot,var(--bio))')}${bar('C',mac.cb,tg.cb,'#45e6ff')}${bar('F',mac.f,tg.f,'var(--ember)')}</div></div>`; }
 const PROFILE_ICON=`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>`;
 function paintAvatar(){ const b=document.getElementById('navprofile'); if(!b) return; const n=(store.name||'').trim();
   if(n){ const ini=n.split(/\s+/).map(s=>s[0]).join('').slice(0,2).toUpperCase(); b.classList.add('hasav'); b.innerHTML=`<span>${esc(ini)}</span>`; }
@@ -9668,7 +9705,7 @@ function renderExPicker(){ const dn=store.program?store.program.trainingDays[trD
   <div class="picker-search"><input class="foodsearch" placeholder="Search exercises…" oninput="exPickFilter(this.value)"></div><details class="xpickf" ${exFMG.size||exFEQ.size?'open':''}><summary>${xi('filter','sm')}Filter by muscle or equipment${exFMG.size+exFEQ.size?` · ${exFMG.size+exFEQ.size}`:''}</summary><div id="expick-f">${exFilterChips('picker')}</div></details>
   <div class="picker-scroll"><div id="expick-list">${renderExList()}</div></div>`; }
 function renderExList(){ const q=exPickSearch, dn=store.program?store.program.trainingDays[trDayIdx]:''; const have=new Set((store.program&&store.program.dayEx&&store.program.dayEx[dn])||[]);
-  const exs=(T.exercises||[]).filter(e=>!q||e.name.toLowerCase().includes(q)||(e.muscle||'').toLowerCase().includes(q)||(e.pattern||'').toLowerCase().includes(q)).filter(e=>(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exFEQ.has(e.equip)));
+  const exs=(T.exercises||[]).filter(e=>!q||e.name.toLowerCase().includes(q)||(e.muscle||'').toLowerCase().includes(q)||(e.pattern||'').toLowerCase().includes(q)).filter(e=>(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exEqTokens(e).some(t=>exFEQ.has(t))));
   if(!exs.length) return `<div style="font-size:13px;color:var(--mut2);padding:10px 2px">No exercise matches that.</div>`;
   const groups={push:'Push / Chest / Shoulders / Triceps',pull:'Pull / Back / Biceps',legs:'Legs',core:'Core',cardio:'Cardio',mobility:'Stretching / Mobility'}; let out='';
   Object.keys(groups).forEach(pat=>{ const inG=exs.filter(e=>e.pattern===pat); if(!inG.length) return; out+=`<div class="foodcat">${groups[pat]}</div>`+inG.map(e=>`<div class="fpick" onclick="addExToDay('${e.id}')"><div class="fn"><b>${esc(e.name)}</b><div class="fm">${esc(e.muscle)} · ${e.type==='compound'?'compound':'isolation'} · ${esc(e.equip)}</div></div><div class="fk">${have.has(e.id)?'✓':'+'}</div></div>`).join(''); });
@@ -10071,7 +10108,7 @@ function miniMuscle(exId){ const e=exById(exId); if(!e||!e.mg||!e.mg.length) ret
 /* ---- Switch workout ---- */
 function openSwitch(){ const P=store.program; if(!P){ go('training'); return; }
   const days=P.trainingDays.map((dn,i)=>{ const ids=(P.dayEx&&P.dayEx[dn])||[]; const lead=ids.map(exById).find(e=>e&&e.type==='compound')||exById(ids[0]); const ms=new Set(exsMuscles(ids));
-    const fig=bodyFigFlat({view:'front',color:g=>ms.has(g)?'#2ff0a6':null});
+    const fig=bodyFigFlat({view:'front',color:g=>ms.has(g)?'var(--mus)':null});
     const lowN=[...ms].filter(g=>LOWER.has(g)).length; const lowView=lowN>ms.size/2;
     return `<button class="swd ${i===trDayIdx?'on':''} ${lowView?'lo':''}" onclick="pickSwitchDay(${i})"><span class="swr"></span><span class="swt"><b>${esc(dn)}</b><small>${lead?esc(lead.name):'No exercises yet'}</small></span><span class="swf">${fig}</span></button>`; }).join('');
   openSheet('switchsheet',sheetHd('Change today\'s workout','switchsheet')+`<div class="ash-bd"><div class="ash-sec">In your plan</div><div class="swdays">${days}</div>
@@ -10090,7 +10127,7 @@ function buildFromScratch(){ setCustomDay('My workout',[]); closeAllSheets(); go
 let _pickMs=new Set();
 function openPickMuscles(){ _pickMs=new Set(); renderPickMuscles(); }
 function renderPickMuscles(){ const chips=MGROUPS.map(([g,l])=>`<button class="mchip ${_pickMs.has(g)?'on':''}" onclick="togglePickM('${g}')">${esc(l)}</button>`).join('');
-  const fig=bodyFigFlat({view:'both',color:g=>_pickMs.has(g)?'#2ff0a6':null});
+  const fig=bodyFigFlat({view:'both',color:g=>_pickMs.has(g)?'var(--mus)':null});
   openSheet('savedsheet',sheetHd('Pick muscle groups','savedsheet')+`<div class="ash-bd"><div class="pmfig">${fig}</div><div class="mchips">${chips}</div>
     <button class="v3begin" ${_pickMs.size?'':'disabled'} onclick="buildFromMuscles()">Build workout${_pickMs.size?` · ${_pickMs.size}`:''}<span class="arr"><svg class="arrsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z"/></svg></span></button></div>`); }
 function togglePickM(g){ if(_pickMs.has(g)) _pickMs.delete(g); else _pickMs.add(g); renderPickMuscles(); }
@@ -12696,7 +12733,7 @@ function muscleCards(exId){ const e=exById(exId); if(!e||!e.mg||!e.mg.length) re
 /* ---------- exercise library + filters ---------- */
 let exFMG=new Set(), exFEQ=new Set();
 function exEquipList(){ const s=new Set(); (T.exercises||[]).forEach(e=>{ const q=e.equip; if(q&&!/^(none|any)$/i.test(q)) s.add(q); }); return [...s].sort(); }
-function exFiltered(q){ q=(q||'').toLowerCase(); return (T.exercises||[]).filter(e=>(!q||e.name.toLowerCase().includes(q)||(e.muscle||'').toLowerCase().includes(q))&&(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exFEQ.has(e.equip))); }
+function exFiltered(q){ q=(q||'').toLowerCase(); return (T.exercises||[]).filter(e=>(!q||e.name.toLowerCase().includes(q)||(e.muscle||'').toLowerCase().includes(q))&&(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exEqTokens(e).some(t=>exFEQ.has(t)))); }
 function exFilterChips(rerender){ const mg=MGROUPS.map(([k,l])=>`<button class="xchip ${exFMG.has(k)?'on':''}" onclick="exFToggle('mg','${k}','${rerender}')">${esc(l)}</button>`).join('');
   const eq=exEquipList().map(q=>`<button class="xchip ${exFEQ.has(q)?'on':''}" onclick="exFToggle('eq','${esc(q)}','${rerender}')">${xi(equipIcon(q))}${esc(q)}</button>`).join('');
   const n=exFMG.size+exFEQ.size;
@@ -12866,6 +12903,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.46',d:'2026-12-03',items:[['new','Accent colour: choose Green, Blue, Violet or Pink in More, under Theme. Buttons, rings, highlights and muscle maps all follow it'],['imp','Every accent is checked for readable text in light and dark mode'],['imp','Setup: activity level shown as a clear 1–5 meter'],['new','Tap a muscle card on any exercise to learn what the muscle does, how this exercise works it, how to feel it, and more exercises for it'],['imp','Cardio and stretches show muscle maps too, so every exercise looks the same'],['imp','Equipment filter: plain words, and moves that use two kinds of equipment show under both'],['imp','Colours with a meaning never change: warnings, caution, recovery, “in range” lab results, pros and protein stay the same']]},
   {v:'3.45',d:'2026-12-03',items:[['new','Superset now works: one tap pairs a lift with the next, you go straight from one to the other with no rest, then rest and repeat'],['fix','History opens your numbers and logged sets for that lift'],['fix','Setup: the focus pictures show the right muscles (glutes and legs, core, upper body)'],['imp','Setup: clearer activity-level pictures with a 1–5 meter'],['imp','Flat bench, push-ups and cable flyes show the whole chest as the main muscle, matching the demo'],['fix','Buttons under each lift are bigger and every word fits'],['fix','Warning badges are centred and easier to see'],['fix','Natural / Enhanced: tapping Enhanced opens its check straight away, and only your pick is highlighted']]},
   {v:'3.44',d:'2026-12-03',items:[['new','Dips and pull-ups: choose Bodyweight, + Weight (belt, vest, chains) or Assist (machine, band) right above the numbers. Push-ups: Bodyweight or + Weight'],['imp','Each set remembers how you did it, so mixing assisted and bodyweight sets in one workout just works'],['imp','Assisted sets show as "−40 lb assist" and added weight as "+25 lb", in your log, history and records'],['imp','Tips follow the way you train: "use less assist", "try bodyweight next" or "add weight"'],['imp','Using less assist than before is celebrated like a new record']]},
   {v:'3.43',d:'2026-12-03',items:[['new','Every exercise now shows BioNyx\'s own muscle map, zoomed in on the muscle it works, instead of mixed photos'],['imp','More precise muscle maps: front, side and rear shoulders, upper vs. mid and lower chest, upper vs. mid traps, obliques and side glutes are shown separately'],['imp','Exercise pages name the main muscle and its top helpers, each with its own picture'],['imp','Simpler exercise cards on Train: "4 sets · 8–12 reps · 175 lb"']]},
@@ -17062,7 +17100,7 @@ function fmSvg(o){ const sx=fmSex(o), view=o.view||'front'; const M=sx==='f'?BF3
   let defs=`<clipPath id="${id}v"><rect x="${VB[0]}" y="${VB[1]}" width="${VB[2]}" height="${VB[3]}"/></clipPath><filter id="${id}b" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="2.5"/></filter>`;
   const one=(k,cls)=>{ const r=FM_DEF[sx][view][k]; let cp=''; if(r.clip){ const cid=id+'c'+k; defs+=`<clipPath id="${cid}"><polygon points="${r.clip.map(q=>q.join(',')).join(' ')}"/></clipPath>`; cp=` clip-path="url(#${cid})"`; }
     const paths=fmPaths(sx,view,k).map(d=>`<path d="${d}"/>`).join(''); const side=`<g${cp}>${paths}</g>`;
-    return `<g class="bf3-m on fm-${cls}" data-g="${FM_GRP[k]||k}" data-fm="${k}" style="fill:#2ff0a6" filter="url(#${id}b)"><title>${esc(FM_LAB[k]||k)}${cls==='s'?' (helps)':''}</title>${side}<g transform="matrix(-1 0 0 1 ${2*cx} 0)">${side}</g></g>`; };
+    return `<g class="bf3-m on fm-${cls}" data-g="${FM_GRP[k]||k}" data-fm="${k}" style="fill:var(--mus)" filter="url(#${id}b)"><title>${esc(FM_LAB[k]||k)}${cls==='s'?' (helps)':''}</title>${side}<g transform="matrix(-1 0 0 1 ${2*cx} 0)">${side}</g></g>`; };
   const ov=s.map(k=>one(k,'s')).join('')+p.map(k=>one(k,'p')).join('');
   const crop=o.crop===false?BF3_VB[sx][view]:fmCrop(sx,view,o.crop==='ps'?p.concat(s):p,o.pad,o.aspect,o.both);
   return `<svg class="fmsvg" viewBox="${crop}" preserveAspectRatio="xMidYMid ${o.fit||(o.crop===false?'meet':'slice')}" role="img" aria-label="${view} muscle map"><defs>${defs}</defs><g clip-path="url(#${id}v)"><image href="${IMG}" x="90" y="0" width="1356" height="1024"/><g class="bf3-ov">${ov}</g></g></svg>`; }
@@ -17251,6 +17289,139 @@ try{ const _ssLog=stLog; stLog=function(btn){ const row=btn&&btn.closest&&btn.cl
 try{ const _ssRm=removeExFromDay; removeExFromDay=function(exId){ const r=_ssRm.apply(this,arguments); try{ if(store.supersets&&store.supersets[exId]&&!(window._trExs||[]).includes(exId)) delete store.supersets[exId]; setTimeout(ssClean,0); }catch(e){} return r; }; }catch(err){}
 try{ const _ssSw=swapEx; swapEx=function(oldId,newId){ const was=!!ssGroup(oldId); const r=_ssSw.apply(this,arguments); try{ if(was&&!isCardEx(newId)){ store.supersets=store.supersets||{}; store.supersets[newId]=true; saveStore(); renderTraining(); } setTimeout(ssClean,0); }catch(e){} return r; }; }catch(err){}
 /* ==== /FO ==== */
+/* ==== AC accent-colour ==== */
+/* Accent colour: green (default), blue, violet or pink (no orange or red: those mean caution and warning here). Every stylesheet's accent colours are swapped at runtime,
+   so buttons, rings, bars, highlights and the muscle maps follow it. Meaning colours (warnings, recovery, risk) never change. */
+const AC_SET={
+ green:{lab:'Green', d:'#2ff0a6',drgb:'47,240,166',d2:'#12c78a',dInk:'#2fe3ab',dDim:'#0d3a36',on:'#032018',on2:'#04140d', l:'#0a7d57',lInk:'#067a56',lDim:'#d6f5ea',lrgb:'12,166,120',l2:'#0ca678',l3:'#17a06e'},
+ blue:{lab:'Blue', d:'#5aa9ff',drgb:'90,169,255',d2:'#2f86f0',dInk:'#6cb3ff',dDim:'#0f2742',on:'#031226',on2:'#031226', l:'#1d5fd1',lInk:'#1a56c0',lDim:'#dce9fb',lrgb:'37,99,235',l2:'#2f6fe0',l3:'#2a66d8'},
+ violet:{lab:'Violet', d:'#b18cff',drgb:'177,140,255',d2:'#8f63f5',dInk:'#bb9bff',dDim:'#251a42',on:'#160b33',on2:'#160b33', l:'#6a3fd6',lInk:'#5f37c4',lDim:'#ebe3fd',lrgb:'106,63,214',l2:'#7a4fe6',l3:'#7048dc'},
+ pink:{lab:'Pink', d:'#ff7ab8',drgb:'255,122,184',d2:'#f0529a',dInk:'#ff8bc2',dDim:'#3d1528',on:'#2e0618',on2:'#2e0618', l:'#c0256e',lInk:'#ad1f62',lDim:'#fbe0ec',lrgb:'192,37,110',l2:'#cf3a80',l3:'#c42f75'}};
+function acKey(){ const k=(typeof store!=='undefined'&&store&&store.accent)||'green'; return AC_SET[k]?k:'green'; }
+let _acOrig=null;
+function acSwap(css,A){ const G=AC_SET.green; const pairs=[[G.d,A.d],[G.d.toUpperCase(),A.d],['%232ff0a6','%23'+A.d.slice(1)],['%232FF0A6','%23'+A.d.slice(1)],['rgba(47,240,166','rgba('+A.drgb],['rgba(47, 240, 166','rgba('+A.drgb],
+    [G.d2,A.d2],[G.dInk,A.dInk],[G.dDim,A.dDim],[G.on,A.on],[G.on2,A.on2],[G.l,A.l],[G.lInk,A.lInk],[G.lDim,A.lDim],['rgba(12,166,120','rgba('+A.lrgb],[G.l2,A.l2]];
+  pairs.forEach(([a,b])=>{ if(a!==b) css=css.split(a).join(b); });
+  /* every other accent-green shade: same brightness (so contrast is unchanged), accent hue */
+  const H=acHue(A.d); css=css.replace(/#([0-9a-fA-F]{6})\b/g,(m,h)=>{ const v=acShift(parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16),H); return v?acHex(v):m; })
+    .replace(/rgba?\((\d+),\s*(\d+),\s*(\d+)/g,(m,r,g,b)=>{ const v=acShift(+r,+g,+b,H); return v?m.replace(/\d+,\s*\d+,\s*\d+/,v.join(',')):m; });
+  return css; }
+const AC_KEEP=new Set(['#17a06e','#42d394','#0e7d54','#0a6e49','#066b4b','#3eeab2','#9ddccc','#13322c','#1f4a42','#b5e8d4','#0d7a52','23,160,110','18,160,110']);
+/* colours that mean something (in range, good, pros, protein) stay green whatever the accent */
+const AC_SEM=`:root{--ok:#0a7d57;--ok-ink:#056b4c;--ok-dim:#d6f5ea;--prot:#0a7d57}
+:root[data-theme="dark"]{--ok:#0a7d57;--ok-ink:#2fe3ab;--ok-dim:#0d3a36;--prot:#2ff0a6;--b3a-green:#3eeab2;--lo-ink:#42d394}
+:root:not([data-theme="dark"]){--b3a-green:#066b4b;--lo-ink:#0a6e49}
+.st-ok{background:var(--ok-dim);color:var(--ok-ink)}
+.grcol.green .grh{color:var(--ok-ink)}
+.warn.good .ic{background:var(--ok);border-color:var(--ok);color:#fff}
+:root[data-theme="dark"] .warn.good .ic{color:#032018}
+.warn.good{background:#d6f5ea;border-color:#9ddccc}
+:root[data-theme="dark"] .warn.good{background:#13322c;border-color:#1f4a42}
+.hl-green{background:linear-gradient(135deg,#17a06e,#0a7d57)}
+.lhdot.ok{fill:var(--ok)}
+.lhd.good{color:var(--ok)}
+:root:not([data-theme="dark"]) .lhd.good{color:#0d7a52}`;
+function acHsl(r,g,b){ r/=255; g/=255; b/=255; const mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2; let h=0,s=0; if(mx!==mn){ const d=mx-mn; s=l>0.5?d/(2-mx-mn):d/(mx+mn); h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; } return [h,s,l]; }
+function acRgb(h,s,l){ const q=l<0.5?l*(1+s):l+s-l*s, p=2*l-q; const f=t=>{ t=(t%360+360)%360/360; if(t<1/6) return p+(q-p)*6*t; if(t<1/2) return q; if(t<2/3) return p+(q-p)*(2/3-t)*6; return p; }; return [f(h+120),f(h),f(h-120)].map(v=>Math.round(Math.max(0,Math.min(1,v))*255)); }
+function acLum(c){ const f=v=>{ v/=255; return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4); }; return 0.2126*f(c[0])+0.7152*f(c[1])+0.0722*f(c[2]); }
+function acHue(hex){ return acHsl(parseInt(hex.slice(1,3),16),parseInt(hex.slice(3,5),16),parseInt(hex.slice(5,7),16))[0]; }
+function acHex(c){ return '#'+c.map(v=>v.toString(16).padStart(2,'0')).join(''); }
+function acShift(r,g,b,H){ const [h,s,l]=acHsl(r,g,b); if(!(h>=148&&h<=170&&s>0.3)) return null; const hx=acHex([r,g,b]); if(AC_KEEP.has(hx)||AC_KEEP.has(r+','+g+','+b)) return null;
+  const target=acLum([r,g,b]); let lo=0,hi=1,c=null; for(let i=0;i<22;i++){ const mid=(lo+hi)/2; c=acRgb(H,s,mid); if(acLum(c)<target) lo=mid; else hi=mid; } return c; }
+const _acCache={}; let _acCur='green';
+function applyAccent(){ try{ const k=acKey(); const A=AC_SET[k]; if(k===_acCur&&(k==='green'||_acOrig)) { document.documentElement.setAttribute('data-accent',k); return; }
+    const st=[...document.querySelectorAll('style')].filter(s=>!s.dataset.acSkip);
+    if(!_acOrig){ if(k==='green'){ _acCur='green'; document.documentElement.setAttribute('data-accent','green'); return; } _acOrig=new Map(st.map(s=>[s,s.textContent])); }
+    st.forEach((s,i)=>{ if(!_acOrig.has(s)) _acOrig.set(s,s.textContent); const o=_acOrig.get(s); const ck=k+'|'+i; const n=k==='green'?o:(_acCache[ck]||(_acCache[ck]=acSwap(o,A))); if(s.textContent!==n) s.textContent=n; });
+    let sem=document.getElementById('ac-sem'); if(k==='green'){ if(sem) sem.remove(); } else if(!sem){ sem=document.createElement('style'); sem.id='ac-sem'; sem.dataset.acSkip='1'; sem.textContent=AC_SEM; document.head.appendChild(sem); }
+    _acCur=k; document.documentElement.setAttribute('data-accent',k);
+    try{ if(typeof C1!=='undefined'&&C1.done){ C1.done=false; C1.media=[]; c1Normalise(); c1ApplySize(); } }catch(e){} }catch(err){} }
+function setAccent(k){ if(!AC_SET[k]) return; const hadFocus=!!(document.activeElement&&document.activeElement.closest&&document.activeElement.closest('#accent-btns')); store.accent=k; saveStore(); applyAccent(); acPaint(); if(hadFocus){ try{ const b=document.querySelector('#accent-btns .acsw.on'); if(b) b.focus({preventScroll:true}); }catch(e){} } try{ if(typeof curView!=='undefined'&&curView==='training') renderTraining(); }catch(e){} toast('Accent: '+AC_SET[k].lab); }
+function acPaint(){ const h=document.getElementById('accent-btns'); if(!h) return; const cur=acKey(); const dark=document.documentElement.getAttribute('data-theme')==='dark';
+  h.innerHTML=Object.entries(AC_SET).map(([k,A])=>`<button type="button" class="acsw ${k===cur?'on':''}" aria-pressed="${k===cur}" aria-label="${A.lab} accent" title="${A.lab}" onclick="setAccent('${k}')"><i style="background:${dark?A.d:A.l};color:${dark?A.on:'#fff'}">${k===cur?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':''}</i></button>`).join(''); }
+/* settings: an Accent row under Theme */
+try{ const _acSaved=renderSaved; renderSaved=function(){ const r=_acSaved.apply(this,arguments); try{ const tb=document.getElementById('theme-btns'); if(tb&&!document.getElementById('accent-btns')){ tb.insertAdjacentHTML('afterend','<div class="acrow" id="accent-btns" role="group" aria-label="Accent colour"></div>'); } acPaint(); }catch(e){} return r; }; }catch(err){}
+try{ const _acTheme=applyTheme; applyTheme=function(){ const r=_acTheme.apply(this,arguments); try{ applyAccent(); acPaint(); }catch(e){} return r; }; }catch(err){}
+/* restoring a backup brings its accent (and theme) with it */
+try{ const _acRS=renderSaved; renderSaved=function(){ try{ if(acKey()!==_acCur){ applyTheme(); } }catch(e){} return _acRS.apply(this,arguments); }; }catch(err){}
+setTimeout(()=>{ try{ applyAccent(); }catch(e){} },0);
+/* ==== /AC ==== */
+/* ==== AI activity-bars ==== */
+/* activity level as a bold 5-step bar meter (like signal strength): easy to read at a glance, no stick figures */
+actIc=function(i){ i=Math.max(0,Math.min(4,i|0)); const H=[9,14,19,24,29];
+  return `<span class="actic actbars" aria-hidden="true"><svg viewBox="0 0 34 34">${H.map((h,k)=>`<rect class="${k<=i?'on':''}" x="${2+k*6.4}" y="${31-h}" width="4.6" height="${h}" rx="2.3"/>`).join('')}</svg><b>${i+1}<small>/5</small></b></span>`; };
+/* ==== /AI ==== */
+/* ==== MX muscle-info ==== */
+/* cardio and stretches get muscle maps too (what they work or stretch) */
+Object.assign(FM_EX,{
+ 'walk-incline':{p:['glutes','calves'],s:['hams','quads']}, 'liss':{p:['quads','calves'],s:['glutes','hams']}, 'zone2':{p:['quads','calves'],s:['glutes','hams']},
+ 'miss-cardio':{p:['quads','calves'],s:['glutes','hams']}, 'hiit':{p:['quads','glutes'],s:['hams','calves']}, 'stairs':{p:['glutes','quads'],s:['calves','hams']},
+ 'cycle':{p:['quads'],s:['glutes','calves']}, 'row-erg':{p:['quads','glutes'],s:['lats','upperback','hams','biceps']}, 'jump-rope':{p:['calves'],s:['quads','forearms']},
+ 'ellipt':{p:['quads','glutes'],s:['hams','calves']}, 'dyn-warmup':{p:['quads','glutes','hams'],s:['delt_s','upperback']},
+ 'ham-stretch':{p:['hams'],s:['calves']}, 'hipflex-stretch':{p:['quads'],s:[]}, 'couch-stretch':{p:['quads'],s:[]}, 'cat-cow':{p:['lowerback'],s:['abs','upperback']},
+ 'shoulder-dislocate':{p:['chest_u','delt_f'],s:['delt_s']}, 'pigeon':{p:['glutes','glute_med'],s:[]}, 'thoracic-rot':{p:['upperback','obl'],s:['lats']},
+ 'foam-roll':{p:['quads'],s:['hams','glutes','upperback']}, 'calf-stretch':{p:['calves'],s:['hams']} });
+/* what each muscle does, and a cue for feeling it */
+const FM_INFO={
+ chest_u:['Pulls your arms up and across your body, like an upward hug.','Press at a 30° incline and drive your upper arms up toward your chin.'],
+ chest_m:['Brings your arms across your body and presses forward. Your main pushing muscle.','Think "squeeze your biceps toward each other" as you press.'],
+ delt_f:['Raises your arm in front of you and helps every press.','Keep the elbows slightly in front of your body when pressing.'],
+ delt_s:['Lifts your arm out to the side. Gives the shoulders their width.','Lead with the elbows and stop at shoulder height. Light weight, slow lowering.'],
+ delt_r:['Pulls your arm back. Balances the front of the shoulder and helps posture.','Pull wide toward your face and squeeze the back of the shoulders, not the neck.'],
+ traps_u:['Lifts and supports your shoulders.','Keep the neck long. Think "shoulders up to the ears, then down".'],
+ traps_m:['Pulls your shoulder blades together.','Squeeze the shoulder blades back at the end of each row.'],
+ biceps:['Bends the elbow and turns the palm up.','Keep the elbows still at your sides and lower slowly.'],
+ triceps:['Straightens the elbow. Does much of the work at the top of a press.','Fully straighten the arm and squeeze at the end of each rep.'],
+ forearms:['Grip and wrist control.','Grip the handle hard. Hammer curls and heavy holds work it most.'],
+ abs:['Curls your trunk and keeps your spine steady under load.','Breathe out and pull your ribs down toward your hips.'],
+ obl:['Twists and side-bends your trunk, and stops unwanted twisting.','Brace like you are about to be pushed from the side.'],
+ upperback:['Pulls your shoulder blades back and down. Thickness and posture.','Lead with the elbows and pause with the shoulder blades squeezed.'],
+ lats:['Pulls your arms down and back. Gives the back its width.','Pull your elbows down toward your back pockets.'],
+ lowerback:['Keeps your spine straight when you bend and lift.','Keep a neutral back. Your hips move, your spine stays still.'],
+ glutes:['Straightens your hips. Your biggest muscle, used for standing up, climbing and jumping.','Push the floor away and squeeze your bum hard at the top.'],
+ glute_med:['Holds your hips level and moves the leg out to the side.','Push the knees out slightly and keep the hips level.'],
+ quads:['Straightens the knee. Main muscle for squats, stairs and cycling.','Let the knees travel forward over the toes and drive through the whole foot.'],
+ hams:['Bends the knee and helps straighten the hip.','Push the hips back with a slight knee bend until you feel the back of the thighs stretch.'],
+ calves:['Points your foot and pushes you off the ground.','Full stretch at the bottom, pause, then rise all the way onto the toes.'] };
+function fmRoleWord(e,pri){ const t=e&&e.type; if(e&&e.id==='foam-roll') return pri?'Rolled':'Also rolled'; if(t==='stretch') return pri?'Stretched':'Also stretched'; if(t==='cardio') return pri?'Works most':'Also works'; return pri?'Main':'Helps'; }
+/* exercise-specific wording where the general muscle text would mislead */
+const FM_EXLAB={'hipflex-stretch':{quads:['Hip flexors','Lift your knee and bend you at the hip. Long sitting keeps them short, so they often feel tight.']},'couch-stretch':{quads:['Quads and hip flexors','Straighten the knee and lift the thigh. This stretch reaches both at once.']}};
+const FM_TIP={'leg-curl':{hams:'Keep your hips pressed into the pad and curl your heels toward your bum.'},'lat-raise':{traps_u:'Keep your shoulders down. If your neck takes over, use a lighter weight.'},
+  'hip-abd':{glute_med:'Sit tall and push the pads out slowly, pausing at the widest point.'},'facepull':{delt_r:'Pull the rope toward your forehead and spread your hands apart at the end.'}};
+function fmTip(e,k){ const t=e&&e.type, id=e&&e.id; if(id&&FM_TIP[id]&&FM_TIP[id][k]) return FM_TIP[id][k];
+  if(id==='foam-roll') return 'Roll slowly and pause on tender spots for a few breaths. Mild discomfort is fine, sharp pain is not.';
+  if(t==='stretch') return 'Ease in until you feel mild tension, hold 20–40 seconds and keep breathing. No bouncing.';
+  if(t==='cardio') return ''; return (FM_INFO[k]||[])[1]||''; }
+/* cards: tap to learn more */
+fmCards=function(x){ const e=(x&&typeof x==='object')?x:exById(x); const m=fmMuscles(x); if(!m.p.length) return ''; const id=e&&e.id?e.id:'';
+  const grp=(arr,pri)=>{ const out=[]; const both=arr.includes('chest_u')&&arr.includes('chest_m'); arr.forEach(k=>{ if(both&&(k==='chest_u'||k==='chest_m')){ if(!out.some(o=>o.lab==='Chest')) out.push({keys:['chest_m','chest_u'],lab:'Chest',pri}); } else out.push({keys:[k],lab:((FM_EXLAB[id]||{})[k]||[])[0]||FM_LAB[k]||k,pri}); }); return out; };
+  const list=grp(m.p,1).concat(grp(m.s,0)).slice(0,3);
+  return `<div class="mcards fmcards">${list.map(c=>`<button type="button" class="mcard fmbtn ${c.pri?'pri':''}" onclick="fmInfo('${esc(id)}','${c.keys.join(',')}',${c.pri})" aria-label="${esc(c.lab)}, ${fmRoleWord(e,c.pri).toLowerCase()}. More info"><span class="mmap fmm">${fmSvg({view:(FM_VIEWS[c.keys[0]]||['front'])[0],p:c.keys,crop:'p',pad:1.6,both:1})}</span><b>${esc(c.lab)}</b><small>${fmRoleWord(e,c.pri)}<span class="fmmore" aria-hidden="true">›</span></small></button>`).join('')}</div>`; };
+function fmInfo(exId,keys,pri){ const e=exById(exId)||{}; const ks=String(keys).split(',').filter(k=>FM_LAB[k]); if(!ks.length) return; const k0=ks[0];
+  const ov=(FM_EXLAB[exId]||{})[k0]; const lab=ov?ov[0]:ks.length>1&&ks.includes('chest_m')?'Chest':FM_LAB[k0]; const info=ov?[ov[1],'']:(FM_INFO[k0]||['','']); const tip=fmTip(e,k0);
+  const t=e.type; const role=e.id==='foam-roll'?(pri?'Foam rolling eases tightness here before or after training.':'It also reaches this area.'):t==='stretch'?(pri?`${e.name||'This stretch'} lengthens it the most. Ease in, breathe out, no bouncing.`:`${e.name||'This stretch'} also stretches it a little.`)
+    :t==='cardio'?(pri?`${e.name||'This'} works it the most. It builds endurance here more than size.`:`${e.name||'This'} uses it too, but less.`)
+    :(pri?`In ${e.name||'this exercise'} it does most of the work, so expect to feel it here first.`:`In ${e.name||'this exercise'} it assists the main muscle by steadying or finishing the movement. It gets some work, but it isn't the target.`);
+  const others=(T.exercises||[]).filter(x=>x.id!==exId&&x.type!=='cardio'&&x.type!=='stretch'&&ks.some(k=>(FM_EX[x.id]||{p:[]}).p.includes(k))).sort((a,b)=>((FM_EX[a.id]||{p:[]}).p[0]===k0?0:1)-((FM_EX[b.id]||{p:[]}).p[0]===k0?0:1)).slice(0,6);
+  const views=[...new Set(ks.map(k=>(FM_VIEWS[k]||['front'])[0]))];
+  xsheet(sheetHd(lab,'xsheet2')+`<div class="xbody fminfo"><div class="fmibig">${views.map(v=>`<span class="fmip">${fmSvg({view:v,p:ks,crop:'p',pad:1.5,aspect:1,both:1})}</span>`).join('')}</div>
+    <div class="fmirole ${pri?'pri':''}">${esc(fmRoleWord(e,pri))}</div>
+    <p class="fmip1"><b>What it does.</b> ${esc(info[0])}</p><p class="fmip1"><b>In this exercise.</b> ${esc(role)}</p>${tip?`<p class="fmip1"><b>${t==='stretch'||e.id==='foam-roll'?'How to':'Feel it'}.</b> ${esc(tip)}</p>`:''}
+    ${others.length?`<div class="b3bsl" style="margin-top:14px">More exercises for ${esc(lab.toLowerCase())}</div><div class="fmiolist">${others.map(x=>`<button type="button" class="fmio" onclick="closeSheet('xsheet2');openExDetail('${esc(x.id)}')">${b2Pic(x,'thumb')}<span><b>${esc(x.name)}</b><small>${esc(eqPretty(x))}</small></span>›</button>`).join('')}</div>`:''}</div>`,'xsheet2'); }
+/* equipment filter: plain words, combined entries split */
+const EQ_MAP={'DB':'Dumbbell','None':'Bodyweight','Bike':'Cardio machine','Rower':'Cardio machine','Treadmill':'Cardio machine','Roller':'Foam roller','Rope':'Jump rope','Wheel':'Ab wheel'};
+const EQ_ORDER=['Barbell','Dumbbell','Cable','Machine','Bodyweight','Band','Cardio machine','Foam roller','Jump rope','Ab wheel'];
+function exEqTokens(e){ const card=e&&e.type==='cardio'; const out=[]; String((e&&e.equip)||'').split('/').map(x=>x.trim()).filter(Boolean).forEach(x=>{ if(x==='Any'){ out.push('Cardio machine','Bodyweight'); return; } out.push(card&&x==='Machine'?'Cardio machine':(EQ_MAP[x]||x)); }); return [...new Set(out)]; }
+function eqPretty(e){ const eq=String((e&&e.equip)||''); if(!eq) return ''; if(eq==='None') return 'No equipment'; if(eq==='Any') return 'Any equipment'; return exEqTokens(e).join(' or ').replace(/^(.)/,c=>c.toUpperCase()).replace(/ or (\w)/g,(m,c)=>' or '+c.toLowerCase()); }
+try{ exEquipList=function(){ const have=new Set(); (T.exercises||[]).forEach(e=>exEqTokens(e).forEach(t=>have.add(t))); return EQ_ORDER.filter(x=>have.has(x)).concat([...have].filter(x=>!EQ_ORDER.includes(x)).sort()); }; }catch(err){}
+exFiltered=function(q){ q=(q||'').toLowerCase(); return (T.exercises||[]).filter(e=>(!q||e.name.toLowerCase().includes(q)||(e.muscle||'').toLowerCase().includes(q))&&(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exEqTokens(e).some(t=>exFEQ.has(t)))); };
+try{ const _mxChips=exFilterChips; exFilterChips=function(){ const h=_mxChips.apply(this,arguments); return String(h).replace(/(<button class="xchip[^"]*" onclick="exFToggle\('eq'[^>]*>)<svg[\s\S]*?<\/svg>/g,'$1'); }; }catch(err){}
+/* library rows say the equipment in words */
+try{ const _mxLib=xLibList; xLibList=function(){ const r=_mxLib.apply(this,arguments); try{ document.querySelectorAll('#xlib-l .xlrow').forEach(row=>{ const m=/openExDetail\('([^']+)'\)/.exec(row.getAttribute('onclick')||''); const e=m&&exById(m[1]); const sm=row.querySelector('.xlt small, small'); if(!e||!sm||!e.equip) return; const pr=eqPretty(e); if(pr&&sm.textContent.includes(e.equip)) sm.textContent=sm.textContent.replace(e.equip,pr); }); }catch(err){} return r; }; }catch(err){}
+/* Train map: lifts are the main muscles; cardio and stretches only show as light helpers */
+fmBoth=function(ids){ const p=[], s=[]; const lifts=(ids||[]).filter(id=>!isCardEx(id)); (ids||[]).forEach(id=>{ const m=fmMuscles(id); const card=isCardEx(id)&&lifts.length; m.p.forEach(k=>{ const t=card?s:p; if(!t.includes(k)) t.push(k); }); m.s.forEach(k=>{ if(!s.includes(k)) s.push(k); }); });
+  const s2=s.filter(k=>!p.includes(k)); return `<div class="bf3 fmboth"><div class="bf3-c">${fmSvg({view:'front',p,s:s2,crop:false})}</div><div class="bf3-c">${fmSvg({view:'back',p,s:s2,crop:false})}</div></div>`; };
+/* ==== /MX ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
