@@ -4245,6 +4245,47 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
 :root[data-theme="dark"] .b2sespic:has(.xeqpic){background:var(--card2)}
 .b2sespic:has(.xeqpic){background:#f3f5f8}
 .b2pic.xsespicon.xeqpic>img.xsesanim{background:transparent}
+.trxpic .exthumb.trxth:has(.xtrxpic){background:#f3f5f8}
+:root[data-theme="dark"] .trxpic .exthumb.trxth:has(.xtrxpic){background:var(--card2)}
+.b2pic.xtrxpic>.fmtile{width:46%;height:46%;right:3px;bottom:3px;border-radius:9px;box-shadow:0 0 0 1.5px #fff}
+.b2pic.xtrxpic>img.xsesanim{padding:4px}
+/* muscle tile: bigger, and it sits over the corner like a badge */
+.b2sespic:has(.xsespicon){overflow:visible}
+.b2sespic .b2pic.xsespicon{border-radius:18px;overflow:visible}
+.b2sespic .b2pic.xsespicon>img.xsesanim{border-radius:18px;overflow:hidden}
+.b2sespic .b2pic.xsespicon>.fmtile{width:54%;height:54%;right:-12%;bottom:-12%;border-radius:16px;box-shadow:0 0 0 3px var(--bg),0 6px 16px -6px rgba(0,0,0,.55);z-index:3}
+.trxpic .exthumb.trxth:has(.xtrxpic){overflow:visible}
+.trxpic .b2pic.xtrxpic{border-radius:14px;overflow:visible}
+.trxpic .b2pic.xtrxpic>img.xsesanim{border-radius:14px}
+.trxpic .b2pic.xtrxpic>.fmtile{width:56%;height:56%;right:-14%;bottom:-14%;border-radius:12px;box-shadow:0 0 0 2.5px var(--card,#11151c),0 5px 12px -5px rgba(0,0,0,.5);z-index:3}
+.trx .trxpic{margin-right:6px}
+.exdemo-imgs.xstill{background:#fff}
+:root[data-theme="dark"] .exdemo-imgs.xstill.xstilleq{background:radial-gradient(ellipse at 50% 45%,rgba(190,205,225,.14),rgba(255,255,255,0) 70%),var(--card2)}
+.exdemo-imgs.xstill.xstilleq{background:radial-gradient(ellipse at 50% 45%,#fff,#eef1f5 75%)}
+.exdemo-imgs.xstill>.xstillc{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block;z-index:1;visibility:visible}
+.exdemo-imgs.xstilleq>.xstillc{padding:6%;box-sizing:border-box}
+.exdemo-imgs.xstill>.fmstage{inset:auto 12px 12px auto;width:30%;height:auto;aspect-ratio:1;max-width:132px;border-radius:16px;overflow:hidden;z-index:2;box-shadow:0 0 0 3px var(--bg),0 8px 20px -8px rgba(0,0,0,.55)}
+/* enlarged picture: actually larger, and a round close button */
+.imgzoom .iz-body{width:min(94vw,860px)}
+.imgzoom .iz-body img{width:100%;height:auto;max-width:none;max-height:86dvh;object-fit:contain;image-rendering:auto}
+.imgzoom .iz-x,:root .imgzoom .iz-x{position:fixed;top:calc(env(safe-area-inset-top) + 14px);right:calc(env(safe-area-inset-right) + 14px);width:48px;height:48px;min-width:48px;min-height:48px;max-width:48px;max-height:48px;padding:0;margin:0;border-radius:50%;display:grid;place-items:center;aspect-ratio:1;background:rgba(10,12,16,.82);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.imgzoom .iz-x svg{width:22px;height:22px;stroke:#fff;stroke-width:2.2}
+.exdemo-imgs.xstill>.fmstage>svg{width:100%;height:100%;display:block}
+.exdemo.b2demo:has(.xstill) .explay{left:12px;transform:none}
+.xthumb{flex:0 0 56px;width:56px;height:56px;border-radius:12px;overflow:hidden;background:#f3f5f8;display:grid;place-items:center;position:relative}
+:root[data-theme="dark"] .xthumb.eq,:root[data-theme="dark"] .xthumb.none,:root[data-theme="dark"] .xthumb:not(.still){background:var(--card2)}
+.xthumb.still{background:#fff}.xthumb>img,.xthumb>canvas{width:100%;height:100%;object-fit:contain;display:block}.xthumb.eq>img{padding:4px;box-sizing:border-box}
+.xthrow{gap:12px}.lhrow.xthrow{display:flex;align-items:center}
+:root[data-theme="dark"] .xthumb.eq{background:radial-gradient(ellipse at 50% 45%,rgba(190,205,225,.24),rgba(255,255,255,.05) 75%),var(--card2)}
+.xlpic:has(.xrowpic),.fpick :has(>.b2pic.xrowpic){overflow:visible}
+.xlpic:has(.xrowpic){background:#f3f5f8;border-radius:14px}
+:root[data-theme="dark"] .xlpic:has(.xrowpic){background:radial-gradient(ellipse at 50% 45%,rgba(190,205,225,.2),rgba(255,255,255,.04) 75%),var(--card2)}
+.b2pic.xrowpic{border-radius:14px;overflow:visible}.b2pic.xrowpic>img.xsesanim{border-radius:14px}
+.b2pic.xrowpic>.fmtile{width:54%;height:54%;right:-12%;bottom:-12%;border-radius:11px;box-shadow:0 0 0 2.5px var(--card,#11151c),0 4px 10px -4px rgba(0,0,0,.5);z-index:3}
+.xlrow:has(.xrowpic) .xlpic{margin-right:6px}
+.b2pic.xtrxpic>img.xsesanim,.b2pic.xrowpic>img.xsesanim{padding:0;transform:translate(-11%,-11%) scale(1.08);transform-origin:center}
+:root[data-theme="dark"] .xlpic:has(.xrowpic),:root[data-theme="dark"] .trxpic .exthumb.trxth:has(.xtrxpic){background:radial-gradient(ellipse at 38% 38%,rgba(200,214,232,.32),rgba(255,255,255,.06) 72%),var(--card2)}
+#swappick .fpick.xswrow.xthrow{flex-wrap:wrap}#swappick .xswrow.xthrow .fn{flex:1 1 6.5em;min-width:6.5em}#swappick .xswrow.xthrow .swapr{margin-left:auto}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7516,7 +7557,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.51.2';
+const APP_VERSION='3.51.3';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13166,6 +13207,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.51.3',d:'2026-12-05',items:[['imp','The lifts on Train show the equipment you\u2019ll use, with the muscles worked in a small tile in the corner'],['imp','The demo card shows a still from the demo (or the equipment) with the muscles in the corner. Play demo animates it'],['new','In “Not the right move?”, picking a different exercise asks whether to switch the exercise in your plan or only use its demo'],['imp','Swap, Today’s lifts, the Exercise library and Not the right move? show a small preview next to each exercise: a still from its demo, or the equipment'],['fix','Enlarging a demo or picture now fills the screen instead of shrinking it, and the close button is a proper circle in the corner']]},
   {v:'3.51.2',d:'2026-12-04',items:[['new','After each update, a short What\u2019s new pops up once, sorted into new features, workflows, tools, improvements and fixes'],['imp','Equipment is shown with real rendered models: 56 pieces, from barbells to leg press and hack squat'],['imp','During a workout, if there\u2019s no demo yet, the lift\u2019s picture shows the machine or station you\u2019ll use'],['imp','More \u2192 What\u2019s new still lists every past update, with the same labels']]},
   {v:'3.51.1',d:'2026-12-04',items:[['fix','Program details: day names in the week strip no longer break in the middle of a word. Long names are listed under the strip instead'],['fix','Exercise animations: built-in lifts now look up their exact move (Incline DB Press shows the bench version, not a ball)'],['new','Not the right move? now has a search box, so you can find any move, for example incline bench'],['new','During a workout, tap the big load or reps to change them for the set you\u2019re on'],['imp','Change the load in your first work set and the warm-ups you haven\u2019t done yet rebuild to match. The other sets suggest the same load'],['fix','The \u22ee menu on a set opens from the bottom of the screen, so Delete set is never hidden. Deleting a logged set can be undone'],['imp','Tapping a set\u2019s number now explains the set types (warm-up, top set, drop set and more) and lets you pick one, instead of silently changing it'],['fix','Sets you delete or add during a workout stay that way when you move to another lift and come back'],['new','During a workout, tap LIFT 1 / 6 or All lifts to see every lift and jump to any of them. Swap this lift is right under the name'],['new','A chime plays when rest is done (Workout settings to turn it off)'],['fix','The rest timer\u2019s +15s, +30s and Skip buttons always take the tap'],['new','Two more shoulder machines: Plate-Loaded Shoulder Press and Lever Shoulder Press (they show up in Swap and the library)'],['imp','During a workout the lift\u2019s picture plays the demo, so you can see the machine and how to use it. The muscle map sits in its corner'],['fix','Today on Train and Home reads \u201cWorkout 4 of 5\u201d instead of 04/05, which looked like a date']]},
   {v:'3.51',d:'2026-12-04',items:[['new','Focus: pick more than one area, for example upper body and core. Your plan adds extra work for every area you choose'],['new','Your own sets, reps and rest for any lift: tap the ⋮ on a lift, then Sets, reps & rest. Deload and lighter weeks still scale it down'],['new','Program details now list every exercise on each day, with sets and reps'],['imp','Equipment is shown as pictures of the gear itself, shaded like product photos'],['imp','Swap shows the closest matches first, with filters for No equipment, Machines & cables and It hurts. More, Less and Never now sit behind ⋮ on each lift'],['imp','When a lift’s planned sets are done, the big button takes you to the next lift. You can still add a set'],['imp','Plain goal names: Lose fat, Lose a little, Stay the same, Gain a little, Gain muscle'],['imp','Exercise search understands DB, BB, OHP, RDL, KB and BW'],['imp','Compound search finds testosterone by ester name (cypionate, enanthate, propionate, test cyp). Duplicate SS-31 and Follistatin entries are merged'],['imp','Guide search understands everyday words like knee, breakfast or backup, and suggests topics when nothing matches'],['fix','No more “Something went wrong” after a PDF or label was read fine'],['fix','Fuel’s first tab is now called Day, since it shows whichever day you pick']]},
@@ -18912,6 +18954,85 @@ try{ const _xseR=renderTraining; renderTraining=function(){ const r=_xseR.apply(
 /* when the demo arrives later, it replaces the equipment photo */
 try{ const _xSP=xSesPic; xSesPic=function(){ try{ const q=document.querySelector('.v3ses .b2sespic .xsesq'); const e=exById(trFocus); const m=e&&exMediaGet(e.name); if(q&&m&&!m.err&&(m.anim||m.image)){ q.parentElement.classList.remove('xeqpic'); q.remove(); } }catch(e){} return _xSP.apply(this,arguments); }; }catch(err){}
 /* ==== /X512 ==== */
+/* ==== X513 batch-3.51.3 ==== */
+/* ---------- Train list: each lift shows its equipment, with the muscle map as a small tile in the corner ---------- */
+function xTrxPics(){ try{ document.querySelectorAll('.trx').forEach(card=>{ const mb=card.querySelector('.trxmore'); const m=((mb&&mb.getAttribute('onclick'))||card.getAttribute('onclick')||'').match(/(?:exMenu|trOpen|uxCardTap)\('([^']+)'/); if(!m) return; const id=m[1];
+    const th=card.querySelector('.trxpic .exthumb'); if(!th||th.querySelector('.xtrxeq')) return; const pic=th.querySelector('.b2pic'); const s=xEqSrc(xExFile(id)); if(!pic||!s) return; const e=exById(id)||{};
+    pic.classList.add('xsespicon','xeqpic','xtrxpic'); pic.insertAdjacentHTML('afterbegin',`<img class="xsesanim xtrxeq" src="${s}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('xsespicon','xeqpic','xtrxpic');this.remove()">`); }); }catch(err){} }
+try{ const _xtR=renderTraining; renderTraining=function(){ const r=_xtR.apply(this,arguments); xTrxPics(); setTimeout(xTrxPics,300); return r; }; }catch(err){}
+
+/* ---------- demo cards: a still from the demo (or the equipment), with the muscle map as a corner tile; Play demo animates it ---------- */
+function xStillFor(name,equip,id){ if(rlPick(name)==='photo') return null; const m=exMediaGet(name); const src=m&&!m.err&&(m.anim||m.image); if(src) return {src,kind:'demo'};
+  try{ xSesPicFetch(name,equip||''); }catch(e){} const s=id?xEqSrc(xExFile(id)):null; return s?{src:s,kind:'eq'}:null; }
+function xDemoStills(root){ try{ (root||document).querySelectorAll('.exdemo.b2demo:not(.hasvid)').forEach(el=>{ const st=el.querySelector('.exdemo-imgs'); if(!st) return; const name=el.getAttribute('data-name')||''; const id=el.getAttribute('data-b2id')||'';
+    const want=xStillFor(name,el.getAttribute('data-equip'),id); if(!want) return; if(st.dataset.xstill===want.src) return; st.dataset.xstill=want.src;
+    st.querySelectorAll('.xstillc').forEach(c=>c.remove()); st.classList.add('xstill',want.kind==='eq'?'xstilleq':'xstilldemo'); st.classList.remove(want.kind==='eq'?'xstilldemo':'xstilleq');
+    if(want.kind==='eq'){ st.insertAdjacentHTML('afterbegin',`<img class="xstillc" src="${esc(want.src)}" alt="${esc(name)}: the equipment" onerror="xStillUndo(this)">`); return; }
+    const img=new Image(); img.decoding='async'; img.onload=()=>{ try{ if(st.dataset.xstill!==want.src||!st.isConnected) return; const c=document.createElement('canvas'); c.className='xstillc'; c.width=img.naturalWidth||360; c.height=img.naturalHeight||360;
+      c.getContext('2d').drawImage(img,0,0,c.width,c.height); c.setAttribute('role','img'); c.setAttribute('aria-label',name+': a still from the demo'); st.insertBefore(c,st.firstChild); }catch(e){ xStillUndo(st); } };
+    img.onerror=()=>xStillUndo(st); img.src=want.src; }); }catch(err){} }
+function xStillUndo(x){ try{ const st=x.classList&&x.classList.contains('exdemo-imgs')?x:x.closest('.exdemo-imgs'); if(!st) return; st.classList.remove('xstill','xstilleq','xstilldemo'); delete st.dataset.xstill; st.querySelectorAll('.xstillc').forEach(c=>c.remove()); }catch(e){} }
+try{ const _xstMS=exMediaSet; exMediaSet=function(name,data){ const r=_xstMS.apply(this,arguments); if(data&&!data.err) setTimeout(()=>xDemoStills(),0); return r; }; }catch(err){}
+try{ const _xstR=renderTraining; renderTraining=function(){ const r=_xstR.apply(this,arguments); setTimeout(()=>xDemoStills(),50); return r; }; }catch(err){}
+try{ const _xstOD=openExDetail; openExDetail=function(){ const r=_xstOD.apply(this,arguments); setTimeout(()=>xDemoStills(document.getElementById('exdetail-sheet')),80); return r; }; }catch(err){}
+
+/* ---------- picking a different move: fix only the demo, or switch the exercise too ---------- */
+const _xmvName={};
+try{ const _xmvRows=xaRows; xaRows=function(items){ try{ (items||[]).forEach(x=>{ if(x&&x.id) _xmvName[String(x.id)]=x.name; }); }catch(e){} return _xmvRows.apply(this,arguments); }; }catch(err){}
+function xmvSame(exName,pick){ const a=xShort(exName).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>1).map(w=>w.replace(/s$/,'')); const b=xShort(pick).replace(/[^a-z0-9 ]/g,' ').split(/\s+/).map(w=>w.replace(/s$/,''));
+  return a.every(w=>b.includes(w)); }
+function xmvDayOf(id){ const P=store.program; if(!P||!P.dayEx) return null; const cur=P.trainingDays&&P.trainingDays[trDayIdx]; if(cur&&(P.dayEx[cur]||[]).includes(id)) return cur; return (P.trainingDays||[]).find(d=>(P.dayEx[d]||[]).includes(id))||null; }
+const _xmvSet=rlSet;
+rlSet=function(v){ try{ const C=_rlCtx; if(!C||!v||v==='photo') return _xmvSet.apply(this,arguments); const pn=_xmvName[String(v)]; const ex=(T.exercises||[]).find(e=>rlKey(e.name)===rlKey(C.name));
+    if(!pn||!ex||xmvSame(C.name,pn)||!xmvDayOf(ex.id)) return _xmvSet.apply(this,arguments);
+    const cap=s=>String(s).replace(/\b\w/g,c=>c.toUpperCase()); const nm=cap(pn), id=String(v); closeSheet('xsheet');
+    setTimeout(()=>actionSheet(nm+' is a different exercise',[{ic:'swap',label:'Switch to '+nm,sub:'Replaces '+ex.name+' in your plan. Logged sets stay with each lift',fn:()=>xmvSwitch(ex.id,id,nm)},
+      {ic:'play',label:'Only use its demo',sub:'Keeps '+ex.name+' and shows this animation for it',fn:()=>{ _rlCtx=C; _xmvSet(id); }}]),80); }catch(e){ return _xmvSet.apply(this,arguments); } };
+function xmvSwitch(oldId,cid,nm){ const go2=()=>{ const x=xsGet(cid); let newId=null;
+    if(x){ const xid='xdb-'+x.id; const L=xsStore(); if(!L.some(r=>r.id===xid)) L.push({id:xid,xdb:x.id,name:x.name,pattern:x.pattern,type:x.type,muscle:mgLabel(x.mg[0]),equip:x.equip,mg:x.mg.slice(),fm:{p:x.p.slice(),s:x.s.slice()},steps:x.steps.slice(),t:x.t,sec:x.sec.slice(),added:todayKey()});
+      xsReg(L.find(r=>r.id===xid)); newId=xid; }
+    else { const b=(T.exercises||[]).find(e=>rlKey(e.name)===rlKey(nm)||xmvSame(e.name,nm)&&xmvSame(nm,e.name)); if(b) newId=b.id; }
+    if(!newId){ const ex=exById(oldId); _rlCtx={name:ex?ex.name:'',equip:ex?ex.equip:''}; _xmvSet(cid); toast(nm+' isn’t in the full library, so its demo is shown for '+(ex?ex.name:'this lift')+' instead'); return; }
+    const P=store.program, dn=xmvDayOf(oldId); const arr=P.dayEx[dn]; const i=arr.indexOf(oldId); if(i<0) return; if(arr.includes(newId)) arr.splice(i,1); else arr[i]=newId;
+    try{ rlPicks()[rlKey((exById(newId)||{}).name||nm)]=cid; }catch(e){} if(trFocus===oldId) trFocus=newId; saveStore();
+    try{ logRevision('training','Switched '+((exById(oldId)||{}).name||'a lift')+' → '+nm+' on '+dn); }catch(e){} try{ renderTraining(); }catch(e){} toast('Switched to '+nm); };
+  if(XS_CAT) go2(); else { toast('Getting '+nm+'…'); xsLoad().then(go2,go2); } }
+
+/* ---------- small previews in lists (Swap, Not the right move?): a still of the demo, or the equipment ---------- */
+let _xthIO=null;
+function xthLoad(el){ if(el.dataset.xthDone) return; el.dataset.xthDone='1'; const still=el.getAttribute('data-still'), eq=el.getAttribute('data-eq');
+  const useEq=()=>{ if(eq){ el.innerHTML=`<img src="${esc(eq)}" alt="" decoding="async">`; el.classList.add('eq'); } else el.classList.add('none'); };
+  if(!still){ useEq(); return; } const img=new Image(); img.decoding='async';
+  img.onload=()=>{ try{ const c=document.createElement('canvas'); c.width=img.naturalWidth||180; c.height=img.naturalHeight||180; c.getContext('2d').drawImage(img,0,0,c.width,c.height); el.innerHTML=''; el.appendChild(c); el.classList.add('still'); }catch(e){ useEq(); } };
+  img.onerror=useEq; img.src=still; }
+function xthWire(root){ try{ const els=[...(root||document).querySelectorAll('.xthumb:not([data-xth-done])')]; if(!els.length) return;
+  if(!('IntersectionObserver' in window)){ els.forEach(xthLoad); return; } if(!_xthIO) _xthIO=new IntersectionObserver(es=>es.forEach(en=>{ if(en.isIntersecting){ _xthIO.unobserve(en.target); xthLoad(en.target); } }),{rootMargin:'120px'});
+  els.forEach(e=>_xthIO.observe(e)); }catch(e){} }
+function xthHtml(still,eq,label){ return `<span class="xthumb" ${still?`data-still="${esc(still)}"`:''} ${eq?`data-eq="${esc(eq)}"`:''} role="img" aria-label="${esc(label||'')}"></span>`; }
+function xthFor(id){ const e=exById(id); if(!e) return ''; const m=rlPick(e.name)==='photo'?null:exMediaGet(e.name); const still=m&&!m.err&&(m.anim||m.image)||null; return xthHtml(still,xEqSrc(xExFile(id)),e.name); }
+/* Swap rows */
+try{ const _xthSw=renderSwap; renderSwap=function(){ let h=_xthSw.apply(this,arguments); try{ h=h.replace(/<div class="fpick xswrow"><div class="fn" ([^>]*?)onclick="swapEx\('[^']*','([^']+)'\)"([^>]*)>/g,(m,a,id,b)=>m.replace('<div class="fpick xswrow">','<div class="fpick xswrow xthrow">'+xthFor(id)));
+    h=h.replace(/<div class="fpick xswrow"><div class="fn" >/g,m=>m); }catch(e){} setTimeout(()=>xthWire(document.getElementById('swappick-sheet')),0); return h; }; }catch(err){}
+/* rows already in today's plan (no tap on the name) get a preview too */
+try{ const _xthRS=refreshSwap; refreshSwap=function(){ const r=_xthRS.apply(this,arguments); xthSwapFill(); return r; }; const _xthOS=openSwap; openSwap=function(){ const r=_xthOS.apply(this,arguments); xthSwapFill(); return r; }; }catch(err){}
+function xthSwapFill(){ try{ const sh=document.getElementById('swappick-sheet'); if(!sh) return; sh.querySelectorAll('.fpick.xswrow:not(.xthrow)').forEach(row=>{ const d=row.querySelector('.xswdots'); const m=d&&(d.getAttribute('onclick')||'').match(/xswMenu\('([^']+)'\)/); if(!m) return; row.classList.add('xthrow'); row.insertAdjacentHTML('afterbegin',xthFor(m[1])); }); xthWire(sh); }catch(e){} }
+/* Not the right move? rows: the actual animation's first frame */
+try{ const _xthRows=xaRows; xaRows=function(items){ let h=_xthRows.apply(this,arguments); try{ const base=rlBase(); h=h.replace(/<button class="lhrow([^"]*)"([^>]*?)onclick="rlSet\(&quot;([^&]+)&quot;\)">/g,(m,cls,mid,id)=>{ const it=(items||[]).find(x=>String(x.id)===id)||{}; return `<button class="lhrow xthrow${cls}"${mid}onclick="rlSet(&quot;${id}&quot;)">`+xthHtml(base?base+'/image?id='+encodeURIComponent(id):null,xEqSrc(xEqFile(it.equipment||'')),it.name||''); }); }catch(e){} setTimeout(()=>xthWire(document.getElementById('rl-list')),0); return h; }; }catch(err){}
+
+/* Today's lifts list: previews too */
+try{ const _xthLL=xLiftList; xLiftList=function(){ const r=_xthLL.apply(this,arguments); try{ const sh=document.getElementById('xsheet'); sh.querySelectorAll('.xll .xllgo').forEach(b=>{ const m=(b.getAttribute('onclick')||'').match(/xLiftGo\('([^']+)'\)/); if(!m||b.querySelector('.xthumb')) return; const n=b.querySelector('.xlln'); (n||b.firstChild).insertAdjacentHTML(n?'afterend':'beforebegin',xthFor(m[1])); }); xthWire(sh); }catch(e){} return r; }; }catch(err){}
+
+/* ---------- Exercise library, Add exercise and search results: the same picture treatment ---------- */
+function xRowPic(row){ try{ if(row.dataset.xrp) return; const oc=row.getAttribute('onclick')||((row.querySelector('[onclick]')||{}).getAttribute?row.querySelector('[onclick]').getAttribute('onclick'):'')||'';
+  const pic=row.querySelector('.b2pic'); if(!pic||pic.querySelector('.xtrxeq')) return; let src=null;
+  let m=oc.match(/(?:openExDetail|addExToDay|exPickAdd)\('([^']+)'\)/); if(m) src=xEqSrc(xExFile(m[1]));
+  else if((m=oc.match(/xsOpen\('([^']+)'/))){ const x=xsGet(m[1]); src=x?xEqSrc(XEQ_NAME.reduce((f,[r,v])=>f||(r.test(String(x.name).toLowerCase())?v:null),null)||xEqFile(x.equip)):null; }
+  row.dataset.xrp='1'; if(!src) return; pic.classList.add('xsespicon','xeqpic','xtrxpic','xrowpic');
+  pic.insertAdjacentHTML('afterbegin',`<img class="xsesanim xtrxeq" src="${src}" alt="" loading="lazy" decoding="async" onerror="this.parentElement.classList.remove('xsespicon','xeqpic','xtrxpic','xrowpic');this.remove()">`); }catch(e){} }
+let _xrpQ=false;
+function xRowPics(){ _xrpQ=false; document.querySelectorAll('#xlib-l .xlrow, #expick-list .xlrow, #expick-list .fpick').forEach(xRowPic); }
+try{ new MutationObserver(()=>{ if(_xrpQ) return; _xrpQ=true; requestAnimationFrame(xRowPics); }).observe(document.body,{childList:true,subtree:true}); }catch(err){}
+/* ==== /X513 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
