@@ -4405,6 +4405,9 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
 .xmdate{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
 .xmdate input{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
 .xmg .lxlist{margin-bottom:12px}
+.lhd .lhnow{display:block;font-size:.86em;white-space:nowrap}
+.statuschip.st-lo,.st-lo{background:rgba(217,112,26,.14);color:#9a4f0a}
+:root[data-theme="dark"] .statuschip.st-lo,:root[data-theme="dark"] .st-lo{background:rgba(242,154,92,.16);color:#f6a868}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7676,7 +7679,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.54.3';
+const APP_VERSION='3.55.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13306,6 +13309,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.55.0',d:'2026-12-06',items:[['new','Lab results track 11 more markers: IGF-1, prolactin, DHEA-S, PSA, ApoB, GGT, potassium, MCHC, RDW, free T3 and free T4'],['imp','Lab units are written the way labs write them, like ng/dL, mg/dL and U/L, and Low results show in orange instead of green'],['fix','Pasted reports are read like scanned ones, so Labcorp\u2019s \u201cTestosterone, Serum\u201d, other units and \u201c<0.2\u201d results work']]},
   {v:'3.54.3',d:'2026-12-06',items:[['fix','Lab reports: dates like 04/10/2026 on US reports are read month first'],['fix','Lab reports: results reported as below a limit, like LH <0.2, are filled in'],['fix','Lab reports: SHBG split over two lines, free testosterone ranges, \u201c< OR = 29\u201d and ranges on the next line are read'],['new','Choose several reports at once: each is saved as its own test, by date']]},
   {v:'3.54.2',d:'2026-12-06',items:[['fix','Fuel: Snack and Snacks are one slot, so food no longer splits across two'],['fix','Records: plank and carry averages show seconds'],['new','Can you do 5 strict pull-ups? If not, your plan uses Lat Pulldown until you can'],['imp','Lab ranges on pasted and scanned reports understand more units, like \u00b5g/L, ng/L, mU/mL, \u00b5kat/L and mmol/mol']]},
   {v:'3.54.1',d:'2026-12-06',items:[['imp','Lab result trends, body measurements and lift charts draw a smooth curve through every point']]},
@@ -17017,7 +17021,7 @@ function lhParseText(txt){ const out={}; let low=String(txt||'').toLowerCase().r
   const list=[]; lhM().forEach(m=>(LB_ALIAS[m.id]||[m.name.toLowerCase()]).forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);   /* longest names first, so "hemoglobin a1c" is not read as hemoglobin */
   list.forEach(([id,a])=>{ if(out[id]!=null) return; const re=new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'); let mm;
     while((mm=re.exec(low))){ const s=mm.index, e=s+mm[0].length;
-      if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*\//.test(low.slice(e,e+3))) continue;   /* non-HDL, estimated average glucose, BUN/creatinine ratio */
+      if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*(\/|index\b|-sd\b)/.test(low.slice(e,e+9))) continue;   /* non-HDL, estimated average glucose, BUN/creatinine ratio */
       const v=lhPickNum(low,e); if(v!=null){ out[id]=v; low=low.slice(0,s)+'\u0000'.repeat(e-s)+low.slice(e); break; } } });
   let bp=null; const bre=/(^|[^\d\/.])(\d{2,3})\s*\/\s*(\d{2,3})(?![\d\/.])/g; let b;
   while((b=bre.exec(low))){ const s=+b[2], d=+b[3]; if(s>=70&&s<=260&&d>=30&&d<=160&&s>d){ bp={sys:s,dia:d}; break; } }
@@ -18170,8 +18174,8 @@ function lxParse(txt){ const src=String(txt||'').replace(/\r/g,''); let low=src.
   const out={}; const list=[]; lhM().forEach(m=>[...new Set((LB_ALIAS[m.id]||[m.name.toLowerCase()]).concat(LX_ALIAS[m.id]||[]))].forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);
   list.forEach(([id,a])=>{ if(out[id]) return; const re=new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','g'); let mm;
     while((mm=re.exec(low))){ const s=mm.index, e=s+mm[0].length;
-      if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*\//.test(low.slice(e,e+3))) continue;
-      if(a==='testosterone'&&(/(free|bioavailable|bio-available|%)[\s,]*$/.test(low.slice(Math.max(0,s-14),s))||/^[\s,]*(free|bioavailable|%|\(free)/.test(low.slice(e,e+14)))) continue;
+      if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*(\/|index\b|-sd\b)/.test(low.slice(e,e+9))) continue;
+      if((a==='testosterone'||a==='psa')&&(/(free|bioavailable|bio-available|%)[ \t,]*$/.test(low.slice(Math.max(0,s-14),s))||/^[ \t,]*(free|bioavailable|%|\(free)/.test(low.slice(e,e+14)))) continue;
       const p=lxPick(low,e); if(p){ const m=lhById(id); const u=lxUnit(p.post)||lxUnitIn(p.line); if(m&&!lxFits(m,u)) continue;
         const c=lxConv(id,p.v,u); const ls=src.lastIndexOf('\n',s)+1, le=src.indexOf('\n',e); const ok=LX_ODD[id]||LX_OK[id]; const odd=!!(ok&&(c.v<ok[0]||c.v>ok[1]));
         out[id]={v:c.v,from:c.from||null,guess:!!c.guess,odd,lt:p.lt?1:0,off:!!(c.guess||odd),line:src.slice(ls,le<0?src.length:le).replace(/\s+/g,' ').trim().slice(0,90)};
@@ -18442,7 +18446,7 @@ try{ lhDelta=function(m,prev,cur){ if(prev==null||cur==null||!isFinite(prev)||!i
     const a=dist(prev), b=dist(cur); let dir=b<a-1e-9?1:b>a+1e-9?-1:0;
     /* markers where one direction is healthier (HDL up, LDL down) keep that reading */
     if(m.concern==='high') dir=d<0?(hasLo&&cur<lo?-1:1):(hasLo&&prev<lo&&cur<=hi?1:-1); else if(m.concern==='low') dir=d>0?(hasHi&&cur>hi?-1:1):(hasHi&&prev>hi&&cur>=lo?1:-1); const n=lhNum(Math.abs(d)); const now=b>0&&a===0?(hasHi&&cur>hi?' · now high':' · now low'):'';
-    return `<span class="lhd ${dir>0?'good':dir<0?'bad':''}"><span aria-hidden="true">${d>0?'▲':'▼'} ${n}${now}</span><span class="lhsr">${d>0?'up':'down'} ${n}${dir>0?', better':dir<0?', worse':''}${now?', '+now.slice(3):''}</span></span>`; }; }catch(err){}
+    return `<span class="lhd ${dir>0?'good':dir<0?'bad':''}"><span aria-hidden="true">${d>0?'▲':'▼'} ${n}${now?`<small class="lhnow">${now.slice(3)}</small>`:''}</span><span class="lhsr">${d>0?'up':'down'} ${n}${dir>0?', better':dir<0?', worse':''}${now?', '+now.slice(3):''}</span></span>`; }; }catch(err){}
 
 /* health check: after Save, say plainly what changed */
 function uxHealthSummary(){ const h=healthRule(); const out=[]; const P=store.program;
@@ -19497,7 +19501,7 @@ try{ const _xuPT=parseText; parseText=function(txt){ const before=typeof labVals
 /* ---------- 2. The lab's own ranges and H/L flags ---------- */
 function xrNum(s){ const n=parseFloat(String(s).replace(',','.')); return isFinite(n)?n:null; }
 const XR_SKIP=/desirable|borderline|optimal|risk|ratio|goal|target|ideal|consider/i;
-const XR_UNIT=/(mmol\s*\/\s*mol|[uµμ]kat\s*\/\s*l|mcg\s*\/\s*l|ng\s*\/\s*l(?![a-z])|[uµμ]g\s*\/\s*l|mu\s*\/\s*m?l|(?:x\s*)?10\s*\^?\s*(?:6|12)\s*\/\s*[uµμ]?l|mg\s*\/\s*dl|ng\s*\/\s*dl|pg\s*\/\s*ml|ng\s*\/\s*ml|nmol\s*\/\s*l|pmol\s*\/\s*l|mmol\s*\/\s*l|[uµμ]mol\s*\/\s*l|m?iu\s*\/\s*m?l|[uµμ]iu\s*\/\s*ml|u\s*\/\s*l|g\s*\/\s*dl|g\s*\/\s*l|l\s*\/\s*l|x\s*10\S*|%)/i;
+const XR_UNIT=/(mcg\s*\/\s*dl|[uµμ]g\s*\/\s*dl|meq\s*\/\s*l|mmol\s*\/\s*mol|[uµμ]kat\s*\/\s*l|mcg\s*\/\s*l|ng\s*\/\s*l(?![a-z])|[uµμ]g\s*\/\s*l|mu\s*\/\s*m?l|(?:x\s*)?10\s*\^?\s*(?:6|12)\s*\/\s*[uµμ]?l|mg\s*\/\s*dl|ng\s*\/\s*dl|pg\s*\/\s*ml|ng\s*\/\s*ml|nmol\s*\/\s*l|pmol\s*\/\s*l|mmol\s*\/\s*l|[uµμ]mol\s*\/\s*l|m?iu\s*\/\s*m?l|[uµμ]iu\s*\/\s*ml|u\s*\/\s*l|g\s*\/\s*dl|g\s*\/\s*l|l\s*\/\s*l|x\s*10\S*|%)/i;
 function xrLine(after,vEnd){ const near=after.slice(vEnd,vEnd+40); const o={}; const um=near.match(XR_UNIT); const unit=um?um[1].toLowerCase().replace(/\s/g,'').replace(/[µμ]/g,'u'):'';
   const st=um?near.slice(0,um.index)+' '.repeat(um[0].length)+near.slice(um.index+um[0].length):near;
   const fl=st.slice(0,14).match(/(?:^|[\s(])(H|L|HI|LO|HIGH|LOW|High|Low)(?=[\s)*]|$)/); if(fl&&!/^\s*\S+\s+risk/i.test(st.slice(fl.index))) o.f=/^\s*[(]?h/i.test(fl[0].trim())||/^h/i.test(fl[1])?'H':'L';
@@ -19512,8 +19516,8 @@ function xrConv(id,o,unit){ if(!o) return null; if(o.lo==null&&o.hi==null) retur
   delete o.lo; delete o.hi; return o.f?o:null; }
 function xrRefs(txt){ const out={}; const lines=String(txt||'').replace(/\r/g,'').split('\n'); const used=new Set(); const list=[]; lhM().forEach(m=>[...new Set((LB_ALIAS[m.id]||[m.name.toLowerCase()]).concat((typeof LX_ALIAS!=='undefined'&&LX_ALIAS[m.id])||[]))].forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);
   list.forEach(([id,a])=>{ if(out[id]) return; const re=new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
-    for(let li=0;li<lines.length;li++){ if(used.has(li)) continue; const ln=lines[li]; const mm=ln.match(re); if(!mm) continue; if(list.some(([j,b])=>j!==id&&b.length>a.length&&ln.toLowerCase().startsWith(b,mm.index))) continue; if(a==='testosterone'&&(/(free|bioavailable|bio-available|%)[\s,]*$/i.test(ln.slice(Math.max(0,mm.index-14),mm.index))||/^[\s,]*(free|bioavailable|bio-available|%|\(free)/i.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+14)))) continue;
-      if(/(non[\s-]*|average\s*|\/\s*)$/i.test(ln.slice(Math.max(0,mm.index-9),mm.index))||/^\s*\//.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+3))) continue;
+    for(let li=0;li<lines.length;li++){ if(used.has(li)) continue; const ln=lines[li]; const mm=ln.match(re); if(!mm) continue; if(list.some(([j,b])=>j!==id&&b.length>a.length&&ln.toLowerCase().startsWith(b,mm.index))) continue; if((a==='testosterone'||a==='psa')&&(/(free|bioavailable|bio-available|%)[\s,]*$/i.test(ln.slice(Math.max(0,mm.index-14),mm.index))||/^[\s,]*(free|bioavailable|bio-available|%|\(free)/i.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+14)))) continue;
+      if(/(non[\s-]*|average\s*|\/\s*)$/i.test(ln.slice(Math.max(0,mm.index-9),mm.index))||/^\s*(\/|index\b|-sd\b)/i.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+9))) continue;
       const after=ln.slice(mm.index+mm[0].length); const vm=/(^|[^a-z0-9.])[<>]?\s*(?!0\d\b)(\d+(?:[.,]\d+)?)/i.exec(after); if(!vm||XR_SKIP.test(ln)) continue; used.add(li); const x=xrNext(xrLine(after,vm.index+vm[0].length),lines[li+1]); if(x){ const c=xrConv(id,x.r,x.unit); if(c) out[id]=c; } break; } });
   return out; }
 function xrClean(r){ if(!r||typeof r!=='object') return null; const o={}; const lo=xrNum(r.lo), hi=xrNum(r.hi); if(lo!=null&&lo>=0) o.lo=lo; if(hi!=null&&hi>=0) o.hi=hi; if(o.lo!=null&&o.hi!=null&&o.hi<o.lo){ delete o.lo; delete o.hi; } if(r.f==='H'||r.f==='L') o.f=r.f; return Object.keys(o).length?o:null; }
@@ -19772,6 +19776,107 @@ function xmSave(){ const G=LX&&LX._g; if(!G) return; const use=G.filter(g=>g.use
   toast(added&&upd?`Saved ${added} new test${added>1?'s':''} and added to ${upd}`:added?`Saved ${added} test${added>1?'s':''} to Lab results`:`Added to ${upd} saved test${upd>1?'s':''}`);
   if(curView==='labhist') lhRender(); else go('labhist'); }
 /* ==== /X543 ==== */
+/* ==== X550 batch-3.55.0: more lab markers, proper unit labels, one reader for pasted and scanned reports ==== */
+try{ (function(){
+  const P=id=>LB.panels.find(p=>p.id===id); const add=(id,ms,after)=>{ const p=P(id); if(!p) return; ms.forEach(m=>{ if(p.markers.some(x=>x.id===m.id)) return; const i=after?p.markers.findIndex(x=>x.id===after):-1; if(i>=0){ p.markers.splice(i+1,0,m); after=m.id; } else p.markers.push(m); }); };
+  add('hormonal',[
+    {id:'igf1', name:'IGF-1', unit:'ng/mL', low:85, high:330, concern:'both',
+     means:'A growth factor the liver makes in response to growth hormone. The normal range drops with age, so your lab’s own range is the better guide.',
+     drivers:'Raised by GH and GH-releasing peptides, and by eating enough protein and sleeping well. Falls with age and long diets.',
+     guidHigh:['Above range while using GH or GH-releasing peptides usually means the dose is more than needed. Staying high is linked to insulin resistance and joint and soft-tissue growth.','High without GH use is worth a doctor’s review.'],
+     guidLow:['Low for your age can follow poor sleep, low calories or low protein. If it stays low, a doctor can check your growth hormone.']},
+    {id:'prolactin', name:'Prolactin', unit:'ng/mL', low:2, high:18, lowF:3, highF:30, concern:'high', noLow:true,
+     means:'A pituitary hormone. In men, high levels can lower libido, blunt erections and cause gyno-like symptoms.',
+     drivers:'Raised by 19-nor compounds (nandrolone, trenbolone), stress, poor sleep, some medications and pituitary problems.',
+     guidHigh:['Retest rested in the morning: hard training and sex the day before raise it for a while.','Clearly high, or high with headaches or changes in vision, needs a doctor. Medicines that lower prolactin are a doctor’s call.']},
+    {id:'dheas', name:'DHEA-S', unit:'mcg/dL', low:90, high:560, lowF:35, highF:430, concern:'both',
+     means:'An adrenal hormone the body can turn into testosterone and estrogen. It falls steadily with age.',
+     drivers:'Age, stress and adrenal health. DHEA supplements raise it.',
+     guidLow:['Low for your age is common and often not a problem by itself. A doctor can tell you if it needs a closer look.'],
+     guidHigh:['High without DHEA supplements can point to the adrenal glands. Worth a doctor’s review.']},
+    {id:'psa', name:'PSA', unit:'ng/mL', low:0, high:4, concern:'high', noLow:true,
+     means:'A prostate health screen. Testosterone and AAS can raise it a little, so a baseline before you start helps.',
+     drivers:'Age, prostate size, testosterone and AAS use, and recent ejaculation or a long bike ride.',
+     guidHigh:['Skip ejaculation and long bike rides for 48 hours, then retest.','Above range, or a jump of about 1 ng/mL or more since your last test, needs a doctor.']}
+  ]);
+  add('lipid',[
+    {id:'apob', name:'ApoB', unit:'mg/dL', low:0, high:90, concern:'high', noLow:true,
+     means:'Counts the particles that carry LDL-type cholesterol into artery walls. Often a sharper heart-risk marker than LDL itself.',
+     drivers:'Raised by oral AAS and trenbolone, by diet and by genetics.',
+     guidHigh:['The same levers as LDL: fewer orals, daily cardio, more fibre and Citrus Bergamot.','ApoB that stays high is worth taking to a doctor, especially with low HDL.']}
+  ]);
+  add('metabolic',[
+    {id:'ggt', name:'GGT', unit:'U/L', low:0, high:65, highF:45, concern:'high', noLow:true,
+     means:'A liver and bile-duct enzyme. Unlike AST and ALT, training doesn’t raise it, so it helps tell liver stress from a hard workout.',
+     drivers:'Alcohol, oral 17aa steroids, some medications and fatty liver.',
+     guidHigh:['AST and ALT high with a normal GGT points to training; GGT high too points to the liver.','Cut alcohol and oral compounds, then retest. Still high means a doctor.']}
+  ],'alt');
+  add('metabolic',[
+    {id:'potassium', name:'Potassium', unit:'mmol/L', low:3.5, high:5.3, critHigh:6.5, critHighF:6.5, concern:'both',
+     means:'A salt the heart and muscles need. A high result is often caused by the blood sample itself, so a retest comes first.',
+     drivers:'Kidney function, some blood pressure medicines (like telmisartan), supplements, dehydration and how the sample was handled.',
+     guidHigh:['One high result is often from the sample. Retest within a few days.','High again on a retest, especially on blood pressure medicine, needs a doctor soon.'],
+     guidLow:['Low potassium can cause cramps and a fluttering heartbeat. Diuretics, vomiting and very low-carb diets are common causes. Below 3.0 needs a doctor the same day; see one if it stays low.'],
+     critNote:'Potassium this high can upset the heart’s rhythm. Get it rechecked today, and call emergency services for palpitations, chest pain or sudden weakness.'}
+  ],'creatinine');
+  add('cbc',[
+    {id:'mchc', name:'MCHC', unit:'g/dL', low:32, high:36, concern:'both',
+     means:'How packed with hemoglobin your red cells are.',
+     drivers:'Iron stores, frequent blood donation and some types of anemia.',
+     guidLow:['Low MCHC often goes with low iron stores. Check ferritin, especially if you donate blood often.'],
+     guidHigh:['High MCHC is uncommon and is often from the sample. Retest, and ask a doctor if it repeats.']},
+    {id:'rdw', name:'RDW', unit:'%', low:11, high:15, concern:'high', noLow:true,
+     means:'How much your red cells vary in size.',
+     drivers:'Low iron, B12 or folate, and recent blood loss or donation.',
+     guidHigh:['A rising RDW can be an early sign of low iron, B12 or folate. Check ferritin, and ask a doctor if it stays high.']}
+  ]);
+  add('general',[
+    {id:'ft3', name:'Free T3', unit:'pg/mL', low:2.3, high:4.2, concern:'both',
+     means:'The active thyroid hormone, the one that sets your metabolic rate.',
+     drivers:'Thyroid health, calorie intake (it falls in long diets) and thyroid medication such as T3.',
+     guidLow:['Low free T3 during a long diet is common and recovers with more food. If it stays low, a doctor can check your thyroid.'],
+     guidHigh:['High free T3, usually with low TSH, points to thyroid medication or an overactive thyroid. See a doctor.']},
+    {id:'ft4', name:'Free T4', unit:'ng/dL', low:0.8, high:1.8, concern:'both',
+     means:'The main hormone the thyroid releases. The body turns it into T3.',
+     drivers:'Thyroid health and thyroid medication.',
+     guidLow:['Low free T4 with high TSH points to an underactive thyroid. Worth a doctor’s review.'],
+     guidHigh:['High free T4 with low TSH points to an overactive thyroid or too much medication. Worth a doctor’s review.']}
+  ],'tsh');
+  Object.assign(LB_ALIAS,{ igf1:['igf-1','igf 1','igf1','insulin-like growth factor','somatomedin'], prolactin:['prolactin'],
+    dheas:['dehydroepiandrosterone sulfate','dhea-sulfate','dhea sulfate','dhea sulphate','dhea-so4','dhea-s','dheas'], psa:['prostate specific antigen','prostate-specific antigen','prostate specific ag','psa, total','total psa','psa'],
+    apob:['apolipoprotein b-100','apolipoprotein b100','apo b-100','apob-100','apolipoprotein b','apo b','apob'], ggt:['gamma-glutamyl','gamma glutamyl','gamma gt','ggtp','ggt'], potassium:['potassium'], mchc:['mchc'], rdw:['red cell distribution','rdw-cv','rdw'],
+    ft3:['triiodothyronine (t3), free','triiodothyronine, free','free triiodothyronine','t3, free','free t3','t3 free','ft3'], ft4:['t4,free','thyroxine, free','free thyroxine','t4, free','free t4','t4 free','ft4'] });
+  Object.assign(LX_ALIAS,{ total_t:(LX_ALIAS.total_t||[]).concat(['testosterone, serum']).filter((x,i,a)=>a.indexOf(x)===i) });
+  Object.assign(LH_ABOUT,{ igf1:'A growth factor made in response to growth hormone. It falls with age.', prolactin:'A pituitary hormone. High levels can lower libido.',
+    dheas:'An adrenal hormone that falls with age.', psa:'A prostate health screen.', apob:'Counts the particles that carry LDL-type cholesterol. Lower is better.',
+    ggt:'A liver enzyme that training doesn’t raise.', potassium:'A salt the heart and muscles need. A high result is often from the sample.',
+    mchc:'How packed with hemoglobin your red cells are.', rdw:'How much your red cells vary in size.', ft3:'The active thyroid hormone.', ft4:'The main hormone the thyroid releases.' });
+  Object.assign(LX_OK,{ igf1:[10,2000], prolactin:[0.1,500], dheas:[5,2000], psa:[0,500], apob:[10,400], ggt:[1,3000], potassium:[1.5,10], mchc:[20,45], rdw:[8,40], ft3:[0.5,30], ft4:[0.1,6] });
+  LX_SI.ft4=['pmol/l',6,100];
+  const cv=(id,o)=>{ LX_CONV[id]=Object.assign({},LX_CONV[id]||{},o); };
+  cv('igf1',{'nmol/l':7.649,'ug/l':1,'mcg/l':1}); cv('prolactin',{'ug/l':1,'mcg/l':1,'miu/l':1/21.2,'mu/l':1/21.2}); cv('dheas',{'umol/l':36.81,'ug/dl':1,'mcg/dl':1});
+  cv('psa',{'ug/l':1,'mcg/l':1}); cv('apob',{'g/l':100}); cv('ggt',{'iu/l':1,'u/l':1,'ukat/l':60}); cv('potassium',{'meq/l':1}); cv('mchc',{'g/l':0.1});
+  cv('ft3',{'pmol/l':0.651}); cv('ft4',{'pmol/l':0.0777});
+  ['mcg/dl','meq/l'].forEach(u=>{ if(!LX_UNITS.includes(u)) LX_UNITS.unshift(u); });
+  Object.assign(LX_UNAME,{'umol/l':'µmol/L','meq/l':'mEq/L','nmol/l':'nmol/L','g/l':'g/L'});
+  const _xlu2=lxUnitIn; lxUnitIn=function(line){ const p=String(line||'').toLowerCase().replace(/[µμ]/g,'u'); const m=/(?:^|[\s(\d])(mcg\/dl|meq\/l)(?![a-z])/.exec(p); return m?m[1]:_xlu2(line); };
+  /* units as labs write them: ng/dL, mg/dL, g/dL, U/L, M/µL */
+  const UF={'ng/dl':'ng/dL','mg/dl':'mg/dL','g/dl':'g/dL','u/l':'U/L','M/ul':'M/µL'};
+  LB.panels.forEach(p=>p.markers.forEach(m=>{ if(UF[m.unit]) m.unit=UF[m.unit]; }));
+})(); }catch(err){}
+/* pasted text goes through the same reader as PDFs and photos: lab names like "Testosterone, Serum", lab codes, other units and "<0.2" all work */
+try{ const _x55P=lhParseText; lhParseText=function(txt){ let o={vals:{},bp:null}; try{ o=_x55P.apply(this,arguments)||o; }catch(e){}
+    try{ const keep=LH.form&&LH.form._lxr; const r=lxParse(txt); if(LH.form){ if(keep) LH.form._lxr=keep; else delete LH.form._lxr; } const vals={};
+      Object.keys(r.vals||{}).forEach(k=>{ const x=r.vals[k]; if(!x||!isFinite(+x.v)) return; if(k==='free_t'){ vals[k]=x.from?parseFloat(x.from):+x.v; return; } if(!x.guess&&!x.odd) vals[k]=+x.v; });
+      return {vals,bp:r.bp||o.bp}; }catch(e){ return o; } }; }catch(err){}
+/* the long name of IGF-1 ends in a 1 that is not the result */
+function xIgfName(t){ return String(t||'').replace(/insulin[\s-]*like\s+growth\s+factor[\s-]*(?:1|i)?\b(?:\s*\(\s*igf[\s-]*1\s*\))?|igf[\s-]*1\s*\(\s*insulin[\s-]*like\s+growth\s+factor[\s-]*(?:1|i)?\s*\)/gi,'IGF-1'); }
+try{ const _x55L=lxParse; lxParse=function(t){ return _x55L.call(this,xIgfName(t)); }; }catch(err){}
+try{ const _x55R=xrRefs; xrRefs=function(t){ return _x55R.call(this,xIgfName(t)); }; }catch(err){}
+/* the Bloodwork page's own paste reader: free PSA, the free T4 index and RDW-SD are other tests */
+try{ const _x55T=parseText; parseText=function(txt){ const t=xIgfName(txt).replace(/\b(?:%\s*free|percent\s+free|free)[\s,]*psa\b/gi,'fpsa').replace(/\bpsa[\s,]*(?:\(\s*)?free\b/gi,'fpsa')
+      .replace(/\b(?:free\s*t4|t4[\s,]*free)\s*index\b/gi,'t4i').replace(/\brdw[\s-]*sd\b/gi,'rsdw'); return _x55T.call(this,t); }; }catch(err){}
+/* ==== /X550 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
