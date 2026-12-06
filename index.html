@@ -4390,6 +4390,21 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
 .xmrall{width:100%;margin:10px 0 4px;min-height:44px}
 .recrow2[role=button]{cursor:pointer}
 .xphchips.scroll{flex-wrap:wrap;overflow:visible}
+.xpucard{margin:4px 0 14px;padding:14px 16px;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+.xpucard b{display:block;font-size:15px;margin-bottom:10px}
+.xmlist{display:flex;flex-direction:column;gap:10px;margin:10px 0}
+.xmg{border:1px solid var(--line);border-radius:16px;background:var(--card2);padding:0 12px}
+.xmg>summary{cursor:pointer;padding:12px 30px 12px 0;min-height:44px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:2px;list-style:none;position:relative}
+.xmg>summary::-webkit-details-marker{display:none}
+.xmg>summary::after{content:'';position:absolute;right:6px;top:50%;width:9px;height:9px;border-right:2px solid var(--mut2);border-bottom:2px solid var(--mut2);transform:translateY(-75%) rotate(45deg);transition:transform .15s}
+.xmg[open]>summary::after{transform:translateY(-25%) rotate(-135deg)}
+.xmg>summary small{color:var(--mut);font-size:13px}
+.xmg[open]>summary{border-bottom:1px solid var(--line);margin-bottom:10px}
+.xmtop{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:10px}
+.xmuse{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.xmdate{display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mut)}
+.xmdate input{min-height:40px;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit}
+.xmg .lxlist{margin-bottom:12px}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7661,7 +7676,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.54.0';
+const APP_VERSION='3.54.3';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -9039,7 +9054,7 @@ function lineChart(points,color){
   const W=320,H=140,pad=30, ys=points.map(p=>p.v); let minY=Math.min(...ys), maxY=Math.max(...ys); const flat=maxY===minY; if(flat){ minY-=5; maxY+=5; } const rng=(maxY-minY)||1;
   const px=i=>pad+(points.length>1? i/(points.length-1):0.5)*(W-pad-8);
   const py=v=>H-pad-((v-minY)/rng)*(H-pad-14);
-  const d=points.map((p,i)=>`${i?'L':'M'}${px(i).toFixed(1)} ${py(p.v).toFixed(1)}`).join(' ');
+  const d=a4Mono(points.map((p,i)=>[px(i),py(p.v)]));
   const dots=points.map((p,i)=>`<circle cx="${px(i).toFixed(1)}" cy="${py(p.v).toFixed(1)}" r="3" fill="${color}"/>`).join('');
   return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
     <line x1="${pad}" y1="${H-pad}" x2="${W-4}" y2="${H-pad}" stroke="var(--line)"/>
@@ -10001,7 +10016,7 @@ function loadGrowthPhase(opts){ opts=opts||{};
   const addDays=(base,n)=>{ const x=new Date(base.getFullYear(),base.getMonth(),base.getDate()); x.setDate(x.getDate()+n); return x; };
   const mkey=m=>m.date+'|'+(m.slot||'')+'|'+(m.n||'').toLowerCase()+'|'+(m.qty||1);
   const seenM=new Set(store.journal.meals.filter(m=>m.planned).map(mkey));
-  const pushMeal=(date,r)=>{ const m={id:uid(),date,slot:r[1],n:r[2],u:r[3],p:+r[4]||0,cb:+r[5]||0,f:+r[6]||0,fb:0,sg:0,na:0,qty:+r[7]||1,planned:true,done:false,gen:false,gp:true}; const k=mkey(m); if(seenM.has(k))return; seenM.add(k); store.journal.meals.push(m); };
+  const pushMeal=(date,r)=>{ const m={id:uid(),date,slot:(jSlots().find(b=>xslN(b)===xslN(r[1]))||r[1]),n:r[2],u:r[3],p:+r[4]||0,cb:+r[5]||0,f:+r[6]||0,fb:0,sg:0,na:0,qty:+r[7]||1,planned:true,done:false,gen:false,gp:true}; const k=mkey(m); if(seenM.has(k))return; seenM.add(k); store.journal.meals.push(m); };
   // 1) the reusable Training / Rest day-type template
   GP_MEALS.forEach(r=>pushMeal(r[0]==='t'?'__train__':'__rest__', r));
   // 2) fill this week's actual days so the meals show in Nutrition → Today (train meals Mon/Tue/Thu/Fri/Sat, rest meals Wed/Sun)
@@ -10975,7 +10990,7 @@ function renderRecords(){ const all=(store.workouts||[]).filter(w=>w.w!=null&&w.
   return `<div class="calc"><h3><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="15" r="6"/><path d="M8.5 10 6 3h4l2 4 2-4h4l-2.5 7"/></svg>Records &amp; averages</h3><div class="desc">Your all-time best for each lift next to your average working set <b>${RANGE_LAB[statsRange]}</b> (uses the filter above). Beat a best and you'll get a celebration.</div>
     <div class="rectbl">${rows.map(r=>`<div class="recrow2" role="button" tabindex="0" onclick="openExDetail('${r.id}')" onkeydown="if(event.key==='Enter')openExDetail('${r.id}')"><div class="rn">${esc(r.name)}</div>
       <div class="rc"><span class="rl">Personal record</span><b>${esc(xRecTop(r))}</b><span class="rsub">${esc(xRecSub(r))}</span>${(!r.bw&&!r.timed&&r.prE)?`<span class="rsub">~${r.prE}${r.unit} est. max</span>`:''}</div>
-      <div class="rc"><span class="rl">Average · ${RANGE_LAB[statsRange]}</span>${r.n?`<b>${r.bw?Math.round(r.avgR)+' reps':Math.round(r.avg)+r.unit+' × '+Math.round(r.avgR)}</b><span class="rsub">${r.n} set${r.n===1?'':'s'}</span>`:`<span class="rsub">no sets ${RANGE_LAB[statsRange]}</span>`}</div></div>`).join('')}</div></div>`;
+      <div class="rc"><span class="rl">Average · ${RANGE_LAB[statsRange]}</span>${r.n?`<b>${r.timed?Math.round(r.avgR)+' s':r.bw?Math.round(r.avgR)+' reps':Math.round(r.avg)+r.unit+' × '+Math.round(r.avgR)}</b><span class="rsub">${r.n} set${r.n===1?'':'s'}</span>`:`<span class="rsub">no sets ${RANGE_LAB[statsRange]}</span>`}</div></div>`).join('')}</div></div>`;
 }
 function dayIntent(dn,exs){ const lifts=(exs||[]).map(exById).filter(Boolean); if(!lifts.length) return '';
   const strength=lifts.filter(e=>e.type!=='cardio'&&e.type!=='stretch');
@@ -13291,6 +13306,9 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.54.3',d:'2026-12-06',items:[['fix','Lab reports: dates like 04/10/2026 on US reports are read month first'],['fix','Lab reports: results reported as below a limit, like LH <0.2, are filled in'],['fix','Lab reports: SHBG split over two lines, free testosterone ranges, \u201c< OR = 29\u201d and ranges on the next line are read'],['new','Choose several reports at once: each is saved as its own test, by date']]},
+  {v:'3.54.2',d:'2026-12-06',items:[['fix','Fuel: Snack and Snacks are one slot, so food no longer splits across two'],['fix','Records: plank and carry averages show seconds'],['new','Can you do 5 strict pull-ups? If not, your plan uses Lat Pulldown until you can'],['imp','Lab ranges on pasted and scanned reports understand more units, like \u00b5g/L, ng/L, mU/mL, \u00b5kat/L and mmol/mol']]},
+  {v:'3.54.1',d:'2026-12-06',items:[['imp','Lab result trends, body measurements and lift charts draw a smooth curve through every point']]},
   {v:'3.54.0',d:'2026-12-06',items:[['new','Goals start with your phase: what you eat for, and where you are in the training block (Base, Build, Push, Lighter week)'],['new','Superset with\u2026 in a lift\u2019s menu lets you pick which lift to pair with. It moves next to the one you are on'],['imp','Records show the date of each best. Tap one to open the lift'],['new','Fuel: an Ate it check on planned food, your usual meals as one-tap chips in Quick add, and tapping the ring opens your targets'],['fix','Fuel day switcher shows the date once (Thursday, Dec 3)'],['imp','Plainer words: est. max instead of est. 1RM'],['imp','More: new Natural lifters see the essentials first, with the rest one tap away'],['imp','Backup page says how many entries are new since your last copy']]},
   {v:'3.53.0',d:'2026-12-06',items:[['new','Bloodwork check: pick one of your saved tests to check, or add a new test from the same page'],['new','Add a test: choose the PDF, photo or screenshot of your report right at the top'],['new','Save your lab\u2019s own ranges and its High or Low flags with each test. Pasted and scanned reports fill them in for you'],['new','Free testosterone can be shown and typed in ng/dL, pg/mL or pmol/L, whichever your lab uses'],['imp','Clearer names: Bloodwork check for checking a test, Lab results for your history'],['fix','The Imperial and Metric buttons no longer cut off the word Imperial'],['fix','Planks and carries no longer show an estimated max or a strength record'],['fix','Body weight: the line now runs smoothly through every weigh-in, and the change is counted from a date you can see, like since Nov 12'],['imp','Refreshing the page keeps you where you were'],['imp','When you have added a lot since your last backup, a one-tap Save a copy appears'],['imp','Rest alerts on iPhone: BioNyx explains how to turn them on (add it to your Home Screen first)'],['imp','Natural mode shows total and free testosterone in Lab results'],['imp','Farmer Carry, Machine Chest Press and Static Split Squat now show their exact demo']]},
   {v:'3.52.1',d:'2026-12-06',items:[['new','Nine more lifts: Rear Delt Fly, Close-Grip Bench Press, Chest-Supported Row, 45\u00b0 Back Extension, Farmer Carry, Machine Chest Press, Cable Pullover, Dumbbell Shrug and Static Split Squat. Each has form cues, muscles, equipment and a demo'],['imp','Bro Split and Antagonist Split shoulder days now include Rear Delt Fly'],['imp','Farmer Carry is a timed hold, so you log the seconds you carried']]},
@@ -16922,7 +16940,7 @@ function lhChart(m,pts,W){ W=W||330; const H=170,pl=44,pr=12,pt=14,pb=30; const 
   const bLo=lo>0?Math.max(lo,ymin):ymin, bHi=hi<900?Math.min(hi,ymax):ymax;
   const band=`<rect class="lhband" x="${pl}" y="${r1(Y(bHi))}" width="${W-pl-pr}" height="${r1(Math.max(0,Y(bLo)-Y(bHi)))}" rx="4"/>`;
   const xy=pts.map((p,i)=>[r1(X(i)),r1(Y(p.v))]);
-  const line=xy.length>1?`<polyline class="lhline" points="${xy.map(a=>a.join(',')).join(' ')}"/>`:'';
+  const line=xy.length>1?`<path class="lhline" d="${a4Mono(xy)}"/>`:'';
   const dots=pts.map((p,i)=>`<circle class="lhdot ${lhStat(m,p.v)}" cx="${xy[i][0]}" cy="${xy[i][1]}" r="5.5"/>`).join('');
   const tk=v=>{ const r=ymax-ymin; return r>=20?String(Math.round(v)):r>=2?String(Math.round(v*10)/10):String(Math.round(v*100)/100); };
   const yl=[ymax,(ymin+ymax)/2,ymin].map(v=>`<text class="lhax" x="${pl-6}" y="${r1(Y(v)+4)}" text-anchor="end">${tk(v)}</text>`).join('');
@@ -16990,6 +17008,7 @@ function lhPickNum(s,e){ const nl=s.indexOf('\n',e); let line=s.slice(e,nl<0?s.l
     if(/[a-z0-9.,]$/.test(pre)) continue;
     if(/^-?[a-z]/.test(post)&&!LH_UNIT.test(post)) continue;
     if(/^0\d+$/.test(m[0])) continue;
+    if(/^[\s:]*(?:0\d\s+)?<\s*$/.test(pre)&&/^\s*(?:[hl]\b|[^\d\s]*\s*\d+(?:[.,]\d+)?\s*-\s*\d)/.test(post)) return parseFloat(m[0].replace(',','.'));
     if(/(<|>|=|\bor|\bto)\s*$/.test(pre)) return null;
     if(/^\s*-\s*\d/.test(post)) return null;
     return parseFloat(m[0].replace(',','.')); }
@@ -18120,6 +18139,8 @@ function lxFits(m,u){ return !u||u===lxOwnU(m)||!!(LX_CONV[m.id]||{})[u]; }
    No guess for total testosterone: a very low ng/dL result (shut down, or a woman's normal) is real and must not be turned into a normal one. */
 const LX_OK={total_t:[5,3000],free_t:[0.1,60],shbg:[3,250],lh:[0.05,100],fsh:[0.05,200],e2:[1,600],tc:[50,600],hdl:[10,200],ldl:[10,500],trig:[15,3000],glucose:[30,700],bun:[2,150],creatinine:[0.1,20],
   ast:[3,3000],alt:[3,3000],rbc:[1,9],hgb:[4,25],hct:[15,70],a1c:[3,20],vitd:[3,200],tsh:[0.005,100],ferritin:[2,5000]};
+/* enhanced results run well above the usual range: only flag numbers no real report would show */
+const LX_ODD={total_t:[5,5000],free_t:[0.1,300]};
 const LX_SI={total_t:['nmol/l',0.3,105],free_t:['pg/ml',61,600],tc:['mmol/l',1.3,15],hdl:['mmol/l',0.2,5],ldl:['mmol/l',0.2,13],trig:['mmol/l',0.15,34],glucose:['mmol/l',1.6,39],creatinine:['umol/l',21,1800],hgb:['g/l',40,250],hct:['l/l',0.15,0.7],a1c:['mmol/mol',21,190]};
 const LX_UNAME={'nmol/l':'nmol/L','pmol/l':'pmol/L','mmol/l':'mmol/L','umol/l':'µmol/L','g/l':'g/L','l/l':'L/L','pg/ml':'pg/mL','mmol/mol':'mmol/mol','ug/l':'µg/L'};
 function lxConv(id,v,u){ const c=LX_CONV[id]||{}; const f=u&&c[u]; const r=x=>Math.round(x*(Math.abs(x)>=100?1:Math.abs(x)>=10?10:100))/(Math.abs(x)>=100?1:Math.abs(x)>=10?10:100);
@@ -18135,6 +18156,7 @@ function lxPick(s,e){ const nl=s.indexOf('\n',e); let line=s.slice(e,nl<0?s.leng
     if(/[a-z0-9.,]$/.test(pre)) continue;
     if(/^-?[a-z]/.test(post)&&!LH_UNIT.test(post)&&!/^\s*(x10|l\/l|iu|u\/l)/.test(post)) continue;
     if(/^0\d+$/.test(m[0])) continue;
+    if(/^[\s:]*(?:0\d\s+)?<\s*$/.test(pre)&&/^\s*(?:[hl]\b|[^\d\s]*\s*\d+(?:[.,]\d+)?\s*-\s*\d)/.test(post)) return {v:parseFloat(m[0].replace(',','.')),post,line,lt:1};
     if(/(<|>|=|\bor|\bto)\s*$/.test(pre)) return null;
     if(/^\s*-\s*\d/.test(post)) return null;
     const raw=/,\d{3}$/.test(m[0])?m[0].replace(/,/g,''):m[0].replace(',','.');
@@ -18151,8 +18173,8 @@ function lxParse(txt){ const src=String(txt||'').replace(/\r/g,''); let low=src.
       if(/(non[\s-]*|average\s*|\/\s*)$/.test(low.slice(Math.max(0,s-9),s))||/^\s*\//.test(low.slice(e,e+3))) continue;
       if(a==='testosterone'&&(/(free|bioavailable|bio-available|%)[\s,]*$/.test(low.slice(Math.max(0,s-14),s))||/^[\s,]*(free|bioavailable|%|\(free)/.test(low.slice(e,e+14)))) continue;
       const p=lxPick(low,e); if(p){ const m=lhById(id); const u=lxUnit(p.post)||lxUnitIn(p.line); if(m&&!lxFits(m,u)) continue;
-        const c=lxConv(id,p.v,u); const ls=src.lastIndexOf('\n',s)+1, le=src.indexOf('\n',e); const ok=LX_OK[id]; const odd=!!(ok&&(c.v<ok[0]||c.v>ok[1]));
-        out[id]={v:c.v,from:c.from||null,guess:!!c.guess,odd,off:!!(c.guess||odd),line:src.slice(ls,le<0?src.length:le).replace(/\s+/g,' ').trim().slice(0,90)};
+        const c=lxConv(id,p.v,u); const ls=src.lastIndexOf('\n',s)+1, le=src.indexOf('\n',e); const ok=LX_ODD[id]||LX_OK[id]; const odd=!!(ok&&(c.v<ok[0]||c.v>ok[1]));
+        out[id]={v:c.v,from:c.from||null,guess:!!c.guess,odd,lt:p.lt?1:0,off:!!(c.guess||odd),line:src.slice(ls,le<0?src.length:le).replace(/\s+/g,' ').trim().slice(0,90)};
         low=low.slice(0,s)+'\u0000'.repeat(e-s)+low.slice(e); break; } } });
   let bp=null; const bre=/(^|[^\d\/.])(\d{2,3})\s*\/\s*(\d{2,3})(?![\d\/.])/g; let b;
   while((b=bre.exec(low))){ const s=+b[2], d=+b[3]; if(s>=70&&s<=260&&d>=30&&d<=160&&s>d&&/blood pressure|\bbp\b|mmhg/.test(low.slice(Math.max(0,b.index-40),b.index+30))){ bp={sys:s,dia:d}; break; } }
@@ -18176,7 +18198,7 @@ let LX=null, _lxTok=0;   /* {res, target:'lh'|'lab', name} */
 const lxShowU=u=>String(u||'').replace(/dl$/i,'dL').replace(/ml$/i,'mL').replace(/^u\/l$/i,'U/L').replace(/^miu/i,'mIU').replace(/^m\/ul$/i,'M/µL');
 function lxReview(){ const R=LX&&LX.res; if(!R) return; const ms=lhM().filter(m=>R.vals[m.id]); const n=ms.length+(R.bp?1:0);
   const rows=ms.map(m=>{ const r=R.vals[m.id]; const U=lxShowU(m.unit); const su=r.from?r.from.split(' ').slice(1).join(' '):'';
-    const note=r.guess?`<small class="lxwarn">BioNyx couldn’t see a unit next to this number. It looks like ${esc(su)}, so it was changed to ${esc(U)}. Check it against your report, then tick it.</small>`
+    const note=r.lt?`<small class="lxconv">The report says below ${esc(String(r.v))}, too low for the test to measure. ${r.off?`Check it against your report, then tick it to save it as ${esc(String(r.v))}.`:`It\u2019s saved as ${esc(String(r.v))}.`}</small>`:r.guess?`<small class="lxwarn">BioNyx couldn’t see a unit next to this number. It looks like ${esc(su)}, so it was changed to ${esc(U)}. Check it against your report, then tick it.</small>`
       :r.odd?`<small class="lxwarn">This number looks unusual. Check it against your report, then tick it.</small>`:r.from?`<small class="lxconv">Changed from ${esc(r.from)} to the unit BioNyx uses.</small>`:'';
     return `<label class="lxrow ${r.guess||r.odd?'lxguess':''}"><input type="checkbox" data-k="${m.id}" ${r.off?'':'checked'} aria-label="Use ${esc(m.name)}" onchange="LX.res.vals['${m.id}'].off=!this.checked"><span class="lxrt"><b>${esc(m.name)}</b>
       <small class="lxsrc">From the report: “${esc(r.line)}”</small>${note}</span>
@@ -18185,7 +18207,7 @@ function lxReview(){ const R=LX&&LX.res; if(!R) return; const ms=lhM().filter(m=
   const meta=[R.date?`Date taken: ${esc(lhFmt(R.date))}`:'',R.lab?`Lab: ${esc(R.lab)}`:''].filter(Boolean).join(' · ');
   xsheet(sheetHd('Check what was found','xsheet')+`<div class="xbody lxbody">
     <p class="lhhint">${n?`${n} result${n>1?'s':''} found in ${esc(LX.name)}. Untick anything that looks wrong, or fix the number.`:`No results BioNyx tracks were found in ${esc(LX.name)}.`}${meta?`<br>${meta}`:''}</p>
-    ${n?`<div class="lxlist">${rows}</div><p class="a1fine">Markers BioNyx doesn’t track, and results reported only as below a limit (like “<0.5”), are skipped.${R.more?` Only the first ${LX_MAXPAGES} pages were read.`:''} The report stayed on this device.</p>`:`<p class="lhhint">Check it’s the results page of your report. A clear, straight photo works best. You can also type the values.</p>`}
+    ${n?`<div class="lxlist">${rows}</div><p class="a1fine">Markers BioNyx doesn’t track are skipped.${R.more?` Only the first ${LX_MAXPAGES} pages were read.`:''} The report stayed on this device.</p>`:`<p class="lhhint">Check it’s the results page of your report. A clear, straight photo works best. You can also type the values.</p>`}
     <div class="lhbtm"><button class="xbtn ghost" onclick="lxBack()">Back</button>${n?`<button class="xbtn" onclick="lxUse()">${xi('lncheck')}Fill in values</button>`:''}</div></div>`); }
 function lxSetV(id,s){ const t=String(s||'').trim().replace(',','.'); const n=parseFloat(t); const r=LX&&LX.res&&LX.res.vals[id]; if(!r) return; const cb=document.querySelector(`#xsheet .lxrow input[type=checkbox][data-k="${id}"]`);
   if(t!==''&&isFinite(n)&&n>=0){ r.v=n; r.off=false; if(cb) cb.checked=true; } else { r.off=true; if(cb) cb.checked=false; } }
@@ -18209,7 +18231,7 @@ async function lxImport(ev,target){ const input=ev&&ev.target; const files=[...(
   if(_lxBusy){ say('Still reading the last file…'); return; }
   const tok=++_lxTok; _lxBusy=true; say('Getting the reader ready…');
   let to; const slow=new Promise((_,rej)=>{ to=setTimeout(()=>rej(Object.assign(new Error('slow'),{lx:'slow'})),90000); });
-  try{ const r=await Promise.race([lxReadFiles(files,t=>{ if(tok===_lxTok) say(t); }),slow]); if(tok!==_lxTok) return; const res=lxParse(r.text); res.more=!!r.more;
+  try{ const r=await Promise.race([lxReadFiles(files,t=>{ if(tok===_lxTok) say(t); }),slow]); if(tok!==_lxTok) return; const res=lxParse(r.text); res.more=!!r.more; window._lxParts=r.parts||null;
     LX={res,target,name:files.length>1?files.length+' files':String(files[0].name||'the file')}; say(''); if(lxStill(target)) lxReview(); else { LX=null; toast('Your report was read, but the page changed. Choose the file again to check the results.'); } }
   catch(e){ if(tok!==_lxTok) return; const k=(e&&e.lx)||(/network|load|fetch/i.test(String(e&&e.message))?'network':'bad'); say(LX_ERR[k]||LX_ERR.bad); toast(LX_ERR[k]||LX_ERR.bad); }
   finally{ clearTimeout(to); if(tok===_lxTok) _lxBusy=false; } }
@@ -19475,29 +19497,29 @@ try{ const _xuPT=parseText; parseText=function(txt){ const before=typeof labVals
 /* ---------- 2. The lab's own ranges and H/L flags ---------- */
 function xrNum(s){ const n=parseFloat(String(s).replace(',','.')); return isFinite(n)?n:null; }
 const XR_SKIP=/desirable|borderline|optimal|risk|ratio|goal|target|ideal|consider/i;
-const XR_UNIT=/(mg\s*\/\s*dl|ng\s*\/\s*dl|pg\s*\/\s*ml|ng\s*\/\s*ml|nmol\s*\/\s*l|pmol\s*\/\s*l|mmol\s*\/\s*l|[uµμ]mol\s*\/\s*l|m?iu\s*\/\s*m?l|[uµμ]iu\s*\/\s*ml|u\s*\/\s*l|g\s*\/\s*dl|g\s*\/\s*l|l\s*\/\s*l|x\s*10\S*|%)/i;
+const XR_UNIT=/(mmol\s*\/\s*mol|[uµμ]kat\s*\/\s*l|mcg\s*\/\s*l|ng\s*\/\s*l(?![a-z])|[uµμ]g\s*\/\s*l|mu\s*\/\s*m?l|(?:x\s*)?10\s*\^?\s*(?:6|12)\s*\/\s*[uµμ]?l|mg\s*\/\s*dl|ng\s*\/\s*dl|pg\s*\/\s*ml|ng\s*\/\s*ml|nmol\s*\/\s*l|pmol\s*\/\s*l|mmol\s*\/\s*l|[uµμ]mol\s*\/\s*l|m?iu\s*\/\s*m?l|[uµμ]iu\s*\/\s*ml|u\s*\/\s*l|g\s*\/\s*dl|g\s*\/\s*l|l\s*\/\s*l|x\s*10\S*|%)/i;
 function xrLine(after,vEnd){ const near=after.slice(vEnd,vEnd+40); const o={}; const um=near.match(XR_UNIT); const unit=um?um[1].toLowerCase().replace(/\s/g,'').replace(/[µμ]/g,'u'):'';
   const st=um?near.slice(0,um.index)+' '.repeat(um[0].length)+near.slice(um.index+um[0].length):near;
   const fl=st.slice(0,14).match(/(?:^|[\s(])(H|L|HI|LO|HIGH|LOW|High|Low)(?=[\s)*]|$)/); if(fl&&!/^\s*\S+\s+risk/i.test(st.slice(fl.index))) o.f=/^\s*[(]?h/i.test(fl[0].trim())||/^h/i.test(fl[1])?'H':'L';
   const P='^[\\s()*]*(?:H|L|HI|LO|HIGH|LOW|High|Low)?[\\s()*]*';
   const rg=st.match(new RegExp(P+'(\\d+(?:[.,]\\d+)?)\\s*[-\\u2013]\\s*(\\d+(?:[.,]\\d+)?)')); if(rg){ const a=xrNum(rg[1]), b=xrNum(rg[2]); if(a!=null&&b!=null&&b>a){ o.lo=a; o.hi=b; } }
-  if(o.lo==null){ const lt=st.match(new RegExp(P+'(?:<|\\u2264|under|below)\\s*=?\\s*(\\d+(?:[.,]\\d+)?)','i')); if(lt) o.hi=xrNum(lt[1]); const gt=st.match(new RegExp(P+'(?:>|\\u2265|over|above)\\s*(?:or\\s*=\\s*)?=?\\s*(\\d+(?:[.,]\\d+)?)','i')); if(gt) o.lo=xrNum(gt[1]); }
+  if(o.lo==null){ const lt=st.match(new RegExp(P+'(?:<|\\u2264|under|below)\\s*(?:or\\s*=\\s*)?=?\\s*(\\d+(?:[.,]\\d+)?)','i')); if(lt) o.hi=xrNum(lt[1]); const gt=st.match(new RegExp(P+'(?:>|\\u2265|over|above)\\s*(?:or\\s*=\\s*)?=?\\s*(\\d+(?:[.,]\\d+)?)','i')); if(gt) o.lo=xrNum(gt[1]); }
   return (o.lo!=null||o.hi!=null||o.f)?{r:o,unit}:null; }
 function xrConv(id,o,unit){ if(!o) return null; if(o.lo==null&&o.hi==null) return o; const u=String(unit||'').toLowerCase();
   try{ if(u&&typeof LX_CONV!=='undefined'&&LX_CONV[id]&&LX_CONV[id][u]!=null){ const f=LX_CONV[id][u]; if(o.lo!=null) o.lo=Math.round(o.lo*f*100)/100; if(o.hi!=null) o.hi=Math.round(o.hi*f*100)/100; return o; } }catch(e){}
   const m=lhById(id); const mu=m?String(m.unit||'').toLowerCase():''; if(!u||u===mu||(u.replace(/\s/g,'')===mu.replace(/\s/g,''))) return o;
   if(id==='free_t'&&XU.free_t[u]){ const k=XU.free_t[u][0]; if(o.lo!=null) o.lo=Math.round(o.lo/k*1000)/1000; if(o.hi!=null) o.hi=Math.round(o.hi/k*1000)/1000; return o; }
   delete o.lo; delete o.hi; return o.f?o:null; }
-function xrRefs(txt){ const out={}; const lines=String(txt||'').replace(/\r/g,'').split('\n'); const used=new Set(); const list=[]; lhM().forEach(m=>(LB_ALIAS[m.id]||[m.name.toLowerCase()]).forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);
+function xrRefs(txt){ const out={}; const lines=String(txt||'').replace(/\r/g,'').split('\n'); const used=new Set(); const list=[]; lhM().forEach(m=>[...new Set((LB_ALIAS[m.id]||[m.name.toLowerCase()]).concat((typeof LX_ALIAS!=='undefined'&&LX_ALIAS[m.id])||[]))].forEach(a=>list.push([m.id,a]))); list.sort((x,y)=>y[1].length-x[1].length);
   list.forEach(([id,a])=>{ if(out[id]) return; const re=new RegExp('\\b'+a.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i');
-    for(let li=0;li<lines.length;li++){ if(used.has(li)) continue; const ln=lines[li]; const mm=ln.match(re); if(!mm) continue;
+    for(let li=0;li<lines.length;li++){ if(used.has(li)) continue; const ln=lines[li]; const mm=ln.match(re); if(!mm) continue; if(list.some(([j,b])=>j!==id&&b.length>a.length&&ln.toLowerCase().startsWith(b,mm.index))) continue; if(a==='testosterone'&&(/(free|bioavailable|bio-available|%)[\s,]*$/i.test(ln.slice(Math.max(0,mm.index-14),mm.index))||/^[\s,]*(free|bioavailable|bio-available|%|\(free)/i.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+14)))) continue;
       if(/(non[\s-]*|average\s*|\/\s*)$/i.test(ln.slice(Math.max(0,mm.index-9),mm.index))||/^\s*\//.test(ln.slice(mm.index+mm[0].length,mm.index+mm[0].length+3))) continue;
-      used.add(li); if(XR_SKIP.test(ln)) break; const after=ln.slice(mm.index+mm[0].length); const vm=after.match(/\d+(?:[.,]\d+)?/); if(!vm) break; const x=xrLine(after,vm.index+vm[0].length); if(x){ const c=xrConv(id,x.r,x.unit); if(c) out[id]=c; } break; } });
+      const after=ln.slice(mm.index+mm[0].length); const vm=/(^|[^a-z0-9.])[<>]?\s*(?!0\d\b)(\d+(?:[.,]\d+)?)/i.exec(after); if(!vm||XR_SKIP.test(ln)) continue; used.add(li); const x=xrNext(xrLine(after,vm.index+vm[0].length),lines[li+1]); if(x){ const c=xrConv(id,x.r,x.unit); if(c) out[id]=c; } break; } });
   return out; }
 function xrClean(r){ if(!r||typeof r!=='object') return null; const o={}; const lo=xrNum(r.lo), hi=xrNum(r.hi); if(lo!=null&&lo>=0) o.lo=lo; if(hi!=null&&hi>=0) o.hi=hi; if(o.lo!=null&&o.hi!=null&&o.hi<o.lo){ delete o.lo; delete o.hi; } if(r.f==='H'||r.f==='L') o.f=r.f; return Object.keys(o).length?o:null; }
 function xrTxt(t,m){ const r=xrClean(t&&t.refs&&t.refs[m.id]); if(!r) return ''; const rg=r.lo!=null&&r.hi!=null?lhNum(r.lo)+'\u2013'+lhNum(r.hi):r.hi!=null?'under '+lhNum(r.hi):r.lo!=null?'over '+lhNum(r.lo):'';
   return `<small class="xrlab">Your lab: ${rg?esc(rg):''}${rg&&r.f?' \u00b7 ':''}${r.f?`<b class="xrf ${r.f==='H'?'hi':'lo'}">${r.f==='H'?'High':'Low'}</b>`:''}</small>`; }
-try{ const _xrP=lhParse; lhParse=function(){ let refs={}; try{ const ta=document.getElementById('lh-paste'); window._xrLastPaste=ta?ta.value:''; refs=xrRefs(window._xrLastPaste); }catch(e){} const n0=LH.form?Object.keys(LH.form.vals||{}).length:0; const ft0=LH.form&&LH.form.vals?LH.form.vals.free_t:null; const r=_xrP.apply(this,arguments); try{ if(LH.form){ const ta=document.getElementById('lh-paste'); if(LH.form.vals.free_t!=null&&LH.form.vals.free_t!==ft0) xuFixPasted(LH.form.vals,ta?ta.value:(window._xrLastPaste||'')); const filled=Object.keys(LH.form.vals||{}).length>n0||LH.form.vals.free_t!==ft0; if(filled){ LH.form.refs=Object.assign({},LH.form.refs||{},refs); lhForm(); } } }catch(e){} return r; }; }catch(err){}
+try{ const _xrP=lhParse; lhParse=function(){ let refs={}; try{ const ta=document.getElementById('lh-paste'); window._xrLastPaste=ta?ta.value:''; refs=xrRefs(lxJoin(window._xrLastPaste)); }catch(e){} const n0=LH.form?Object.keys(LH.form.vals||{}).length:0; const ft0=LH.form&&LH.form.vals?LH.form.vals.free_t:null; const r=_xrP.apply(this,arguments); try{ if(LH.form){ const ta=document.getElementById('lh-paste'); if(LH.form.vals.free_t!=null&&LH.form.vals.free_t!==ft0) xuFixPasted(LH.form.vals,ta?ta.value:(window._xrLastPaste||'')); const filled=Object.keys(LH.form.vals||{}).length>n0||LH.form.vals.free_t!==ft0; if(filled){ LH.form.refs=Object.assign({},LH.form.refs||{},refs); lhForm(); } } }catch(e){} return r; }; }catch(err){}
 try{ const _xrLX=lxParse; lxParse=function(txt){ const res=_xrLX.apply(this,arguments); try{ if(LH.form) LH.form._lxr={refs:xrRefs(txt),vals:Object.assign({},(res&&res.vals)||{})}; }catch(e){} return res; }; }catch(err){}
 try{ const _xrAdd=lhAdd; lhAdd=function(o){ window._xlbFromAn=0; const t=o&&o.id!=null?lhFind(o.id):null; LH.showRefs=!!(t&&t.refs&&Object.keys(t.refs).length); const r=_xrAdd.apply(this,arguments); try{ if(LH.form&&!LH.form.refs){ LH.form.refs=t&&t.refs?JSON.parse(JSON.stringify(t.refs)):{}; lhForm(); } }catch(e){} return r; }; }catch(err){}
 function xrSet(el){ const k=el.dataset.rk, f=el.dataset.r; if(!LH.form) return; const R=LH.form.refs=LH.form.refs||{}; const o=R[k]=R[k]||{};
@@ -19632,6 +19654,124 @@ try{ const _xbl=b3bBackupLine; b3bBackupLine=function(){ const r=_xbl.apply(this
 try{ const _xbkE2=exportBackup; exportBackup=function(){ const lb=store.lastBackup; const r=_xbkE2.apply(this,arguments); try{ if(store.lastBackup&&store.lastBackup!==lb){ store.bkCount=xbkCount(); store.bkAt=store.lastBackup; saveStore(); try{ b3bBackupLine(); }catch(e){} } }catch(e){} return r; }; }catch(err){}
 try{ if(typeof dpMark==='function'){ const _xbkM=dpMark; dpMark=function(){ const r=_xbkM.apply(this,arguments); try{ store.bkCount=xbkCount(); store.bkAt=store.lastBackup||''; saveStore(); try{ b3bBackupLine(); }catch(e){} }catch(e){} return r; }; } }catch(err){}
 /* ==== /X540 ==== */
+/* ==== X542 batch-3.54.2 ==== */
+/* ---------- 1. One snack slot: "Snack" and "Snacks" (or "Lunch"/"lunch") are the same slot ---------- */
+const xslN=s=>String(s||'').trim().toLowerCase().replace(/s$/,'');
+try{ const _xsl=daySlots; daySlots=function(date){ try{ const base=jSlots(); let ch=false; mealsOn(date).forEach(m=>{ if(!m||!m.slot||base.includes(m.slot)) return; const hit=base.find(b=>xslN(b)===xslN(m.slot)); if(hit){ m.slot=hit; ch=true; } }); if(ch) saveStore(); }catch(e){} return _xsl.apply(this,arguments); }; }catch(err){}
+function x542Slots(){ try{ if(store.x542s) return; store.x542s=1; ensureJournal(); const base=jSlots(); (store.journal.meals||[]).forEach(m=>{ if(!m||!m.slot||base.includes(m.slot)) return; const hit=base.find(b=>xslN(b)===xslN(m.slot)); if(hit) m.slot=hit; }); saveStore(); }catch(e){} }
+try{ const _x542LS=loadStore; loadStore=function(){ const r=_x542LS.apply(this,arguments); x542Slots(); return r; }; }catch(err){}
+
+/* ---------- 2. Pull-up check: lat pulldowns until you can do 5 strict pull-ups ---------- */
+function xpuHas(){ const P=store.program; return !!(P&&P.dayEx&&Object.values(P.dayEx).some(a=>Array.isArray(a)&&a.includes('pullup'))); }
+function xpuAuto(){ try{ return (store.workouts||[]).some(w=>w&&w.exId==='pullup'&&(w.lm==='bw'||w.lm==='add'||(!w.lm&&(+w.w||0)===0))&&+w.reps>=5&&(w.type||'work')!=='warm'); }catch(e){ return false; } }
+function xpuSwap(){ const P=store.program; if(!P||!P.dayEx) return 0; let n=0; const S=store.supersets=store.supersets||{}; Object.keys(P.dayEx).forEach(d=>{ const a=P.dayEx[d]; if(!Array.isArray(a)||!a.includes('pullup')) return; const i=a.indexOf('pullup'); if(a.includes('lat-pd')) a.splice(i,1); else { a[i]='lat-pd'; if(S.pullup) S['lat-pd']=true; } n++; }); if(n){ delete S.pullup; try{ logRevision('training','Swapped Pull-up for Lat Pulldown until 5 strict pull-ups'); }catch(e){} } return n; }
+function xpuGrowth(){ const P=store.program; return !!(P&&/growth/i.test(String(P.split||''))); }
+function xpuNeed(){ const P=store.program; if(store.pullupAns==='no'&&xpuAuto()){ store.pullupAns='yes'; try{ saveStore(); }catch(e){} } try{ if(typeof xpdTpl==='function'&&xpdTpl()) return false; }catch(e){} return !!(P&&P.exp!=='beginner'&&!store.pullupAns&&!xpuGrowth()&&xpuHas()&&!xpuAuto()); }
+function xpuAns(yes){ store.pullupAns=yes?'yes':'no'; let n=0; if(!yes) n=xpuSwap(); saveStore(); try{ renderTraining(); }catch(e){} toast(yes?'Pull-ups stay in your plan':(n?'Swapped Pull-up for Lat Pulldown. You can swap back any time':'Lat Pulldown it is')); }
+function xpuPaint(){ try{ const host=document.getElementById('training-body'); if(!host||document.querySelector('.v3ses')) return; host.querySelectorAll('.xpu').forEach(n=>n.remove()); if(!xpuNeed()) return;
+  host.insertAdjacentHTML('afterbegin',`<div class="xpucard xpu" role="region" aria-label="Pull-up check. If you can't do 5 strict pull-ups yet, your plan uses Lat Pulldown until you can."><b>5 strict pull-ups?</b><div class="xpdbt"><button class="xbtn" onclick="xpuAns(true)">Yes</button><button class="xbtn ghost" onclick="xpuAns(false)">Not yet</button></div></div>`); }catch(e){} }
+try{ const _xpuR=renderTraining; renderTraining=function(){ const r=_xpuR.apply(this,arguments); xpuPaint(); return r; }; }catch(err){}
+function xpuAfter(had){ try{ if(store.program&&store.program!==had&&store.pullupAns==='no'&&!xpuAuto()&&!xpuGrowth()&&xpuSwap()){ saveStore(); try{ renderTraining(); }catch(e){} } }catch(e){} }
+try{ const _xpuS=startTemplate; startTemplate=function(){ const had=store.program; const r=_xpuS.apply(this,arguments); xpuAfter(had); return r; }; }catch(err){}
+try{ if(typeof makeProgram==='function'){ const _xpuM=makeProgram; makeProgram=function(){ const had=store.program; const r=_xpuM.apply(this,arguments); xpuAfter(had); return r; }; } }catch(err){}
+
+/* ---------- 3. Lab reports: more units understood ---------- */
+try{ const add=(id,o)=>{ LX_CONV[id]=Object.assign({},LX_CONV[id]||{},o); };
+  add('e2',{'ng/l':1}); add('ferritin',{'mcg/l':1,'ng/ml':1}); add('vitd',{'ug/l':1,'mcg/l':1}); add('tsh',{'mu/l':1,'uiu/ml':1}); add('lh',{'mu/ml':1,'mu/l':1,'iu/l':1}); add('fsh',{'mu/ml':1,'mu/l':1,'iu/l':1});
+  add('alt',{'ukat/l':60,'u/l':1}); add('ast',{'ukat/l':60,'u/l':1}); add('rbc',{'x10^6/ul':1,'10^6/ul':1,'x10^12/l':1,'10^12/l':1,'m/ul':1}); add('hct',{'%':1}); }catch(err){}
+/* the same new units for values read from a pasted or scanned report */
+try{ ['ukat/l','ng/l','mcg/l','mu/ml','mu/l'].forEach(u=>{ if(!LX_UNITS.includes(u)) LX_UNITS.push(u); });
+  Object.assign(LX_UNAME,{'ukat/l':'\u00b5kat/L','ng/l':'ng/L','mcg/l':'\u00b5g/L','mu/ml':'mU/mL','mu/l':'mU/L'});
+  const _xlu=lxUnitIn; lxUnitIn=function(line){ const a=_xlu(line); if(a) return a; const p=String(line||'').toLowerCase().replace(/[\u00b5\u03bc]/g,'u'); const m=/(?:^|[\s(\d])(ukat\/l|ng\/l|mcg\/l|mu\/ml|mu\/l)(?![a-z])/.exec(p); return m?m[1]:''; }; }catch(err){}
+try{ xrConv=function(id,o,unit){ if(!o) return null; if(o.lo==null&&o.hi==null) return o; const u=String(unit||'').toLowerCase().replace(/\s/g,'').replace(/[µμ]/g,'u');
+    const ap=(f)=>{ const g=typeof f==='function'?f:(x=>x*f); if(o.lo!=null) o.lo=Math.round(g(o.lo)*100)/100; if(o.hi!=null) o.hi=Math.round(g(o.hi)*100)/100; return o; };
+    try{ if(u&&LX_CONV[id]&&LX_CONV[id][u]!=null) return ap(LX_CONV[id][u]); }catch(e){}
+    const m=lhById(id); const mu=m?String(m.unit||'').toLowerCase().replace(/\s/g,''):''; if(!u||u===mu) return o;
+    if(id==='free_t'&&XU.free_t[u]){ const k=XU.free_t[u][0]; return ap(x=>x/k); }
+    delete o.lo; delete o.hi; return o.f?o:null; }; }catch(err){}
+/* ==== /X542 ==== */
+/* ==== X543 batch-3.54.3: lab report import fixes ==== */
+/* Day/month order: the dates printed on the report itself decide it (a 22 in the first place means day first), and the big US labs
+   always write month first. Only when the report can't tell does the unit/locale guess apply. */
+try{ const _xdm=lxDmy; lxDmy=function(src){ const s=String(src||''); if(/\b(quest diagnostics|labcorp|bioreference)\b/i.test(s)) return false;
+    let a=0,b=0; s.replace(/(?:^|[^\d\/.\-])(\d{1,2})[\/.\-](\d{1,2})[\/.\-](\d{4})(?![\d\/.\-])/g,(w,x,y)=>{ if(+x>12&&+y<=12) a++; if(+y>12&&+x<=12) b++; return w; });
+    if(b&&!a) return false; if(a&&!b) return true; return _xdm.apply(this,arguments); }; }catch(err){}
+/* A test name split over two lines with the lab's code after the first part ("SEX HORMONE BINDING   EN" / "GLOBULIN   3 L   10-50 nmol/L")
+   is joined back into one line before reading. */
+let _lxNames=null;
+function lxKnown(name){ try{ if(!_lxNames){ const a=[]; lhM().forEach(m=>{ (LB_ALIAS[m.id]||[m.name.toLowerCase()]).concat(LX_ALIAS[m.id]||[]).forEach(x=>a.push(String(x).toLowerCase())); }); _lxNames=a.map(x=>new RegExp('\\b'+x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b')); }
+    const n=String(name||'').toLowerCase(); return _lxNames.some(r=>r.test(n)); }catch(e){ return true; } }
+function lxJoin(t){ const L=String(t||'').replace(/\r/g,'').split('\n');
+  for(let i=0;i<L.length-1;i++){ const m=/^(\s*[A-Za-z][A-Za-z ,()\-\/]*?[A-Za-z)])\s{2,}[A-Z]{2}\s*$/.exec(L[i]); const nx=/^\s*([A-Za-z][A-Za-z ,()\-\/]*?)\s{2,}[<>]?\s*\d/.exec(L[i+1]);
+    if(m&&nx&&!lxKnown(nx[1])){ L[i]=m[1]+' '+L[i+1].trim(); L.splice(i+1,1); } }
+  return L.join('\n'); }
+try{ const _xjP=lxParse; lxParse=function(txt){ return _xjP.call(this,lxJoin(txt)); }; }catch(err){}
+try{ const _xjT=lhParseText; lhParseText=function(txt){ return _xjT.apply(this,[lxJoin(txt)].concat([].slice.call(arguments,1))); }; }catch(err){}
+/* a range printed on the next line ("Reference range: <100") */
+function xrNext(x,nx){ if(x&&(x.r.lo!=null||x.r.hi!=null)) return x; const m=/^\s*reference range\s*:?\s*/i.exec(String(nx||'')); if(!m) return x;
+  const y=xrLine(' '+String(nx).slice(m.index+m[0].length),0); if(!y||(y.r.lo==null&&y.r.hi==null)) return x;
+  const r=Object.assign({},x?x.r:{}); if(y.r.lo!=null) r.lo=y.r.lo; if(y.r.hi!=null) r.hi=y.r.hi; return {r,unit:(x&&x.unit)||y.unit}; }
+
+/* ---- several reports chosen at once: each is read on its own and saved as its own test ---- */
+try{ const _xmRF=lxReadFiles; lxReadFiles=async function(files,say){ if(!files||files.length<2) return _xmRF.apply(this,arguments);
+    let text='', ocr=false, more=false; const parts=[];
+    for(let k=0;k<files.length;k++){ const r=await _xmRF.call(this,[files[k]],t=>{ if(say) say(`File ${k+1} of ${files.length}: ${t}`); });
+      parts.push({name:String(files[k].name||'file '+(k+1)),text:r.text}); text+=r.text+'\n'; ocr=ocr||r.ocr; more=more||r.more; }
+    return {text,ocr,more,parts}; }; }catch(err){}
+/* files with the same date are one report; a file with no date (page 2 of a photo set) joins the file before it */
+function xmGroups(parts){ const g=[]; let cur=null;
+  (parts||[]).forEach(p=>{ const t=lxJoin(p.text); const d=lxDate(t,lxDmy(t)); let G=d?g.find(x=>x.date===d):null;
+    if(!G){ if(!d&&cur) G=cur; else if(d&&cur&&!cur.date){ G=cur; G.date=d; } else { G={date:d||'',names:[],text:''}; g.push(G); } }
+    G.names.push(p.name); G.text+=p.text+'\n'; cur=G; });
+  return g; }
+function xmExisting(g){ const lab=String((g.res&&g.res.lab)||''); return g.date?lhAll().find(t=>t&&t.date===g.date&&String(t.lab||'')===lab):null; }
+function xmNew(g,t){ return Object.keys(g.res.vals).filter(k=>!(t&&t.vals&&t.vals[k]!=null)); }
+try{ const _xmRv=lxReview; lxReview=function(){ try{ const P=window._lxParts; if(P&&LX&&!LX._g){ window._lxParts=null; const G=xmGroups(P);
+        if(G.length>1){ const keep=LH.form&&LH.form._lxr; G.forEach(x=>{ x.res=lxParse(x.text); x.refs=xrRefs(lxJoin(x.text)); if(!x.date&&x.res.date) x.date=x.res.date; const ex=xmExisting(x); x.use=!ex||xmNew(x,ex).length>0; });
+          if(LH.form){ if(keep) LH.form._lxr=keep; else delete LH.form._lxr; }
+          G.sort((a,b)=>String(b.date||'0').localeCompare(String(a.date||'0')));
+          if(LX.target==='lh') LX._g=G;
+          else { const top=G.find(x=>x.date)||G[0]; const more=LX.res&&LX.res.more; LX.res=top.res; LX.res.more=more; LX.name=top.names.join(', '); LX._newest=G.length; } } } }catch(e){}
+    if(LX&&LX._g) return xmReview(); const r=_xmRv.apply(this,arguments);
+    try{ if(LX&&LX._newest&&LX.res&&LX.res.date){ const p=document.querySelector('#xsheet .lxbody .lhhint'); if(p&&!p.querySelector('.xmnew')) p.insertAdjacentHTML('beforeend',`<br><span class="xmnew">${LX._newest} reports were chosen. The newest one is shown.</span>`); } }catch(e){}
+    return r; }; }catch(err){}
+function xmRow(gi,m,r,date){ const dl=date?', '+lhFmt(date):''; const U=lxShowU(m.unit); const su=r.from?r.from.split(' ').slice(1).join(' '):'';
+  const note=r.lt?`<small class="lxconv">The report says below ${esc(String(r.v))}, too low for the test to measure. ${r.off?`Check it against your report, then tick it to save it as ${esc(String(r.v))}.`:`It’s saved as ${esc(String(r.v))}.`}</small>`
+    :r.guess?`<small class="lxwarn">BioNyx couldn’t see a unit next to this number. It looks like ${esc(su)}, so it was changed to ${esc(U)}. Check it against your report, then tick it.</small>`
+    :r.odd?`<small class="lxwarn">This number looks unusual. Check it against your report, then tick it.</small>`:r.from?`<small class="lxconv">Changed from ${esc(r.from)} to the unit BioNyx uses.</small>`:'';
+  return `<label class="lxrow ${r.guess||r.odd?'lxguess':''}"><input type="checkbox" data-g="${gi}" data-k="${m.id}" ${r.off?'':'checked'} aria-label="Use ${esc(m.name)}${esc(dl)}" onchange="LX._g[${gi}].res.vals['${m.id}'].off=!this.checked"><span class="lxrt"><b>${esc(m.name)}</b>
+    <small class="lxsrc">From the report: “${esc(r.line)}”</small>${note}</span>
+    <span class="lxv"><input inputmode="decimal" type="text" value="${esc(String(r.v))}" aria-label="${esc(m.name)}${esc(dl)}, in ${esc(U)}" oninput="xmSetV(${gi},'${m.id}',this.value)"><i>${esc(U)}</i></span></label>`; }
+function xmSetV(gi,id,s){ const t=String(s||'').trim().replace(',','.'); const n=parseFloat(t); const g=LX&&LX._g&&LX._g[gi]; const r=g&&g.res.vals[id]; if(!r) return;
+  const cb=document.querySelector(`#xsheet .lxrow input[type=checkbox][data-g="${gi}"][data-k="${id}"]`);
+  if(t!==''&&isFinite(n)&&n>=0){ if(n!==r.v) r.edited=1; r.v=n; r.off=false; if(cb) cb.checked=true; } else { r.off=true; if(cb) cb.checked=false; } }
+function xmReview(){ const G=LX&&LX._g; if(!G) return; const files=G.reduce((s,g)=>s+g.names.length,0);
+  const secs=G.map((g,gi)=>{ const ms=lhM().filter(m=>g.res.vals[m.id]); const warn=ms.filter(m=>g.res.vals[m.id].odd||g.res.vals[m.id].guess).length; const ex=xmExisting(g);
+    const nn=ex?xmNew(g,ex).length:0; const cnt=ms.length+(g.res.bp?1:0);
+    const sub=[g.res.lab,`${cnt} result${cnt===1?'':'s'}`,warn?`${warn} to check`:'',ex?(nn?`${nn} new for a saved test`:'already saved'):''].filter(Boolean).join(' · ');
+    return `<details class="xmg"${warn||!g.date?' open':''}><summary><b>${g.date?esc(lhFmt(g.date)):'Date not found'}</b><small>${esc(sub)}</small></summary>
+      <div class="xmtop"><label class="xmuse"><input type="checkbox" ${g.use?'checked':''} onchange="LX._g[${gi}].use=this.checked">Save this report</label>
+      <label class="xmdate">Date taken<input type="date" value="${esc(g.date||'')}" max="${todayKey()}" onchange="LX._g[${gi}].date=this.value"></label></div>
+      <div class="lxlist">${ms.map(m=>xmRow(gi,m,g.res.vals[m.id],g.date)).join('')}${g.res.bp?`<label class="lxrow"><input type="checkbox" ${g.res.bp.off?'':'checked'} aria-label="Use blood pressure, ${esc(g.date?lhFmt(g.date):'this report')}" onchange="LX._g[${gi}].res.bp.off=!this.checked"><span class="lxrt"><b>Blood pressure</b></span><span class="lxv"><b>${g.res.bp.sys}/${g.res.bp.dia}</b><i>mmHg</i></span></label>`:''}</div></details>`; }).join('');
+  xsheet(sheetHd('Check what was found','xsheet')+`<div class="xbody lxbody">
+    <p class="lhhint">${G.length} reports found in ${files} files. Each is saved as its own test. Open a report to untick anything that looks wrong, or fix a number.</p>
+    <div class="xmlist">${secs}</div><p class="a1fine">Markers BioNyx doesn’t track are skipped. The reports stayed on this device.</p>
+    <div class="lhbtm"><button class="xbtn ghost" onclick="lxBack()">Back</button><button class="xbtn" onclick="xmSave()">${xi('lncheck')}Save ${G.length} tests</button></div></div>`); }
+function xmSave(){ const G=LX&&LX._g; if(!G) return; const use=G.filter(g=>g.use&&Object.keys(g.res.vals).some(k=>!g.res.vals[k].off&&isFinite(+g.res.vals[k].v)));
+  if(!use.length){ toast('Tick at least one result'); return; }
+  const bad=use.find(g=>!/^\d{4}-\d{2}-\d{2}$/.test(g.date||'')||g.date>todayKey()); if(bad){ toast('Add the date each report was taken'); return; }
+  store.labs=lhAll(); let added=0, upd=0; const goal=(LH.form&&LH.form.goal)||(store.mode!=='natural'?labGoal:'health');
+  use.forEach(g=>{ const vals={}, refs={}; Object.keys(g.res.vals).forEach(k=>{ const r=g.res.vals[k]; const n=+r.v; if(r.off||!lhById(k)||!isFinite(n)||n<0||n>=100000) return; vals[k]=n;
+      const c=xrClean(g.refs&&g.refs[k]); if(c){ if(r.edited) delete c.f; if(Object.keys(c).length) refs[k]=c; } });
+    if(!Object.keys(vals).length) return; const lab=String(g.res.lab||'').slice(0,60); const bp=g.res.bp&&!g.res.bp.off?{sys:g.res.bp.sys,dia:g.res.bp.dia}:null;
+    const t=xmExisting(g);
+    if(t){ const old=t.vals||{}; const add=Object.keys(vals).filter(k=>old[k]==null); const gotBp=bp&&!(t.bp&&t.bp.sys); if(!add.length&&!gotBp) return; const nv=Object.assign({},old); const nr=Object.assign({},t.refs||{}); add.forEach(k=>{ nv[k]=vals[k]; if(refs[k]&&!nr[k]) nr[k]=refs[k]; }); t.vals=nv; if(Object.keys(nr).length) t.refs=nr; if(gotBp) t.bp=bp; upd++; }
+    else { const o={id:uid(),name:lab||'Blood test',lab,date:g.date,vals,bp:bp||{sys:null,dia:null},goal}; if(Object.keys(refs).length) o.refs=refs; store.labs.unshift(o); added++; } });
+  if(!added&&!upd){ toast('Those results are already saved'); return; }
+  saveStore(); closeSheet('xsheet'); LH.form=null; LX=null;
+  toast(added&&upd?`Saved ${added} new test${added>1?'s':''} and added to ${upd}`:added?`Saved ${added} test${added>1?'s':''} to Lab results`:`Added to ${upd} saved test${upd>1?'s':''}`);
+  if(curView==='labhist') lhRender(); else go('labhist'); }
+/* ==== /X543 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
