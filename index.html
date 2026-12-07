@@ -4455,6 +4455,25 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
  html.cdprinting #lhprint .ps{columns:2;list-style:none;padding:0;margin:0}html.cdprinting #lhprint .ps li{padding:2px 0}
  html.cdprinting #lhprint .pn{font-style:italic;margin:0 0 6px}}
 @media print{html.cdprinting,html.cdprinting body{background:#fff!important}html.cdprinting #lhprint .pm table{table-layout:fixed}html.cdprinting #lhprint .pm td:nth-child(2),html.cdprinting #lhprint .pm th:nth-child(2){width:46%}html.cdprinting #lhprint .pm td:nth-child(3),html.cdprinting #lhprint .pm th:nth-child(3){width:20%}}
+.cpweek{display:flex;flex-direction:column;margin:6px 0 4px}
+.cpd{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:baseline;padding:9px 0;border-bottom:1px solid var(--line)}
+.cpd b{font-size:14px;color:var(--mut)}.cpd span{font-size:15px;font-weight:700}.cpd small{font-size:13px;color:var(--mut)}
+.cpd.rest span{color:var(--mut);font-weight:500}
+.cpc{padding:10px 0;border-bottom:1px solid var(--line)}.cpc b{display:block;font-size:15px}.cpc small{color:var(--mut);font-size:13px}.cpc p{margin:4px 0 0;font-size:13px;color:var(--mut)}
+@media print{html.cpprinting #lhprint{font:10px/1.35 Arial,sans-serif}
+ html.cpprinting #lhprint .pp{width:100%;border-collapse:collapse;table-layout:fixed;margin:0 0 6px}
+ html.cpprinting #lhprint .pp th,html.cpprinting #lhprint .pp td{border:1px solid #999;padding:3px 4px;vertical-align:top;text-align:left;width:auto!important}
+ html.cpprinting #lhprint .pp th{background:#eee;font-size:9px;text-transform:uppercase;letter-spacing:.03em}
+ html.cpprinting #lhprint .pp th:nth-child(1){width:17%!important}html.cpprinting #lhprint .pp th:nth-child(2){width:7%!important}html.cpprinting #lhprint .pp th:nth-child(3),html.cpprinting #lhprint .pp th:nth-child(4){width:5%!important}
+ html.cpprinting #lhprint .pp th:nth-child(5){width:7%!important}html.cpprinting #lhprint .pp th:nth-child(6){width:4.5%!important}html.cpprinting #lhprint .pp th:nth-child(7){width:22%!important}html.cpprinting #lhprint .pp th.wk{width:8.6%!important}
+ html.cpprinting #lhprint .pp .c{text-align:center}html.cpprinting #lhprint .pp td.ex small{display:block;color:#555}html.cpprinting #lhprint .pp tr.sub td{border-top:1px dashed #bbb}
+ html.cpprinting #lhprint .pp td.no{font-size:9px}
+ html.cpprinting #lhprint .bx{display:inline-block;width:15px;height:13px;border:1px solid #333;margin:1px 2px 1px 0}
+ html.cpprinting #lhprint .pp tr{page-break-inside:avoid}html.cpprinting #lhprint h3{font-size:12px;margin:8px 0 3px}
+ html.cpprinting #lhprint .pc{margin:0;padding-left:16px}html.cpprinting #lhprint .pw td{vertical-align:top}}
+
+.ctbody .cdacts{position:static}
+.cxline{display:block;margin-top:4px;font-size:12.5px;color:var(--mut);line-height:1.3}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7726,7 +7745,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.56.0';
+const APP_VERSION='3.57.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13356,6 +13375,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.57.0',d:'2026-12-07',items:[['new','Coach plans: import your training program PDF. Each day gets the coach\u2019s exact lifts, with sets, reps, tempo, rest and notes'],['new','Import your coach\u2019s cardio plan: stairs and steps show up on the right days'],['new','Print your program: the week, cardio, stretches, and a page per day with boxes for four weeks of weights']]},
   {v:'3.56.0',d:'2026-12-07',items:[['new','Coach plans: import the meal plan PDF your coach sends, with every food, amount and macro'],['new','A weekly diet schedule fills each day\u2019s meals in Fuel, and paste your coach\u2019s message to set it'],['new','Rest-day rules from your coach, like moving a meal and swapping a food, are applied for you'],['new','Print your meal plan: each diet, the rest-day version, the week and a shopping list'],['imp','Lab results: swiping follows your finger at every text size, and a second finger cancels a swipe']]},
   {v:'3.55.2',d:'2026-12-07',items:[['imp','Lab results: a short swipe shows Delete; a long swipe deletes only once the button says Release to delete, and pulling back cancels it']]},
   {v:'3.55.1',d:'2026-12-06',items:[['new','Lab results: swipe a test left to delete it, with Undo']]},
@@ -20151,6 +20171,202 @@ try{ if(!XI.ctplan) XI.ctplan='<rect x="5" y="3.5" width="14" height="17" rx="2"
   const g=MORE_GROUPS.find(x=>x&&x.h==='Track'); if(g&&!g.items.some(i=>i&&i.ic==='ctplan')) g.items.push({ic:'ctplan',t:'Coach plans',act:"cdSheet()",modes:['enh','nat']}); }catch(err){}
 try{ if(typeof XMR_KEEP!=='undefined'&&!XMR_KEEP.includes('Coach plans')) XMR_KEEP.push('Coach plans'); }catch(err){}
 /* ==== /X560 ==== */
+/* ==== X570 batch-3.57.0: coach program + cardio PDFs, coach lifts, printable program ==== */
+/* ---- program PDF: day headings ("Monday Chest/ Delts - (20 sets)"), then rows of exercise / type / sets / reps / tempo / rest / notes.
+   A row starts where the Type column starts a set type; lines without one continue the cell above. A tri set's extra rows have no
+   exercise name, so they belong to the exercise above. ---- */
+const CT_WD={monday:'mon',tuesday:'tue',wednesday:'wed',thursday:'thu',friday:'fri',saturday:'sat',sunday:'sun'};
+const CT_TYPE=/^(straight|single|double|triple|pulse|tri\b|super|giant|drop|rest[\s-]?pause|cluster|circuit|pyramid|myo|amrap|emom|partial|negative|iso|mechanical|reverse|giant)/i;
+function ctTitle(s){ return String(s||'').replace(/\s*\/\s*/g,'/').replace(/\s+/g,' ').trim().replace(/(^|[\s/])([a-z])/g,(m,a,b)=>a+b.toUpperCase()); }
+function ctJoin(a,b){ a=String(a||''); b=String(b||''); if(!a) return b; if(!b) return a; return /[-/(]$/.test(a)?a+b:a+' '+b; }
+function ctProgram(lines){ const P={title:'',date:'',days:[]}; let day=null, cols=null, row=null;
+  for(const r of lines){ const t=r.t;
+    if(/^generated? by\b/i.test(t)) continue;
+    if(/^exercise reference$/i.test(t)) break;
+    if(!P.title&&r.h>=15){ P.title=t; continue; }
+    if(!P.date&&/^\d{4}-\d{2}-\d{2}$/.test(t)){ P.date=t; continue; }
+    const dh=/^(.+?)\s*-\s*\((\d+)\s*sets?\)\s*$/i.exec(t);
+    if(dh){ const raw=dh[1].trim(); const w=/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)\b\s*/i.exec(raw); const nm=ctTitle((w?raw.slice(w[0].length):raw).replace(/^[\s:\u2013\u2014-]+/,''));
+      const kind=/^rest\b/i.test(nm)?'rest':(!w&&/\b(abs|core)\b/i.test(nm))?'abs':(!w&&/stretch/i.test(nm))?'stretch':'lift'; const fq=/(\d+)\s*x\s*(?:a\s*)?week/i.exec(raw);
+      day={raw,wd:w?CT_WD[w[1].toLowerCase()]:null,name:kind==='rest'?'Rest':nm.replace(/\s*\d+\s*x\s*(?:a\s*)?weekly?\s*$/i,'').trim(),kind,sets:+dh[2],per:fq?+fq[1]:null,rows:[]}; P.days.push(day); row=null; cols=null; continue; }
+    if(/^exercise\b/i.test(t)&&/\btype\b/i.test(t)&&/\bsets\b/i.test(t)){ cols=ctCols(r,[['n','Exercise'],['ty','Type'],['s','Sets'],['r','Reps'],['te','Tempo'],['re','Rest'],['no','Notes']]); continue; }
+    if(!day||!cols) continue;
+    const c=ctCells(r,cols);
+    const open=row&&row.cur&&/\b(straight|single|double|triple|tri|super|giant|drop|pulse|warm[\s-]?up|rest[\s-]?pause)$/i.test(row.cur.type.trim());
+    if(c.ty&&!open&&!/^sets?$/i.test(c.ty.trim())){ const sub={type:c.ty,sets:c.s||'',reps:c.r||'',tempo:c.te||'',rest:c.re||'',notes:c.no||''};
+      if(!c.n&&row){ row.subs.push(sub); row.cur=sub; } else { row={name:c.n||'',subs:[sub],cur:sub}; day.rows.push(row); } }
+    else if(row){ const s=row.cur; if(c.n) row.name=ctJoin(row.name,c.n); ['ty:type','s:sets','r:reps','te:tempo','re:rest','no:notes'].forEach(p=>{ const [k,f]=p.split(':'); if(c[k]) s[f]=ctJoin(s[f],c[k]); }); } }
+  P.days.forEach(d=>{ d.rows=d.rows.filter(r=>r.name); d.rows.forEach(r=>{ delete r.cur; r.name=r.name.replace(/([A-Za-z])[-\u2010\u2011]\s+(?=[A-Za-z])/g,'$1-').replace(/\s{2,}/g,' ').trim(); r.subs.forEach(s=>{ s.type=s.type.replace(/\s+/g,' ').trim(); }); }); });
+  return P; }
+/* ---- cardio PDF: a heading per block ("Stairs 5X weekly"), then amount / type / timing / notes ---- */
+function ctCardio(lines){ const C={title:'',date:'',items:[]}; let head='', cols=null, it=null, prev=null; const isHd=r=>!!r&&/^exercise\b/i.test(r.t)&&/\bamount\b/i.test(r.t);
+  for(let li=0;li<lines.length;li++){ const r=lines[li]; const t=r.t; if(isHd(lines[li+1])){ prev=r; continue; }
+    if(/^generated? by\b/i.test(t)) continue;
+    if(!C.title&&r.h>=15){ C.title=ctTitle(t); continue; }
+    if(!C.date&&/^\d{4}-\d{2}-\d{2}$/.test(t)){ C.date=t; continue; }
+    if(isHd(r)){ cols=ctCols(r,[['n','Exercise'],['a','Amount'],['ty','Type'],['ti','Timing'],['no','Notes']]); head=prev?prev.t:''; it=null; prev=r; continue; }
+    prev=r; if(!cols) continue; const c=ctCells(r,cols);
+    if(c.ty){ const fq=/(\d+)\s*x\s*(?:a\s*)?week/i.exec(head); const daily=/daily|every\s*day/i.test(head);
+      it={head:ctTitle(head.replace(/\s*\d+\s*x\s*(?:a\s*)?weekly?\s*$/i,'')),name:c.n||'',amount:c.a||'',type:c.ty,timing:c.ti||'',notes:c.no||'',per:fq?+fq[1]:(daily?7:null)}; C.items.push(it); }
+    else if(it){ if(c.n) it.name=ctJoin(it.name,c.n); if(c.a) it.amount=ctJoin(it.amount,c.a); if(c.ti) it.timing=ctJoin(it.timing,c.ti); if(c.no) it.notes=ctJoin(it.notes,c.no); } }
+  C.items.forEach(i=>{ i.amount=i.amount.replace(/^(\d{4,})\s+steps$/i,(m,n)=>(+n).toLocaleString()+' steps'); i.label=i.name||(/steps?\b/i.test(i.amount)?'Steps':i.head)||'Cardio'; }); return C; }
+
+/* ---- coach lifts: the coach's exact names, kept as their own lifts. A name that is the same move as a BioNyx lift uses that lift,
+   so its history carries on. Others are added as new lifts that borrow muscles, injury notes and pattern from the closest BioNyx lift. ---- */
+const CX_MAP={'cable tricep pushdown':'tri-push','cable triceps pushdown':'tri-push','cable rope tricep pushdown':'tri-push','cable rope triceps pushdown':'tri-push','tricep pushdown':'tri-push',
+  'dumbbell lateral raise':'lat-raise','standing cable rope face pulls':'facepull','cable rope face pull':'facepull','face pull':'facepull','dumbbell bent over rear delt fly':'rear-fly',
+  'lying leg curl':'leg-curl','lying hamstrings curl':'leg-curl','leg extension':'leg-ext','seated hip abduction machine':'hip-abd','hip abduction machine':'hip-abd',
+  'hanging straight leg raises':'hang-raise','hanging leg raise':'hang-raise','hamstring stretch':'ham-stretch','cat yoga pose':'cat-cow','lying t spine mobility':'thoracic-rot',
+  'incline db chest press':'inc-db','incline dumbbell bench press':'inc-db','incline dumbbell press':'inc-db','seated plate loaded shoulder press machine':'plate-shoulder',
+  'cable overhead triceps extension with rope':'oh-tri','cable rope overhead triceps extension':'oh-tri','cable wide grip lat pulldown':'lat-pd','lat pulldown':'lat-pd','cable lat pulldown':'lat-pd',
+  'incline cable lat pullover':'cable-pullover','alternating dumbbell hammer curl':'ham-curl','dumbbell hammer curl':'ham-curl','hammer curl':'ham-curl','cable straight back seated row':'cable-row','seated cable row':'cable-row',
+  'dumbbell hammer grip incline bench two arm row':'cs-row','incline leg press':'leg-press','leg press':'leg-press','high pulley cable chest flyes':'cable-fly','cable crossover':'cable-fly',
+  'barbell bench press':'bench','bench press':'bench','barbell squat':'squat','back squat':'squat','deadlift':'deadlift','romanian deadlift':'rdl','barbell curl':'bb-curl','dumbbell bicep curl':'db-curl','dumbbell curl':'db-curl',
+  'standing calf raise':'calf-raise','hip thrust':'hip-thrust','barbell hip thrust':'hip-thrust','plank':'plank','pull up':'pullup','pullup':'pullup','dumbbell row':'db-row','single arm dumbbell row':'db-row','barbell row':'bb-row','bent over barbell row':'bb-row',
+  'seated dumbbell shoulder press':'db-shoulder','overhead press':'ohp','barbell shoulder press':'ohp','dips':'dip','dip':'dip','push up':'pushup','walking lunge':'lunge','bulgarian split squat':'bss','goblet squat':'goblet','front squat':'front-sq','cable crunch':'cable-crunch','ab wheel rollout':'ab-wheel'};
+const CX_BASE=[[/hamstring stretch/,'ham-stretch'],[/t spine|thoracic|rotation stretch/,'thoracic-rot'],[/back stretch|cat\b|yoga|child/,'cat-cow'],[/stretch|mobility/,'thoracic-rot'],
+  [/mountain climber/,'plank'],[/knee raise|leg raise|toes to bar/,'hang-raise'],[/side plank|oblique|elbow to knee/,'side-plank'],[/crunch|sit up/,'cable-crunch'],[/plank/,'plank'],
+  [/hack squat|squat/,'squat'],[/leg press/,'leg-press'],[/leg curl|hamstrings? curl/,'leg-curl'],[/leg extension/,'leg-ext'],[/abduct/,'hip-abd'],[/calf/,'calf-raise'],[/lunge|split squat|step up/,'lunge'],[/deadlift|rdl|good morning/,'rdl'],[/hip thrust|glute bridge/,'hip-thrust'],
+  [/shrug/,'shrug'],[/face pull/,'facepull'],[/rear delt|reverse fly/,'rear-fly'],[/lateral (shoulder )?raise|side raise/,'lat-raise'],[/shoulder press|overhead press|military/,'db-shoulder'],
+  [/pullover/,'cable-pullover'],[/pulldown|pull down|pull up|pullup|chin up/,'lat-pd'],[/upright row/,'lat-raise'],[/\brow\b/,'cable-row'],
+  [/pushdown|push down/,'tri-push'],[/overhead.*tricep|skull|tricep.*extension|kickback.*tricep/,'oh-tri'],[/\bdips?\b/,'dip'],
+  [/hammer/,'ham-curl'],[/curl/,'db-curl'],[/pec dec|pec deck|fly|flye/,'cable-fly'],[/incline.*(press|bench)/,'inc-db'],[/close grip.*(press|bench)/,'cg-bench'],[/chest press|bench press|\bpress\b/,'bench'],[/push up|pushup/,'pushup']];
+function cxNorm(s){ return String(s||'').toLowerCase().replace(/\bdb\b/g,'dumbbell').replace(/\bbb\b/g,'barbell').replace(/\btriceps?\b/g,'tricep').replace(/\bflyes?\b/g,'fly').replace(/[^a-z0-9]+/g,' ').replace(/\b(\w+?[^s\s])s\b/g,'$1').trim(); }
+let CX_MAPN=null; function cxMap(){ if(!CX_MAPN){ CX_MAPN={}; Object.keys(CX_MAP).forEach(k=>{ CX_MAPN[cxNorm(k)]=CX_MAP[k]; }); } return CX_MAPN; }
+function cxEquip(n){ const s=n.toLowerCase();
+  if(/smith/.test(s)) return ['Smith machine','smith-machine']; if(/pec.?d[ae]c/.test(s)) return ['Machine','pec-deck']; if(/hack squat/.test(s)) return ['Machine','hack-squat']; if(/t-?bar/.test(s)) return ['Machine','t-bar-row'];
+  if(/preacher/.test(s)) return [/cable/.test(s)?'Cable':'Dumbbell','preacher-bench']; if(/plate.?loaded/.test(s)&&/pulldown|pull down/.test(s)) return ['Machine','lat-pulldown']; if(/plate.?loaded/.test(s)&&/shoulder/.test(s)) return ['Machine','shoulder-press-plate'];
+  if(/machine/.test(s)&&/chest press|press/.test(s)) return ['Machine','chest-press']; if(/row machine|machine.*row/.test(s)) return ['Machine','lever-machine']; if(/leg press/.test(s)) return ['Machine','leg-press']; if(/abduct/.test(s)) return ['Machine','hip-abduction'];
+  if(/\bband\b/.test(s)) return ['Band','band-tube']; if(/\bsz\b|ez.?bar/.test(s)&&/cable/.test(s)) return ['Cable','cable']; if(/\bsz\b|ez.?bar/.test(s)) return ['EZ bar','ez-bar']; if(/cable|pulley|rope/.test(s)) return ['Cable','cable'];
+  if(/dumbbell|\bdb\b/.test(s)) return ['Dumbbell','dumbbell']; if(/barbell|bench press/.test(s)) return ['Barbell',/incline/.test(s)?'bench-adjustable':'bench-flat']; if(/machine/.test(s)) return ['Machine','lever-machine'];
+  if(/hanging/.test(s)) return ['Bodyweight','dip-station']; if(/stretch|mobility|yoga|plank|climber|crunch/.test(s)) return ['Bodyweight','mat']; return ['Bodyweight','mat']; }
+function cxStore(){ if(!Array.isArray(store.coachEx)) store.coachEx=[]; return store.coachEx; }
+function cxReg(r){ if(!r||!r.id||!r.name) return; const base=exById(r.base)||exById('plank'); let e=exById(r.id);
+  if(!e){ e={id:r.id,name:r.name,pattern:base?base.pattern:'push',type:base?base.type:'compound',muscle:base?base.muscle:'',equip:r.equip||'',mg:base&&base.mg?base.mg.slice():['core'],coach:1}; T.exercises.push(e); }
+  try{ if(base&&!FM_EX[r.id]){ const m=fmMuscles(base); FM_EX[r.id]={p:m.p.slice(),s:m.s.slice()}; } }catch(err){}
+  try{ if(r.eqk&&typeof XEQ_EX!=='undefined') XEQ_EX[r.id]=r.eqk; }catch(err){}
+  try{ Object.keys(HC_LOAD||{}).forEach(a=>{ const L=HC_LOAD[a]; if(Array.isArray(L)&&L.includes(r.base)&&!L.includes(r.id)) L.push(r.id); }); }catch(err){}
+  try{ if(typeof XN_NOGEN!=='undefined') XN_NOGEN.add(r.id); }catch(err){}
+  try{ if(typeof XRX_TIMED!=='undefined'){ if(r.timed){ if(XRX_TIMED instanceof Set) XRX_TIMED.add(r.id); else if(Array.isArray(XRX_TIMED)&&!XRX_TIMED.includes(r.id)) XRX_TIMED.push(r.id); } else if(XRX_TIMED instanceof Set) XRX_TIMED.delete(r.id); } }catch(err){}
+  try{ Object.keys(INJURY_MAP||{}).forEach(k=>{ const m=INJURY_MAP[k]; if(m&&Array.isArray(m.avoidEx)&&m.avoidEx.includes(r.base)&&!m.avoidEx.includes(r.id)) m.avoidEx.push(r.id); }); }catch(err){} }
+function cxId(name){ const k=cxNorm(name); if(!k) return null; const M=cxMap(); if(M[k]&&exById(M[k])) return M[k];
+  const hit=T.exercises.find(e=>cxNorm(e.name)===k); if(hit) return hit.id;
+  let id='co-'+k.replace(/\s+/g,'-').slice(0,48); const same=x=>x&&cxNorm(x.name)===k; if(exById(id)&&!same(exById(id))){ let h=0; for(const ch of k) h=(h*31+ch.charCodeAt(0))>>>0; id=id.slice(0,42)+'-'+h.toString(36).slice(0,5); } if(exById(id)) return id;
+  let base=null; for(const [re,b] of CX_BASE){ if(re.test(k)&&exById(b)){ base=b; break; } }
+  const [eq,eqk]=cxEquip(name); const nm=String(name).replace(/\s+/g,' ').trim(); const r={id,name:nm,base:base||'plank',equip:eq,eqk};
+  const L=cxStore(); if(!L.some(x=>x.id===id)) L.push(r); cxReg(r); return id; }
+try{ const _cxMC=mergeCustom; mergeCustom=function(){ const r=_cxMC.apply(this,arguments); try{ cxStore().forEach(cxReg); }catch(err){} return r; }; }catch(err){}
+try{ cxStore().forEach(cxReg); }catch(err){}
+
+/* ---- the coach's numbers on each lift ---- */
+function cxNum(s){ const m=String(s||'').match(/\d+(?:\.\d+)?/g); return m?m.map(Number):[]; }
+function cxRestSec(s){ const v=String(s||'').toLowerCase(); const n=cxNum(v); if(!n.length) return null; const a=n.length>1?(n[0]+n[1])/2:n[0];
+  if(/sec/.test(v)) return Math.round(a); if(/min/.test(v)) return Math.round(a*60); return a<=5?Math.round(a*60):Math.round(a); }
+function cxPart(s){ const bits=[]; const sets=String(s.sets||'').trim(), reps=String(s.reps||'').replace(/\s+/g,' ').trim();
+  if(sets||reps) bits.push((sets?sets+(reps?' × ':' sets'):'')+(reps?reps.replace(/\bsecs?\b/i,'sec'):'')); if(s.type&&!/^straight/i.test(s.type)) bits.push(s.type);
+  if(s.tempo) bits.push('tempo '+s.tempo); const rs=cxRestSec(s.rest); if(rs) bits.push('rest '+(rs>=60?(rs%60?Math.floor(rs/60)+':'+String(rs%60).padStart(2,'0'):rs/60+' min'):rs+' s')); return bits.join(' · ')+(s.notes?' – '+s.notes:''); }
+function cxRx(subs){ let sets=0; subs.forEach(s=>{ const n=cxNum(s.sets); sets+=n.length?n[0]:0; }); const first=subs.find(s=>/top set/i.test(s.notes||''))||subs.find(s=>!/^\s*(\d+|one|two|three)?\s*warm[\s-]?up/i.test(s.notes||'')&&!/warm[\s-]?up/i.test(s.type||''))||subs[0];
+  const rn=/sec/i.test(first.reps||'')?[]:cxNum(first.reps); const reps=rn.length===1?[rn[0],rn[0]]:rn.length>=2&&rn[1]>=rn[0]?[rn[0],rn[1]]:null;
+  const short=subs.map(s=>{ const st=String(s.sets||'').trim(), rp=String(s.reps||'').replace(/\bsecs?\b/i,'sec').trim(); return (st&&rp?st+'\u00d7'+rp:st?st+' sets':rp); }).filter(Boolean).join(' + ')+(subs[0]&&subs[0].type&&!/^straight/i.test(subs[0].type)?' \u00b7 '+subs[0].type.replace(/\s*set$/i,''):'');
+  return {sets:sets||null,reps,rest:cxRestSec(first.rest),tempo:first.tempo||'',note:subs.map(cxPart).join('\n'),short,timed:subs.length>0&&subs.every(s=>/\b(sec|secs|seconds?|min|minutes?)\b/i.test(s.reps||''))}; }
+
+/* ---- apply a program: the week, each day's lifts in the coach's order, and the numbers on every lift ---- */
+const CP_IDX={mon:0,tue:1,wed:2,thu:3,fri:4,sat:5,sun:6};
+function cpWeek(P){ const slots=Array(7).fill(null); let cur=0; P.days.filter(d=>d.kind==='lift'||d.kind==='rest').forEach(d=>{ let i=d.wd!=null?CP_IDX[d.wd]:cur; while(i<7&&slots[i]&&d.wd==null) i++; if(i<7&&!slots[i]) slots[i]=d; cur=Math.min(6,i+1); });
+  return slots.map(d=>d||{name:'Rest',kind:'rest',rows:[]}); }
+function cpApply(P){ const old=store.coachProgram&&store.coachProgram.days?store.coachProgram:null; /* updating a coach program keeps what you had before the first one, for Undo */
+  const prev=old?old.prev:(store.program?JSON.parse(JSON.stringify(store.program)):null); const prevMeta=old&&old.prevMeta?Object.assign({},old.prevMeta):{};
+  const wk=cpWeek(P); const abs=P.days.find(d=>d.kind==='abs'); const str=P.days.find(d=>d.kind==='stretch'); const dayEx={}; const names=[]; const lifts={};
+  const absIds=abs?[...new Set(abs.rows.map(r=>cxId(r.name)).filter(Boolean))]:[]; const dayRx={}; const setNow=new Set(); const perId={};
+  wk.forEach(d=>{ if(d.kind!=='lift') return; let nm=d.name||'Workout'; while(names.includes(nm)&&dayEx[nm]) nm+=' B'; names.push(nm); d.key=nm; const ids=[];
+    const by={}; d.rows.forEach(r=>{ (by[r.name]=by[r.name]||[]).push(...r.subs); });
+    dayRx[nm]={};
+    Object.keys(by).forEach(n=>{ const id=cxId(n); if(!id) return; lifts[n]=id; if(!ids.includes(id)) ids.push(id);
+      const rx=cxRx(by[n]); dayRx[nm][id]={short:rx.short,note:rx.note}; (perId[id]=perId[id]||[]).push([nm,rx]); cxTimed(id,rx.timed); });
+    const nAbs=abs&&abs.per?abs.per:5; const liftDays=wk.filter(x=>x.kind==='lift').indexOf(d); if(absIds.length&&liftDays<nAbs) absIds.forEach(id=>{ if(!ids.includes(id)) ids.push(id); });
+    dayEx[nm]=ids; });
+  if(abs) abs.rows.forEach(r=>{ const id=cxId(r.name); if(!id) return; lifts[r.name]=id; const rx=cxRx(r.subs); (perId[id]=perId[id]||[]).push([abs.name||'Abs',rx]); cxTimed(id,rx.timed);
+    Object.keys(dayRx).forEach(dn=>{ if(dayEx[dn]&&dayEx[dn].includes(id)&&!dayRx[dn][id]) dayRx[dn][id]={short:rx.short,note:rx.note}; }); });
+  /* one set of numbers per lift: the first day's; when days differ, the note says which day is which */
+  Object.keys(perId).forEach(id=>{ const L=perId[id]; const rx=L[0][1]; exMeta(id); prevMeta[id]=prevMeta[id]||JSON.parse(JSON.stringify(store.exMeta[id]||{})); const m=store.exMeta[id]=store.exMeta[id]||{};
+    if(rx.sets) m.sets=Math.max(1,Math.min(10,rx.sets)); else delete m.sets; if(rx.reps) m.reps=rx.reps; else delete m.reps; if(rx.rest) m.rest=Math.max(15,Math.min(600,rx.rest));
+    const notes=[...new Set(L.map(x=>x[1].note))]; m.tempo=rx.tempo; m.note=notes.length>1?L.map(x=>x[0]+': '+x[1].note.replace(/\n/g,'; ')).join('\n'):rx.note; m.coach=P.date||1; setNow.add(id); });
+  if(old&&old.lifts) Object.values(old.lifts).forEach(id=>{ if(!setNow.has(id)&&store.exMeta[id]&&store.exMeta[id].coach){ if(prevMeta[id]) store.exMeta[id]=JSON.parse(JSON.stringify(prevMeta[id])); else { const m=store.exMeta[id]; ['sets','reps','tempo','note','coach'].forEach(k=>delete m[k]); } } });
+  const trainingDays=[...new Set(wk.filter(d=>d.kind==='lift').map(d=>d.key))];
+  store.program=Object.assign({},prev&&prev.split===P.title?{xpd:prev.xpd}:{},{exp:(prev&&prev.exp)||'advanced',goal:(prev&&prev.goal)||'size',days:trainingDays.length,split:P.title||'Coach program',
+    week:wk.map(d=>d.kind==='lift'?{name:d.key}:{name:'Rest',rest:true}),trainingDays,dayEx,dayRx,coach:{date:P.date||'',src:'pdf'}});
+  try{ trDayIdx=0; }catch(e){}
+  const t0=todayKey(); const prevWk=old&&old.prevWk?old.prevWk:((store.journal&&store.journal.plannedWk)||[]).filter(w=>w&&w.gp&&!w.done&&w.date>=t0).map(w=>Object.assign({},w));
+  store.coachProgram={title:P.title||'Coach program',date:P.date||'',days:P.days,lifts,stretch:str?str.rows.map(r=>({name:r.name,rest:(r.subs[0]||{}).rest||''})):[],at:new Date().toISOString(),prev,prevMeta,prevWk,xfilled:{},cardio:(store.coachProgram&&store.coachProgram.cardio)||null};
+  cpExtras(); saveStore(); try{ logRevision('training','Imported '+(P.title||'a coach program')+' from your coach ('+trainingDays.length+' training days)'); }catch(e){} }
+function cpUndo(){ const c=store.coachProgram; if(!c) return; if(!confirm('Go back to the program you had before '+c.title+'?\n\nYour logged sets stay.')) return;
+  store.program=c.prev||null; Object.keys(c.prevMeta||{}).forEach(id=>{ store.exMeta[id]=c.prevMeta[id]; }); const cardio=c.cardio; delete store.coachProgram; if(cardio) store.coachProgram={cardio,cardioOnly:1,xfilled:{}};
+  ensureJournal(); const J=store.journal; J.plannedWk=(J.plannedWk||[]).filter(w=>!(w&&w.cp&&!w.done&&w.date>=todayKey())); const have=new Set(J.plannedWk.map(w=>w.id)); (c.prevWk||[]).forEach(w=>{ if(!have.has(w.id)) J.plannedWk.push(w); }); if(cardio) cpExtras(); saveStore();
+  try{ renderTraining(); }catch(e){} closeSheet('xsheet'); toast('Back to your previous program'); }
+/* ---- planned extras for the coming week: stretches every day, cardio on its days. Older preloaded extras still to come are replaced. ---- */
+function cpExtras(topUp){ ensureJournal(); const J=store.journal; const t=todayKey(); const c=store.coachProgram; if(!c) return 0; c.xfilled=c.xfilled||{};
+  if(!topUp){ J.plannedWk=(J.plannedWk||[]).filter(w=>!(w&&!w.done&&w.date>=t&&/^\d{4}-/.test(w.date)&&(w.cp||(w.gp&&(c.days||c.cardio))))); Object.keys(c.xfilled).forEach(d=>{ if(d>=t) delete c.xfilled[d]; }); }
+  const days=[]; const t0=parseLocal(t); for(let i=0;i<7;i++){ const ds=fmtLocal(new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i)); if(!c.xfilled[ds]) days.push(ds); } if(!days.length) return 0;
+  const wkStart=ds=>{ const d=parseLocal(ds); d.setDate(d.getDate()-((d.getDay()+6)%7)); return fmtLocal(d); };
+  const restOn=ds=>{ try{ const P=store.program; if(P&&Array.isArray(P.week)&&P.week.length===7){ const d=P.week[(parseLocal(ds).getDay()+6)%7]; return !!(d&&d.rest); } }catch(e){} return false; };
+  const add=(date,name,note)=>{ if(J.plannedWk.some(w=>w&&w.cp&&w.date===date&&w.name===name)) return; J.plannedWk.push({id:uid(),date,name,note:note||'',done:false,cp:true}); };
+  const st=c.stretch||[]; if(st.length) days.forEach(ds=>add(ds,'Daily stretches',st.map(s=>s.name+(s.rest?' ('+cxRestSec(s.rest)+' s)':'')).join(', ')));
+  ((c.cardio&&c.cardio.items)||[]).forEach(it=>{ const per=it.per||7; const note=[it.amount,it.type&&it.type.toUpperCase(),it.timing,it.notes].filter(Boolean).join(' · ');
+    const cnt={}; J.plannedWk.forEach(w=>{ if(w&&w.cp&&w.name===it.label) cnt[wkStart(w.date)]=(cnt[wkStart(w.date)]||0)+1; });
+    days.forEach(ds=>{ const k=wkStart(ds); if(per>=7||(!restOn(ds)&&(cnt[k]||0)<per)){ add(ds,it.label,note); cnt[k]=(cnt[k]||0)+1; } }); });
+  days.forEach(ds=>{ c.xfilled[ds]=1; }); return days.length; }
+function cxTimed(id,on){ const r=cxStore().find(x=>x.id===id); if(!r) return; r.timed=!!on; cxReg(r); }
+try{ const _cpRJ=renderJournal; renderJournal=function(){ try{ if(store.coachProgram&&cpExtras(true)) saveStore(); }catch(e){} return _cpRJ.apply(this,arguments); }; }catch(err){}
+try{ const _cpRT=renderTraining; renderTraining=function(){ try{ if(store.coachProgram&&cpExtras(true)) saveStore(); }catch(e){} return _cpRT.apply(this,arguments); }; }catch(err){}
+function cpCardioApply(C){ store.coachProgram=store.coachProgram||{cardioOnly:1,xfilled:{}}; store.coachProgram.cardio=C; cpExtras(); saveStore(); try{ logRevision('training','Imported '+(C.title||'a cardio plan')+' from your coach'); }catch(e){} }
+
+/* ---- coach plans sheet: program and cardio sections ---- */
+function ctMoreSecs(){ const c=store.coachProgram; if(!c) return ''; let h='';
+  if(c.days){ const P=store.program; const wk=(P&&P.week)||[]; const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+    h+=`<div class="xsec">Training program</div><div class="cdhd"><b>${esc(c.title)}</b><small>${c.date?'From your coach, '+esc(lhFmt(c.date))+' · ':''}${(P&&P.days)||0} training days</small></div>
+      <div class="cpweek">${wk.map((d,i)=>`<div class="cpd ${d.rest?'rest':''}"><b>${DN[i]}</b><span>${esc(d.rest?'Rest':d.name)}</span><small>${d.rest?'':((P.dayEx[d.name]||[]).length+' lifts')}</small></div>`).join('')}</div>
+      <div class="lhbtm cdacts"><button class="xbtn ghost" onclick="cpPrint()">${xi('note')}Print program</button><button class="xbtn ghost" onclick="cpUndo()">Undo import</button></div>`; }
+  if(c.cardio&&c.cardio.items&&c.cardio.items.length) h+=`<div class="xsec">Cardio</div>${c.cardio.items.map(it=>`<div class="cpc"><b>${esc(it.label)}</b><small>${esc([it.per&&it.per<7?it.per+'× a week':'Every day',it.amount,it.type&&it.type.toUpperCase(),it.timing].filter(Boolean).join(' · '))}</small>${it.notes?`<p>${esc(it.notes)}</p>`:''}</div>`).join('')}<div class="lhbtm cdacts"><button class="xbtn ghost" onclick="cpCardioRemove()">Remove cardio</button></div>`;
+  return h; }
+function cpCardioRemove(){ const c=store.coachProgram; if(!c||!c.cardio) return; if(!confirm('Remove '+(c.cardio.title||'the cardio plan')+'?\n\nPlanned cardio still to come is cleared.')) return; const names=c.cardio.items.map(i=>i.label);
+  ensureJournal(); store.journal.plannedWk=store.journal.plannedWk.filter(w=>!(w&&w.cp&&!w.done&&w.date>=todayKey()&&names.includes(w.name))); c.cardio=null; if(c.cardioOnly) delete store.coachProgram; saveStore(); cdSheet(); toast('Cardio plan removed'); }
+/* ---- importer hook for program and cardio PDFs ---- */
+async function ctImportMore(kind,lines,f,say){
+  if(kind==='program'){ const P=ctProgram(lines); const n=P.days.reduce((s,d)=>s+d.rows.length,0); if(!n){ say('No exercises found in that PDF.'); return true; }
+    const c=store.coachProgram; if(store.program&&!confirm(`Use ${P.title||'this program'} as your training program?\n\nIt replaces your current plan. Your logged sets stay, and you can undo it from Coach plans.`)){ say(''); return true; }
+    cpApply(P); try{ closePlanImport(); }catch(e){} cdSheet(); toast(`Imported ${store.program.days} training days, ${Object.keys(store.coachProgram.lifts).length} lifts`); try{ renderTraining(); }catch(e){} return true; }
+  if(kind==='cardio'){ const C=ctCardio(lines); if(!C.items.length){ say('No cardio found in that PDF.'); return true; } cpCardioApply(C); try{ closePlanImport(); }catch(e){} cdSheet(); toast(`Imported ${C.items.length} cardio item${C.items.length>1?'s':''}`); return true; }
+  return false; }
+
+/* ---- print the program: a week page, then a page per day with boxes to write each set's weight for four weeks ---- */
+function cpPrint(){ const c=store.coachProgram, P=store.program; if(!c||!c.days||!P) return; let el=document.getElementById('lhprint'); if(!el){ el=document.createElement('div'); el.id='lhprint'; document.body.appendChild(el); }
+  const DN=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']; const wk=cpWeek({days:c.days}); const abs=c.days.find(d=>d.kind==='abs');
+  const boxes=n=>Array.from({length:Math.max(1,Math.min(6,n||1))},()=>'<span class="bx"></span>').join('');
+  const dayRows=d=>{ const seen=[]; return d.rows.map(r=>{ const id=c.lifts[r.name]; const e=id?exById(id):null; const mus=e?(e.muscle||''):''; const first=!seen.includes(r.name); seen.push(r.name);
+      return r.subs.map((s,j)=>{ const n=cxNum(s.sets)[0]||1; return `<tr class="${j?'sub':''}"><td class="ex">${j?'':`<b>${esc(r.name)}</b>${first&&mus?`<small>${esc(mus)}</small>`:''}`}</td><td>${esc(s.type.replace(/\s*set$/i,''))}</td><td class="c">${esc(s.sets||'–')}</td><td class="c">${esc(s.reps||'–')}</td><td>${esc(s.tempo||'')}</td><td class="c">${esc(s.rest||'')}</td><td class="no">${esc(s.notes||'')}</td>${[1,2,3,4].map(()=>`<td class="wk">${boxes(n)}</td>`).join('')}</tr>`; }).join(''); }).join(''); };
+  const head=`<thead><tr><th>Exercise</th><th>Type</th><th class="c">Sets</th><th class="c">Reps</th><th>Tempo</th><th class="c">Rest</th><th>Notes</th><th class="wk">Wk 1</th><th class="wk">Wk 2</th><th class="wk">Wk 3</th><th class="wk">Wk 4</th></tr></thead>`;
+  const cardio=(c.cardio&&c.cardio.items)||[];
+  const ov=`<table class="pw"><thead><tr>${DN.map(d=>`<th>${d.slice(0,3)}</th>`).join('')}</tr></thead><tbody><tr>${wk.map(d=>`<td>${d.kind==='lift'?`<b>${esc(d.name)}</b><br>${d.rows.length} exercises · ${d.sets||''} sets`:'<i>Rest</i>'}</td>`).join('')}</tr></tbody></table>`;
+  const pages=wk.map((d,i)=>d.kind!=='lift'?'':`<div class="pg"><h2>${DN[i]} · ${esc(d.name)}</h2><p class="pn">${d.rows.length} exercises · ${d.sets||''} sets. Write the weight you used in a box for each set.</p><table class="pp">${head}<tbody>${dayRows(d)}</tbody></table>
+</div>`).join('')+(abs&&abs.rows.length?`<div class="pg"><h2>${esc(abs.name)} · ${abs.per||5}× a week</h2><p class="pn">After your workout on ${abs.per||5} training days.</p><table class="pp">${head}<tbody>${dayRows(abs)}</tbody></table></div>`:'');
+  el.innerHTML=`<div class="ph"><h1>${esc(c.title)}</h1><p>${c.date?'From your coach, '+esc(lhFmt(c.date))+'. ':''}Printed ${esc(lhFmt(todayKey()))} from BioNyx.</p></div>
+    <h2>The week</h2>${ov}
+    ${cardio.length?`<h2>Cardio</h2><ul class="pc">${cardio.map(it=>`<li><b>${esc(it.label)}</b> – ${esc([it.per&&it.per<7?it.per+'× a week':'every day',it.amount,it.type&&it.type.toUpperCase(),it.timing].filter(Boolean).join(', '))}${it.notes?'. '+esc(it.notes):''}</li>`).join('')}</ul>`:''}
+    ${(c.stretch||[]).length?`<h2>Daily stretches</h2><p>${c.stretch.map(s=>esc(s.name)+(s.rest?' ('+cxRestSec(s.rest)+' s)':'')).join(' · ')}</p>`:''}
+    <h2>Set types</h2><p class="pn">Drop set: go straight to a lighter weight with no rest. Pulse set: one partial rep, then one full rep; only the full reps count. Tri set: three back-to-back sets with no rest in between. Tempo: seconds down and up on each rep.</p>
+    ${pages}`;
+  let pg=document.getElementById('cp-page'); if(!pg){ pg=document.createElement('style'); pg.id='cp-page'; document.head.appendChild(pg); } pg.textContent='@page{size:landscape;margin:10mm}';
+  document.documentElement.classList.add('lhprinting','cdprinting','cpprinting'); const done=()=>{ document.documentElement.classList.remove('lhprinting','cdprinting','cpprinting'); pg.textContent=''; };
+  try{ window.addEventListener('afterprint',done,{once:true}); }catch(e){}
+  let t0=Date.now(); try{ window.print(); }catch(e){} if(Date.now()-t0<80){ setTimeout(()=>{ done(); toast('Printing isn’t available here. Open BioNyx in Safari or Chrome to print.'); },50); } }
+/* a single rep target reads "6 reps", not "6–6 reps" */
+function cxRepFix(root){ try{ const w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT); let n; while((n=w.nextNode())){ if(/(\d+)[\u2013-]\1\s*reps/.test(n.nodeValue)) n.nodeValue=n.nodeValue.replace(/\b(\d+)[\u2013-]\1(\s*reps)/g,'$1$2'); } }catch(e){} }
+function cxDayLines(){ try{ const P=store.program; if(!P||!P.dayRx) return; const host=document.getElementById('training-body'); if(!host) return; const dn=(P.trainingDays||[])[trDayIdx]; const R=P.dayRx[dn]; if(!R) return;
+    host.querySelectorAll('.trx[onclick*="uxCardTap"]').forEach(card=>{ const m=/uxCardTap\('([^']+)'\)/.exec(card.getAttribute('onclick')||''); const rx=m&&R[m[1]]; if(!rx||!rx.short||card.querySelector('.cxline')) return;
+      const nm=[...card.querySelectorAll('*')].reverse().find(e=>e.children.length===0&&/\bsets?\b/.test(e.textContent)); const at=nm||card;
+      at.insertAdjacentHTML(nm?'afterend':'beforeend',`<small class="cxline">Coach: ${esc(rx.short)}</small>`); }); }catch(e){} }
+try{ const _cxRT=renderTraining; renderTraining=function(){ const r=_cxRT.apply(this,arguments); cxRepFix(document.getElementById('training-body')); cxDayLines(); return r; }; }catch(err){}
+/* ==== /X570 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
