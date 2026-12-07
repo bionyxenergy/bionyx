@@ -4412,12 +4412,49 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
 .lswr .lswdel{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 18px;border:0;border-radius:16px;background:#c8313b;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;z-index:0}
 .lswr .lswdel .xi{width:20px;height:20px;color:#fff}
 .lswr.far .lswdel{background:#a8222c}
+.lswr .lswdel span{white-space:nowrap}
 .lswr:not(.open):not(.drag):not(.gone) .lswdel{visibility:hidden}
 .lswr .lhrow{position:relative;z-index:1;transition:transform .2s ease;touch-action:pan-y pinch-zoom;will-change:transform}
 .lswr.drag .lhrow{transition:none}
 .lswr.gone{transition:opacity .18s ease;opacity:.4}
 .lswhint{margin:-2px 2px 8px;font-size:13px;color:var(--mut)}
 @media (prefers-reduced-motion:reduce){.lswr .lhrow{transition:none}}
+.ctbody .xsec{margin-top:16px}
+.cdhd{display:flex;flex-direction:column;gap:2px;margin-bottom:4px}.cdhd b{font-size:17px}.cdhd small{color:var(--mut);font-size:13px}
+.cdrow{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.cdday{display:flex;flex-direction:column;gap:2px;min-width:64px}.cdday b{font-size:15px}
+.cdci{color:var(--gold-ink);font-weight:700;font-size:12px}
+.cdrest{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mut);min-height:44px;cursor:pointer}
+.cdrest input{width:24px;height:24px;margin:0}
+.cdseg{display:flex;gap:6px;flex-wrap:wrap;justify-self:end}
+.cdseg button{min-width:48px;min-height:44px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font:inherit;font-weight:700}
+.cdseg button.on{background:var(--bio);border-color:var(--bio);color:var(--c1-on-bio,#032018)}
+.cdsub{grid-column:1/-1;color:var(--mut);font-size:12.5px}
+.cdd,.cdpaste{border:1px solid var(--line);border-radius:14px;background:var(--card2);padding:0 12px;margin:8px 0}
+.cdd>summary,.cdpaste>summary{cursor:pointer;min-height:44px;padding:10px 0;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.cdd>summary small{color:var(--mut);font-size:12.5px}
+.cdm{padding:8px 0;border-top:1px solid var(--line)}.cdm>b{display:block;font-size:14px;margin-bottom:4px}
+.cdf{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0}.cdf span:last-child{color:var(--mut);white-space:nowrap}
+.cdrule{font-size:13px;color:var(--mut);padding:8px 0;border-top:1px solid var(--line)}
+.cdpaste textarea{width:100%;box-sizing:border-box;min-height:72px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);padding:10px;font:inherit;margin-bottom:8px}
+.cdpaste .xbtn{margin-bottom:12px}
+.cdacts{margin-top:12px}
+.cdbar{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-height:52px;padding:10px 14px;margin:0 0 10px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);text-align:left;font:inherit;cursor:pointer}
+.cdbar small{color:var(--mut);font-size:12.5px}
+@media print{html.cdprinting #lhprint{font:11.5px/1.4 Arial,sans-serif}
+ html.cdprinting #lhprint h1{font-size:22px;margin:0 0 2px}html.cdprinting #lhprint h2{font-size:16px;margin:14px 0 6px;border-bottom:2px solid #000;padding-bottom:3px}
+ html.cdprinting #lhprint .ph p{margin:0 0 8px;color:#333}
+ html.cdprinting #lhprint .pg{page-break-before:always}
+ html.cdprinting #lhprint .pt{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:6px 8px;border:1px solid #000;border-radius:6px;margin:0 0 8px}html.cdprinting #lhprint .pt>b{font-size:18px}
+ html.cdprinting #lhprint .pm{page-break-inside:avoid;margin:0 0 8px}html.cdprinting #lhprint .pm h3{font-size:13px;margin:6px 0 3px}html.cdprinting #lhprint .pm h3 i{font-weight:400}
+ html.cdprinting #lhprint table{width:100%;border-collapse:collapse}html.cdprinting #lhprint th,html.cdprinting #lhprint td{border-bottom:1px solid #bbb;padding:3px 5px;text-align:left}
+ html.cdprinting #lhprint th{border-bottom:1.5px solid #000;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}
+ html.cdprinting #lhprint td:nth-child(n+4),html.cdprinting #lhprint th:nth-child(n+4){text-align:right;width:42px}
+ html.cdprinting #lhprint .ck{width:16px;text-align:center}html.cdprinting #lhprint tr.tot td{font-weight:700;border-bottom:1.5px solid #000}
+ html.cdprinting #lhprint .pw td,html.cdprinting #lhprint .pw th{text-align:center!important;width:auto!important;border:1px solid #999}
+ html.cdprinting #lhprint .ps{columns:2;list-style:none;padding:0;margin:0}html.cdprinting #lhprint .ps li{padding:2px 0}
+ html.cdprinting #lhprint .pn{font-style:italic;margin:0 0 6px}}
+@media print{html.cdprinting,html.cdprinting body{background:#fff!important}html.cdprinting #lhprint .pm table{table-layout:fixed}html.cdprinting #lhprint .pm td:nth-child(2),html.cdprinting #lhprint .pm th:nth-child(2){width:46%}html.cdprinting #lhprint .pm td:nth-child(3),html.cdprinting #lhprint .pm th:nth-child(3){width:20%}}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7689,7 +7726,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.55.1';
+const APP_VERSION='3.56.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13319,6 +13356,8 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.56.0',d:'2026-12-07',items:[['new','Coach plans: import the meal plan PDF your coach sends, with every food, amount and macro'],['new','A weekly diet schedule fills each day\u2019s meals in Fuel, and paste your coach\u2019s message to set it'],['new','Rest-day rules from your coach, like moving a meal and swapping a food, are applied for you'],['new','Print your meal plan: each diet, the rest-day version, the week and a shopping list'],['imp','Lab results: swiping follows your finger at every text size, and a second finger cancels a swipe']]},
+  {v:'3.55.2',d:'2026-12-07',items:[['imp','Lab results: a short swipe shows Delete; a long swipe deletes only once the button says Release to delete, and pulling back cancels it']]},
   {v:'3.55.1',d:'2026-12-06',items:[['new','Lab results: swipe a test left to delete it, with Undo']]},
   {v:'3.55.0',d:'2026-12-06',items:[['new','Lab results track 11 more markers: IGF-1, prolactin, DHEA-S, PSA, ApoB, GGT, potassium, MCHC, RDW, free T3 and free T4'],['imp','Lab units are written the way labs write them, like ng/dL, mg/dL and U/L, and Low results show in orange instead of green'],['fix','Pasted reports are read like scanned ones, so Labcorp\u2019s \u201cTestosterone, Serum\u201d, other units and \u201c<0.2\u201d results work']]},
   {v:'3.54.3',d:'2026-12-06',items:[['fix','Lab reports: dates like 04/10/2026 on US reports are read month first'],['fix','Lab reports: results reported as below a limit, like LH <0.2, are filled in'],['fix','Lab reports: SHBG split over two lines, free testosterone ranges, \u201c< OR = 29\u201d and ranges on the next line are read'],['new','Choose several reports at once: each is saved as its own test, by date']]},
@@ -19891,7 +19930,9 @@ try{ const _x55T=parseText; parseText=function(txt){ const t=xIgfName(txt).repla
 /* ==== X551 batch-3.55.1: swipe a lab test left to delete it ==== */
 /* A short swipe opens a Delete button behind the row; a long swipe deletes straight away. Either way the toast offers Undo.
    Tapping elsewhere, or swiping back right, closes an open row. The Delete button inside a test still works with keys and screen readers. */
-const LSW_OPEN=96;
+const LSW_OPEN=96, LSW_FAR=0.7;
+function lswFar(w,on){ on=!!on; if(!!w._far===on) return; w._far=on; w.classList.toggle('far',on); const t=w.querySelector('.lswdel span'); if(t) t.textContent=on?'Release to delete':'Delete';
+  if(on){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} } }
 function lswSet(w,open){ if(!w) return; const r=w.querySelector('.lhrow'); const b=w.querySelector('.lswdel'); w._open=!!open; w.classList.toggle('open',!!open);
   if(r) r.style.transform=open?`translateX(-${LSW_OPEN}px)`:''; if(b){ b.tabIndex=open?0:-1; b.setAttribute('aria-hidden',open?'false':'true'); } }
 function lswCloseAll(except){ document.querySelectorAll('.lswr.open').forEach(o=>{ if(o!==except) lswSet(o,false); }); }
@@ -19902,13 +19943,13 @@ function lhDelNow(id){ const t=lhFind(id); if(!t) return; const i=store.labs.ind
   toastUndo('Deleted the test from '+lhFmt(lhDay(t)),'Undo',undo); }
 function lswBind(w){ const r=w.querySelector('.lhrow'); if(!r||w._b) return; w._b=1; let st=null; const W=()=>w.clientWidth||320;
   /* a second finger, a pinch or a cancelled touch puts the row back where it was; only one finger drives a swipe */
-  const abort=()=>{ if(!st) return; const s=st; st=null; w.classList.remove('drag','far'); if(s.h){ w._sw=Date.now(); lswSet(w,s.base<0); } };
-  r.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(!e.isPrimary||st){ abort(); return; } st={id:e.pointerId,x:e.clientX,y:e.clientY,base:w._open?-LSW_OPEN:0,dx:0,h:false}; });
+  const abort=()=>{ if(!st) return; const s=st; st=null; window.lswLive=null; w.classList.remove('drag'); lswFar(w,false); if(s.h){ w._sw=Date.now(); lswSet(w,s.base<0); } };
+  r.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(!e.isPrimary||st){ abort(); return; } st={id:e.pointerId,x:e.clientX,y:e.clientY,base:w._open?-LSW_OPEN:0,dx:0,h:false,k:(w.getBoundingClientRect().width/(w.clientWidth||1))||1}; window.lswLive=abort; });
   r.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x, dy=e.clientY-st.y;
     if(!st.h){ if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){ st.h=true; try{ r.setPointerCapture(e.pointerId); }catch(err){} lswCloseAll(w); w.classList.add('drag'); } else if(Math.abs(dy)>10){ st=null; return; } else return; }
-    st.dx=Math.max(-W(),Math.min(0,st.base+dx)); r.style.transform=`translateX(${st.dx}px)`; w.classList.toggle('far',st.dx<-W()*0.55); if(e.cancelable) e.preventDefault(); });
-  r.addEventListener('pointerup',e=>{ if(!st||e.pointerId!==st.id) return; const s=st; st=null; w.classList.remove('drag','far'); if(!s.h) return; w._sw=Date.now();
-    if(s.dx<-W()*0.55) lswGone(w); else lswSet(w,s.dx<-LSW_OPEN*0.5); });
+    st.dx=Math.max(-W(),Math.min(0,st.base+dx/st.k)); r.style.transform=`translateX(${st.dx}px)`; lswFar(w,st.dx<-W()*LSW_FAR); if(e.cancelable) e.preventDefault(); });
+  r.addEventListener('pointerup',e=>{ if(!st||e.pointerId!==st.id) return; const s=st; st=null; window.lswLive=null; w.classList.remove('drag'); if(!s.h){ lswFar(w,false); return; } w._sw=Date.now();
+    if(s.dx<-W()*LSW_FAR) lswGone(w); else { lswFar(w,false); lswSet(w,s.dx<-LSW_OPEN*0.5); } });
   r.addEventListener('pointercancel',e=>{ if(st&&e.pointerId===st.id) abort(); });
   /* a swipe is not a tap, and a tap on an open row just closes it */
   w.addEventListener('click',e=>{ if(!r.contains(e.target)) return; const swiped=w._sw&&Date.now()-w._sw<300; if(swiped||w._open||(window._lswEat&&Date.now()-window._lswEat<600)){ e.stopPropagation(); e.preventDefault(); window._lswEat=0; if(!swiped&&w._open) lswSet(w,false); } },true);
@@ -19918,8 +19959,198 @@ function lswWrap(host){ if(!host) return; host.querySelectorAll('.lhlist > .lhro
   const lst=host.querySelector('.lhlist'); if(lst&&!store.lswUsed&&lst.children.length&&!host.querySelector('.lswhint')) lst.insertAdjacentHTML('beforebegin','<p class="lswhint">Swipe a test left to delete it.</p>'); }
 try{ const _lswR=lhRender; lhRender=function(){ const r=_lswR.apply(this,arguments); try{ lswWrap(document.getElementById('labhist-body')); }catch(e){} return r; }; }catch(err){}
 /* a tap outside an open row closes it; if that tap was on another test, it only closes (it doesn't open that test too) */
-document.addEventListener('pointerdown',e=>{ const o=document.querySelector('.lswr.open'); if(o&&!o.contains(e.target)){ lswCloseAll(); window._lswEat=e.target&&e.target.closest&&e.target.closest('.lswr .lhrow')?Date.now():0; } },true);
+document.addEventListener('pointerdown',e=>{ if(!e.isPrimary&&window.lswLive){ try{ window.lswLive(); }catch(err){} } const o=document.querySelector('.lswr.open'); if(o&&!o.contains(e.target)){ lswCloseAll(); window._lswEat=e.target&&e.target.closest&&e.target.closest('.lswr .lhrow')?Date.now():0; } },true);
 /* ==== /X551 ==== */
+/* ==== X560 batch-3.56.0: coach PDFs, diet import, weekly diet schedule, rest-day rule, printable meal plan ==== */
+/* Coach apps export PDFs as tables (food / quantity / macros, or exercise / sets / reps). The PDF is read on the device with the same
+   reader as lab reports: every word keeps its position, so each word lands in the column under its header, and wrapped cells join up. */
+async function ctPdfLines(file){ const L=await lxPdfLib(); const buf=await file.arrayBuffer();
+  let doc; try{ doc=await L.getDocument({data:new Uint8Array(buf),isEvalSupported:false,disableFontFace:true}).promise; }
+  catch(e){ if(e&&e.name==='PasswordException') throw Object.assign(new Error('locked'),{lx:'locked'}); throw Object.assign(new Error('bad'),{lx:'bad'}); }
+  const out=[]; try{ for(let i=1;i<=Math.min(doc.numPages,40);i++){ const pg=await doc.getPage(i); const tc=await pg.getTextContent(); out.push(...ctRows(tc.items,i)); pg.cleanup(); } }
+  finally{ try{ doc.destroy(); }catch(e){} } return out; }
+/* words → lines (same height on the page), left to right */
+function ctRows(items,page){ const rows=[]; (items||[]).forEach(it=>{ const s=String(it.str||'').trim(); if(!s) return; const x=it.transform[4], y=it.transform[5], h=Math.abs(it.transform[3])||10;
+    let r=rows.find(r=>Math.abs(r.y-y)<=2); if(!r){ r={y,h,w:[],page}; rows.push(r); } r.h=Math.max(r.h,h); r.w.push({x,s}); });
+  rows.sort((a,b)=>b.y-a.y); rows.forEach(r=>{ r.w.sort((a,b)=>a.x-b.x); r.t=r.w.map(w=>w.s).join(' '); }); return rows; }
+function ctCols(r,names){ const cols=[]; names.forEach(([k,lab])=>{ const w=r.w.find(w=>w.s.toLowerCase()===lab.toLowerCase()); if(w) cols.push({k,x:w.x}); }); return cols.sort((a,b)=>a.x-b.x); }
+function ctCells(r,cols){ const o={}; r.w.forEach(w=>{ let c=cols[0]; cols.forEach(cc=>{ if(w.x>=cc.x-3) c=cc; }); o[c.k]=(o[c.k]?o[c.k]+' ':'')+w.s; }); return o; }
+function ctKind(lines){ const t=lines.slice(0,60).map(r=>r.t.toLowerCase()); if(t.some(s=>/^food\b.*quantity.*protein/.test(s))) return 'diet';
+  if(t.some(s=>/^exercise\b.*\btype\b.*\bsets\b.*\breps\b/.test(s))) return 'program'; if(t.some(s=>/^supplement\b.*\bdose\b/.test(s))) return 'stack';
+  if(t.some(s=>/^exercise\b.*\bamount\b.*\btype\b/.test(s))) return 'cardio'; return ''; }
+/* ---- diet: diets → meals → foods, plus the coach's notes ---- */
+function ctDiet(lines){ const D={title:'',date:'',diets:[]}; let diet=null, meal=null, cols=null, row=null, inNotes=false;
+  const newDiet=n=>{ diet={name:n,meals:[],notes:[]}; D.diets.push(diet); meal=null; row=null; inNotes=false; };
+  for(const r of lines){ const t=r.t;
+    if(/^generated? by\b/i.test(t)) continue;
+    if(!D.title&&r.h>=15&&!/^diet\b/i.test(t)){ D.title=t; continue; }
+    if(!D.date&&/^\d{4}-\d{2}-\d{2}$/.test(t)){ D.date=t; continue; }
+    if(r.h>=15&&/^diet\b/i.test(t)){ newDiet(t); continue; }
+    if(/^food\b/i.test(t)&&/\bquantity\b/i.test(t)){ cols=ctCols(r,[['n','Food'],['q','Quantity'],['p','Protein'],['f','Fat'],['cb','Carbs'],['sg','Sugar'],['fb','Fiber'],['na','Sodium'],['kc','Calories']]); inNotes=false; continue; }
+    if(/^meal notes:?$/i.test(t)){ inNotes=true; continue; }
+    if(r.h>=13.5&&/^meal\b/i.test(t)){ if(!diet) newDiet('Diet'); meal={label:t,foods:[]}; diet.meals.push(meal); row=null; inNotes=false; continue; }
+    if(/^(meal\s+)?totals\b/i.test(t)||/^\d+(\.\d+)?g\s+\d+(\.\d+)?g\b/.test(t)){ row=null; continue; }
+    if(inNotes){ if(!diet||/^general$/i.test(t)) continue; const N=diet.notes; if(N.length&&!/[.!?]$/.test(N[N.length-1])) N[N.length-1]+=' '+t; else N.push(t); continue; }
+    if(!cols||!meal) continue;
+    const c=ctCells(r,cols); const num=k=>{ const m=String(c[k]||'').replace(/,/g,'').match(/-?\d+(?:\.\d+)?/); return m?+m[0]:null; };
+    if(num('p')!=null&&(num('kc')!=null||num('cb')!=null||num('f')!=null)&&(c.n||c.q)){ const p=num('p')||0, f=num('f')||0, cb=num('cb')||0; row={n:c.n||'',q:c.q||'',p,f,cb,sg:num('sg')||0,fb:num('fb')||0,na:num('na')||0,kc:num('kc')!=null?num('kc'):Math.round(p*4+cb*4+f*9)}; meal.foods.push(row); }
+    else if(row&&(c.n||c.q)&&num('p')==null){ if(c.n) row.n=(row.n+' '+c.n).trim(); if(c.q) row.q=(row.q+' '+c.q).trim(); } }
+  D.diets=D.diets.filter(d=>d.meals.some(m=>m.foods.length)); D.diets.forEach((d,i)=>{ d.id='d'+(i+1); d.meals=d.meals.filter(m=>m.foods.length); d.rule=ctRule(d.notes.join(' '),d); });
+  return D; }
+/* "If diet 2 falls on a rest day. Switch meal 2 to meal 5 and drop the cream of rice and add 16G almond butter instead." */
+function ctRule(note,d){ const s=String(note||''); if(!/rest day/i.test(s)) return null; const R={};
+  const mv=/(?:switch|move)\s+meal\s*(\d+)\s+to\s+(?:meal\s*)?(\d+|the end|last)/i.exec(s); if(mv){ R.from=+mv[1]; R.to=/\d/.test(mv[2])?+mv[2]:99; }
+  const dr=/drop\s+(?:the\s+)?(.+?)(?=\s+and\s+|\s+instead\b|[.,;]|$)/i.exec(s); if(dr) R.drop=dr[1].trim();
+  const ad=/add\s+(\d+(?:\.\d+)?)\s*(g|grams?|oz)\b\.?\s*(?:of\s+)?(.+?)(?=\s+instead\b|[.,;]|$)/i.exec(s); if(ad) R.add={g:+ad[1]*(/oz/i.test(ad[2])?28.35:1),n:ad[3].trim()};
+  R.text=s; return (R.from||R.drop||R.add)?R:null; }
+/* a food the rule adds: from the coach's own list when it's there, otherwise from BioNyx foods (per gram) */
+const CT_PER100={'almond butter':{p:21,f:56,cb:19,sg:4.4,fb:10,na:7,kc:614},'peanut butter':{p:25,f:50,cb:20,sg:9,fb:6,na:17,kc:588},'olive oil':{p:0,f:100,cb:0,sg:0,fb:0,na:2,kc:884},'avocado':{p:2,f:15,cb:9,sg:0.7,fb:7,na:7,kc:160}};
+function ctAddFood(a,D){ const key=a.n.toLowerCase(); let src=null; (D&&D.diets||[]).forEach(d=>d.meals.forEach(m=>m.foods.forEach(f=>{ if(!src&&f.n.toLowerCase().includes(key)){ const g=parseFloat(f.q); if(g>0&&/gram|\bg\b/i.test(f.q)) src={k:a.g/g,f}; } })));
+  const nm=a.n.replace(/\b\w/g,c=>c.toUpperCase()); const r1=v=>Math.round(v*10)/10;
+  if(src) return {n:src.f.n,q:a.g+' grams',p:r1(src.f.p*src.k),f:r1(src.f.f*src.k),cb:r1(src.f.cb*src.k),sg:r1(src.f.sg*src.k),fb:r1(src.f.fb*src.k),na:Math.round(src.f.na*src.k),kc:Math.round(src.f.kc*src.k)};
+  const P=CT_PER100[key]; if(P){ const k=a.g/100; return {n:nm,q:a.g+' grams',p:r1(P.p*k),f:r1(P.f*k),cb:r1(P.cb*k),sg:r1(P.sg*k),fb:r1(P.fb*k),na:Math.round(P.na*k),kc:Math.round(P.kc*k)}; }
+  const fd=(typeof allFoods==='function'?allFoods():[]).find(x=>String(x.n).toLowerCase()===key); const gm=fd&&String(fd.u||'').match(/([\d.]+)\s*g\b/);
+  if(fd&&gm){ const k=a.g/parseFloat(gm[1]); return {n:fd.n,q:a.g+' grams',p:r1((fd.p||0)*k),f:r1((fd.f||0)*k),cb:r1((fd.cb||0)*k),sg:0,fb:0,na:0,kc:Math.round(((fd.p||0)*4+(fd.cb||0)*4+(fd.f||0)*9)*k)}; }
+  return {n:nm,q:a.g+' grams',p:0,f:0,cb:0,sg:0,fb:0,na:0,kc:0,unk:1}; }
+
+/* ---- the imported diet in the app ---- */
+const CD_DAYS=[['sat','Sat','Saturday'],['sun','Sun','Sunday'],['mon','Mon','Monday'],['tue','Tue','Tuesday'],['wed','Wed','Wednesday'],['thu','Thu','Thursday'],['fri','Fri','Friday']];
+const CD_KEY=['sun','mon','tue','wed','thu','fri','sat'];
+function cd(){ const c=store.coachDiet; return c&&Array.isArray(c.diets)&&c.diets.length?c:null; }
+function cdWd(date){ return CD_KEY[parseLocal(date).getDay()]; }
+function cdRest(date){ const c=cd(); const k=cdWd(date); if(c&&c.restOv&&typeof c.restOv[k]==='boolean') return c.restOv[k];
+  try{ const P=store.program; if(P&&Array.isArray(P.week)&&P.week.length===7){ const d=P.week[(parseLocal(date).getDay()+6)%7]; return !!(d&&d.rest); } }catch(e){} return false; }
+function cdDiet(id){ const c=cd(); return c?c.diets.find(d=>d.id===id)||null:null; }
+/* the meals for a diet on a training or rest day, numbered in order */
+function cdMeals(d,rest){ if(!d) return []; let ms=d.meals.map(m=>({label:m.label,foods:m.foods.map(f=>Object.assign({},f))}));
+  const R=d.rule; if(rest&&R){ if(R.from&&ms[R.from-1]){ const m=ms.splice(R.from-1,1)[0]; m.moved=1; const at=Math.min(ms.length,Math.max(0,(R.to||99)-1)); ms.splice(at,0,m); }
+    const dm=R.drop?ms.find(m=>m.foods.some(f=>ctSame(f.n,R.drop))):null; if(dm) dm.foods=dm.foods.filter(f=>!ctSame(f.n,R.drop));
+    const am=ms.find(m=>m.moved)||dm; if(R.add&&am) am.foods.push(Object.assign({},R.addFood||ctAddFood(R.add,cd()),{added:1})); }
+  return ms.map((m,i)=>Object.assign(m,{slot:'Meal '+(i+1),extra:cdExtra(m.label)})); }
+function ctSame(a,b){ const n=s=>String(s||'').toLowerCase().replace(/\(.*?\)/g,'').replace(/[^a-z]+/g,' ').trim(); if(!n(a)||!n(b)) return false; return n(a)===n(b)||n(a).startsWith(n(b))||n(b).startsWith(n(a)); }
+function cdExtra(label){ const x=String(label||'').replace(/^meal\s*\d*\.?\s*/i,'').replace(/^[(]|[)]$/g,'').trim(); return x?x.charAt(0).toUpperCase()+x.slice(1):''; }
+function cdTot(ms){ const t={p:0,f:0,cb:0,sg:0,fb:0,na:0,kc:0}; ms.forEach(m=>m.foods.forEach(f=>Object.keys(t).forEach(k=>t[k]+=+f[k]||0))); Object.keys(t).forEach(k=>t[k]=Math.round(t[k])); return t; }
+function cdOnDate(date){ const c=cd(); if(!c||!date||date<c.start) return null; const lk=(c.lock||{})[date]; const id=lk?lk.id:(c.schedule||{})[cdWd(date)]; const d=id?cdDiet(id):null; if(!d) return null; const rest=lk?!!lk.rest:cdRest(date);
+  const ms=cdMeals(d,rest); const variant=!!(rest&&d.rule)&&JSON.stringify(ms.map(m=>m.foods.map(f=>f.n)))!==JSON.stringify(cdMeals(d,false).map(m=>m.foods.map(f=>f.n))); return {d,rest,variant,ms}; }
+/* put a day's coach meals on the log as planned meals (once per day; a changed schedule redoes days you haven't eaten from yet) */
+function cdFill(date,force){ const c=cd(); if(!c||!/^\d{4}-\d{2}-\d{2}$/.test(date||'')||date<c.start) return 0; c.filled=c.filled||{};
+  const o=cdOnDate(date); const sig=o?o.d.id+(o.variant?'r':''):''; if(!force&&c.filled[date]===sig) return 0;
+  ensureJournal(); const J=store.journal; const mine=J.meals.filter(m=>m.date===date&&m.cd); if(mine.some(m=>m.done)){ c.lock=c.lock||{}; if(!c.lock[date]){ const m0=mine.find(m=>m.done); c.lock[date]={id:m0.cd,rest:!!m0.cdr}; } return 0; }
+  J.meals=J.meals.filter(m=>!(m.date===date&&m.cd&&!m.done)); let n=0;
+  if(o) o.ms.forEach(m=>m.foods.forEach(f=>{ J.meals.push({id:uid(),date,slot:m.slot,n:f.n,u:f.q,p:+f.p||0,cb:+f.cb||0,f:+f.f||0,fb:+f.fb||0,sg:+f.sg||0,na:+f.na||0,kc:+f.kc||0,qty:1,planned:true,done:false,gen:false,cd:o.d.id,cdr:o.rest?1:0}); n++; }));
+  c.filled[date]=sig; return n; }
+function cdFillAhead(force){ const c=cd(); if(!c) return; const t=parseLocal(todayKey()); for(let i=0;i<7;i++){ const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i); cdFill(fmtLocal(x),force); } }
+/* the weekday meal plan (Plan tab, shopping list) follows the schedule too */
+function cdPlanWeek(){ const c=cd(); if(!c) return; ensureMealPlan(); const J=store.journal; const map={mon:'__mon__',tue:'__tue__',wed:'__wed__',thu:'__thu__',fri:'__fri__',sat:'__sat__',sun:'__sun__'};
+  if(!c.bk){ c.bk={slots:(J.slots||[]).slice(),mode:J.mealPlan.mode,week:J.meals.filter(m=>/^__(mon|tue|wed|thu|fri|sat|sun)__$/.test(m.date)).map(m=>Object.assign({},m))}; }
+  J.meals=J.meals.filter(m=>!/^__(mon|tue|wed|thu|fri|sat|sun)__$/.test(m.date));
+  const t=parseLocal(todayKey()); for(let i=0;i<7;i++){ const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i); const ds=fmtLocal(x); const o=cdOnDate(ds); if(!o) continue;
+    o.ms.forEach(m=>m.foods.forEach(f=>J.meals.push({id:uid(),date:map[cdWd(ds)],slot:m.slot,n:f.n,u:f.q,p:+f.p||0,cb:+f.cb||0,f:+f.f||0,fb:+f.fb||0,sg:+f.sg||0,na:+f.na||0,kc:+f.kc||0,qty:1,planned:true,done:false,gen:false,cd:o.d.id,cdq:f.q}))); }
+  J.mealPlan.mode='week'; }
+function cdApply(D,how){ ensureJournal(); const J=store.journal; const prev=cd();
+  const C={title:D.title||'Coach diet',date:D.date||'',diets:D.diets,schedule:(prev&&prev.schedule)||{},restOv:(prev&&prev.restOv)||{},checkIn:(prev&&prev.checkIn)||'',start:(prev&&prev.start)||todayKey(),filled:{},lock:(prev&&prev.lock)||{},at:new Date().toISOString(),bk:prev&&prev.bk};
+  C.diets.forEach(d=>{ if(d.rule&&d.rule.add) d.rule.addFood=ctAddFood(d.rule.add,D); });
+  if(!C.diets.some(d=>Object.values(C.schedule).includes(d.id))) C.schedule={};
+  store.coachDiet=C; const today=todayKey();
+  /* the coach plan replaces planned meals still to come from an earlier preloaded plan; anything eaten or added by hand stays */
+  J.meals=J.meals.filter(m=>!(m.date>=today&&/^\d{4}-/.test(m.date)&&m.planned&&!m.done&&(m.gp||m.cd)));
+  const n=Math.max(...C.diets.map(d=>d.meals.length)); ensureMealPlan(); if(!C.bk) C.bk={slots:(J.slots||[]).slice(),mode:J.mealPlan.mode||'week',week:J.meals.filter(m=>/^__(mon|tue|wed|thu|fri|sat|sun)__$/.test(m.date)&&!m.cd).map(m=>Object.assign({},m))};
+  J.slots=Array.from({length:n},(_,i)=>'Meal '+(i+1));
+  cdFillAhead(true); cdPlanWeek(); saveStore(); try{ logRevision('nutrition','Imported '+C.title+' ('+C.diets.map(d=>d.name).join(', ')+')'); }catch(e){} }
+function cdRemove(){ const c=cd(); if(!c) return; if(!confirm('Remove '+c.title+'?\n\nPlanned meals still to come are cleared. Anything you ate stays.')) return; ensureJournal(); const J=store.journal; const today=todayKey();
+  J.meals=J.meals.filter(m=>!(m.cd&&!m.done&&(m.date>=today||/^__/.test(m.date)))); if(c.bk){ if(c.bk.slots&&c.bk.slots.length) J.slots=c.bk.slots; (c.bk.week||[]).forEach(m=>J.meals.push(m)); ensureMealPlan().mode=c.bk.mode||'week'; }
+  delete store.coachDiet; saveStore(); closeSheet('xsheet'); try{ renderJournal(); }catch(e){} toast('Coach diet removed'); }
+/* "This week we will go Saturday diet 1, Sunday diet 2, ... Thursday (check in) diet 1." */
+function cdParseWeek(s){ const out={}, re=/\b(mon|tue|wed|thu|fri|sat|sun)[a-z]*\.?\s*(\(\s*check[\s-]*in\s*\))?\s*[:\-–]?\s*diet\s*(\d+)/gi; let m, ci='';
+  while((m=re.exec(String(s||'')))){ out[m[1].toLowerCase()]='d'+m[3]; if(m[2]) ci=m[1].toLowerCase(); } return {sched:out,checkIn:ci}; }
+function cdLocked(k){ const c=cd(); if(!c||!c.lock) return null; const t=parseLocal(todayKey()); for(let i=0;i<7;i++){ const ds=fmtLocal(new Date(t.getFullYear(),t.getMonth(),t.getDate()+i)); if(cdWd(ds)===k&&c.lock[ds]) return ds; } return null; }
+function cdRefocus(sel){ setTimeout(()=>{ try{ const e=document.querySelector('#xsheet '+sel); if(e) e.focus(); }catch(err){} },0); }
+function cdSetDay(k,id){ const c=cd(); if(!c) return; c.schedule=c.schedule||{}; if(id) c.schedule[k]=id; else delete c.schedule[k]; cdAfterChange(); cdSheet(); cdRefocus(`.cdseg[data-k="${k}"] button[data-d="${id||''}"]`);
+  const lk=cdLocked(k); if(lk) toast(lhFmt(lk)+' keeps '+((cdDiet(c.lock[lk].id)||{}).name||'its diet')+', since you’ve eaten from it'); }
+function cdSetRest(k,v){ const c=cd(); if(!c) return; c.restOv=c.restOv||{}; c.restOv[k]=!!v; cdAfterChange(); cdSheet(); cdRefocus(`input[data-rk="${k}"]`); }
+function cdAfterChange(){ cdFillAhead(false); cdPlanWeek(); saveStore(); try{ if(curView==='journal') renderJournal(); }catch(e){} }
+function cdPasteWeek(){ const ta=document.getElementById('cd-week'); const r=cdParseWeek(ta?ta.value:''); const c=cd(); if(!c) return; const n=Object.keys(r.sched).filter(k=>cdDiet(r.sched[k])).length;
+  if(!n){ toast('No days found. Try: Saturday diet 1, Sunday diet 2'); return; }
+  Object.keys(r.sched).forEach(k=>{ if(cdDiet(r.sched[k])) c.schedule[k]=r.sched[k]; }); if(r.checkIn) c.checkIn=r.checkIn; cdAfterChange(); cdSheet(); toast(`Set ${n} day${n>1?'s':''} from your coach’s message`); }
+/* ---- the coach plans sheet ---- */
+function cdDietLine(d,rest){ const t=cdTot(cdMeals(d,rest)); return `${t.kc.toLocaleString()} kcal · ${t.p}p ${t.cb}c ${t.f}f`; }
+function cdSheet(){ const c=cd(); const P=x=>`<p class="lhhint">${x}</p>`;
+  const pick=`<label class="b3aupl lxupl ctpick" tabindex="0" role="button" aria-label="Choose a coach PDF"><input type="file" accept="application/pdf,.pdf" style="display:none" onchange="ctImport(event)">${xi('upload')}<span class="b3art"><b>Import a coach PDF</b><small>A meal plan, training program or supplement list. It’s read on this device.</small></span></label><p class="lhhint" id="ct-st" role="status" aria-live="polite"></p>`;
+  const more=(typeof ctMoreSecs==='function')?ctMoreSecs():'';
+  if(!c){ xsheet(sheetHd('Coach plans','xsheet')+`<div class="xbody ctbody">${more?'':P('Import the PDFs your coach sends. BioNyx reads the meal plan, keeps every food and amount, and fills in your days.')}${more}${more?'<div class="xsec">Add or update</div>':''}${pick}</div>`); return; }
+  const opts=k=>{ const cur=(c.schedule||{})[k]||''; return `<div class="cdseg" data-k="${k}" role="group" aria-label="${esc(CD_DAYS.find(x=>x[0]===k)[2])}">${c.diets.map(d=>`<button data-d="${d.id}" class="${cur===d.id?'on':''}" aria-pressed="${cur===d.id}" aria-label="${esc(d.name)}" onclick="cdSetDay('${k}','${d.id}')">${esc(d.name.replace(/^diet\s*/i,'D'))}</button>`).join('')}<button data-d="" class="${cur?'':'on'}" aria-pressed="${!cur}" onclick="cdSetDay('${k}','')" aria-label="Not set">–</button></div>`; };
+  const t=parseLocal(todayKey()); const rows=CD_DAYS.map(([k,s,l])=>{ let ds=null; for(let i=0;i<7;i++){ const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i); if(cdWd(fmtLocal(x))===k){ ds=fmtLocal(x); break; } }
+      const rest=ds?cdRest(ds):false; const cur=(c.schedule||{})[k]; const d=cur?cdDiet(cur):null;
+      return `<div class="cdrow"><div class="cdday"><b>${s}</b>${c.checkIn===k?'<small class="cdci">Check-in</small>':''}<label class="cdrest"><input type="checkbox" data-rk="${k}" ${rest?'checked':''} onchange="cdSetRest('${k}',this.checked)"> Rest day</label></div>${opts(k)}<small class="cdsub">${d?esc(cdDietLine(d,rest))+(rest&&d.rule?' · rest-day version':''):(c.checkIn?'Your coach sets this after check-in':'Not set')}</small></div>`; }).join('');
+  const diets=c.diets.map(d=>{ const ms=cdMeals(d,false); return `<details class="cdd"><summary><b>${esc(d.name)}</b><small>${ms.length} meals · ${esc(cdDietLine(d,false))}</small></summary>${ms.map(m=>`<div class="cdm"><b>${esc(m.slot)}${m.extra?' · '+esc(m.extra):''}</b>${m.foods.map(f=>`<div class="cdf"><span>${esc(f.n)}</span><span>${esc(f.q)}</span></div>`).join('')}</div>`).join('')}${d.rule?`<p class="cdrule"><b>Rest days:</b> ${esc(d.rule.text)}</p>`:''}</details>`; }).join('');
+  xsheet(sheetHd('Coach plans','xsheet')+`<div class="xbody ctbody">
+    <div class="cdhd"><b>${esc(c.title)}</b><small>${c.date?'From your coach, '+esc(lhFmt(c.date))+' · ':''}${c.diets.length} diets</small></div>
+    <div class="xsec">This week</div>${rows}
+    <details class="cdpaste"><summary>Paste your coach’s schedule</summary><textarea id="cd-week" rows="3" placeholder="Saturday diet 1, Sunday diet 2, Monday diet 2…" aria-label="Your coach’s schedule message"></textarea><button class="xbtn ghost" onclick="cdPasteWeek()">Use this schedule</button></details>
+    <div class="xsec">Diets</div>${diets}
+    <div class="lhbtm cdacts"><button class="xbtn ghost" onclick="cdPrint()">${xi('note')}Print</button><button class="xbtn ghost" onclick="cdRemove()">Remove</button></div>
+    ${more}<div class="xsec">Add or update</div>${pick}</div>`); }
+/* ---- import a PDF from the sheet (or from Fuel's plan import) ---- */
+let _ctBusy=false;
+async function ctImport(ev,file){ const input=ev&&ev.target; const f=file||(input&&input.files&&input.files[0]); if(input) input.value=''; if(!f) return;
+  const say=t=>{ const e=document.getElementById('ct-st')||document.getElementById('import-busy'); if(e) e.textContent=t; else if(t) toast(t); };
+  if(_ctBusy) return; _ctBusy=true; say('Reading '+(f.name||'the PDF')+'…');
+  try{ const lines=await ctPdfLines(f); const kind=ctKind(lines);
+    if(kind==='diet'){ const D=ctDiet(lines); const nf=D.diets.reduce((s,d)=>s+d.meals.reduce((a,m)=>a+m.foods.length,0),0); if(!nf){ say('No meals found in that PDF.'); return; }
+      const c=cd(); if(c&&!confirm(`Replace ${c.title} with ${D.title||'this plan'}?\n\nYour schedule stays. Meals you already ate stay.`)) { say(''); return; }
+      cdApply(D); try{ closePlanImport(); }catch(e){} cdSheet(); toast(`Imported ${D.diets.length} diet${D.diets.length>1?'s':''}, ${nf} foods`); try{ if(curView==='journal') renderJournal(); }catch(e){} return; }
+    if(typeof ctImportMore==='function'){ const done=await ctImportMore(kind,lines,f,say); if(done) return; }
+    say(kind?'This PDF can be imported in the next update.':'That PDF doesn’t look like a coach plan BioNyx can read yet.'); }
+  catch(e){ const k=(e&&e.lx)||(/network|load|fetch/i.test(String(e&&e.message))?'network':'bad'); say(LX_ERR[k]||LX_ERR.bad); }
+  finally{ _ctBusy=false; } }
+/* Fuel's plan import takes coach PDFs too */
+try{ const _ctIF=importFile; importFile=function(ev){ const files=[...((ev&&ev.target&&ev.target.files)||[])]; const pdf=files.find(f=>/pdf/i.test(f.type||'')||/\.pdf$/i.test(f.name||''));
+    if(pdf){ ev.target.value=''; ctImport(null,pdf); return; } return _ctIF.apply(this,arguments); }; }catch(err){}
+try{ const _ctRPI=renderPlanImport; renderPlanImport=function(){ return String(_ctRPI.apply(this,arguments)).replace('accept="image/*.csv.tsv.txt.xlsx.xlsm.json"','accept="image/*,.csv,.tsv,.txt,.xlsx,.xlsm,.json,.pdf,application/pdf"'); }; }catch(err){}
+/* ---- Fuel: which diet today, and the day's meals filled in ---- */
+try{ const _cdRJ=renderJournal; renderJournal=function(){ try{ if(cd()&&typeof jDate==='string'&&jDate>=todayKey()&&cdFill(jDate,false)) saveStore(); }catch(e){} const r=_cdRJ.apply(this,arguments); try{ cdBar(); }catch(e){} return r; }; }catch(err){}
+function cdBar(){ const host=document.getElementById('journal-body'); if(!host||jView!=='today') return; host.querySelectorAll('.cdbar').forEach(n=>n.remove()); const c=cd(); if(!c||jDate<c.start) return;
+  const o=cdOnDate(jDate); const at=host.querySelector('.fmeals'); if(!at) return; const ci=c.checkIn&&cdWd(jDate)===c.checkIn;
+  at.insertAdjacentHTML('beforebegin',`<button class="cdbar" onclick="cdSheet()"><span><b>${o?esc(o.d.name):(c.checkIn?'Set after check-in':'No diet set')}</b>${o&&o.variant?' · rest-day version':''}${ci?' · check-in':''}</span><small>${esc(c.title)}</small></button>`); }
+/* ---- on a coach-diet day, the day's targets are that diet's totals ---- */
+function cdTargetDate(){ try{ return (typeof curView!=='undefined'&&curView==='journal'&&jView==='today'&&jDate)?jDate:todayKey(); }catch(e){ return todayKey(); } }
+let _cdBase=0, _cdAvg=null;
+function cdWithBase(fn){ return function(){ _cdBase++; try{ return fn.apply(this,arguments); } finally{ _cdBase--; } }; }
+try{ const _cdT=targets; window.baseTargets=_cdT; targets=function(){ const t=_cdT.apply(this,arguments); try{ if(!cd()||_cdBase>0) return t;
+      if(_cdAvg&&_cdAvg.length){ const ks=['kcal','p','cb','f']; const sum={kcal:0,p:0,cb:0,f:0}; let any=0; _cdAvg.forEach(ds=>{ const o=cdOnDate(ds); if(o){ any=1; const s=cdTot(o.ms); sum.kcal+=s.kc; sum.p+=s.p; sum.cb+=s.cb; sum.f+=s.f; } else ks.forEach(k=>sum[k]+=+t[k]||0); }); if(!any) return t; const o2={}; ks.forEach(k=>o2[k]=Math.round(sum[k]/_cdAvg.length)); return Object.assign({},t,o2,{auto:false,coach:'your coach plan'}); }
+      const o=cdOnDate(cdTargetDate()); if(!o) return t; const s=cdTot(o.ms);
+      return Object.assign({},t,{kcal:s.kc,p:s.p,cb:s.cb,f:s.f,fiber:Math.max(s.fb,t.fiber||0),sodium:Math.max(t.sodium||2300,s.na),auto:false,coach:o.d.name+(o.variant?' (rest day)':'')}); }catch(e){ return t; } }; }catch(err){}
+try{ jSetTargets=cdWithBase(jSetTargets); }catch(err){} try{ xphGoal=cdWithBase(xphGoal); }catch(err){}
+try{ const _cdRP=renderJPlan; renderJPlan=function(){ _cdBase++; let h; try{ h=_cdRP.apply(this,arguments); } finally{ _cdBase--; } try{ const c=cd(); if(c&&typeof h==='string'){ const add=' On '+esc(c.title)+' days, Fuel uses that day’s diet.'; h=h.replace('Using your custom targets.','Using your custom targets.'+add).replace('Auto-calculated from your stats and goal.','Auto-calculated from your stats and goal.'+add); } }catch(e){} return h; }; }catch(err){}
+try{ const _cdRS=renderJSummary; renderJSummary=function(){ _cdAvg=rangeDays(); try{ return _cdRS.apply(this,arguments); } finally{ _cdAvg=null; } }; }catch(err){}
+/* the shopping list adds up the coach's grams food by food */
+try{ const _cdSA=shoppingAgg; shoppingAgg=function(){ const agg=_cdSA.apply(this,arguments); try{ if(!cd()||ensureMealPlan().mode!=='week') return agg; const g={};
+      PLAN_WEEK.forEach(([k])=>mealsOn(k).forEach(m=>{ if(!m.cdq) return; const mm=/^\s*([\d.]+)\s*(g|grams?)\b/i.exec(m.cdq); if(!mm) return; g[m.n]=(g[m.n]||0)+parseFloat(mm[1])*(m.qty||1); }));
+      Object.keys(g).forEach(n=>{ if(agg[n]){ agg[n].u='1 g'; agg[n].serv=g[n]; } }); }catch(e){} return agg; }; }catch(err){}
+/* reloading Growth Phase while a coach diet is set keeps the coach's meals */
+try{ const _cdGP=loadGrowthPhase; loadGrowthPhase=function(){ const c=cd(); const r=_cdGP.apply(this,arguments); try{ if(c&&store.coachDiet){ const t=todayKey(); store.journal.meals=store.journal.meals.filter(m=>!(m.gp&&/^\d{4}-/.test(m.date)&&m.date>=t&&!m.done)); ensureMealPlan().mode='week'; saveStore(); try{ renderJournal(); }catch(e){} } }catch(e){} return r; }; }catch(err){}
+/* ---- print: one page per diet, meals with amounts and macros, a tick box per food, the week's schedule and a shopping list ---- */
+function cdPrint(){ const c=cd(); if(!c) return; let el=document.getElementById('lhprint'); if(!el){ el=document.createElement('div'); el.id='lhprint'; document.body.appendChild(el); }
+  const fx=v=>Math.round(+v||0); const tbl=ms=>ms.map(m=>{ const t=cdTot([m]); return `<section class="pm"><h3>${esc(m.slot)}${m.extra?' <i>'+esc(m.extra)+'</i>':''}</h3><table><thead><tr><th class="ck"></th><th>Food</th><th>Amount</th><th>P</th><th>C</th><th>F</th><th>kcal</th></tr></thead><tbody>
+      ${m.foods.map(f=>`<tr><td class="ck">▢</td><td>${esc(f.n)}${f.added?' <i>(rest day)</i>':''}</td><td>${esc(f.q)}</td><td>${fx(f.p)}</td><td>${fx(f.cb)}</td><td>${fx(f.f)}</td><td>${fx(f.kc)}</td></tr>`).join('')}
+      <tr class="tot"><td></td><td>Meal total</td><td></td><td>${t.p}</td><td>${t.cb}</td><td>${t.f}</td><td>${t.kc}</td></tr></tbody></table></section>`; }).join('');
+  const dayTot=ms=>{ const t=cdTot(ms); return `<div class="pt"><b>${t.kc.toLocaleString()}</b> kcal <span>Protein <b>${t.p} g</b></span><span>Carbs <b>${t.cb} g</b></span><span>Fat <b>${t.f} g</b></span><span>Fibre ${t.fb} g</span><span>Sodium ${t.na.toLocaleString()} mg</span></div>`; };
+  const pages=[]; c.diets.forEach(d=>{ pages.push(`<div class="pg"><h2>${esc(d.name)}</h2>${dayTot(cdMeals(d,false))}${tbl(cdMeals(d,false))}</div>`);
+    if(d.rule) pages.push(`<div class="pg"><h2>${esc(d.name)} · rest day</h2><p class="pn">${esc(d.rule.text)}</p>${dayTot(cdMeals(d,true))}${tbl(cdMeals(d,true))}</div>`); });
+  const t=parseLocal(todayKey()); const wk=[]; for(let i=0;i<7;i++){ const x=new Date(t.getFullYear(),t.getMonth(),t.getDate()+i); const ds=fmtLocal(x); const o=cdOnDate(ds); wk.push({ds,o}); }
+  const shop={}; wk.forEach(({o})=>{ if(o) o.ms.forEach(m=>m.foods.forEach(f=>{ const k=f.n; const g=parseFloat(f.q); const u=String(f.q).replace(/^[\d.,\s]+/,'').trim()||'serving'; const key=k+'|'+u; shop[key]=shop[key]||{n:k,u,a:0}; shop[key].a+=g>0?g:1; })); });
+  const sched=`<table class="pw"><thead><tr>${wk.map(({ds})=>`<th>${esc(parseLocal(ds).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'}))}</th>`).join('')}</tr></thead><tbody><tr>${wk.map(({ds,o})=>`<td>${o?esc(o.d.name)+(o.variant?'<br><i>rest day</i>':''):'–'}${c.checkIn===cdWd(ds)?'<br><i>check-in</i>':''}</td>`).join('')}</tr></tbody></table>`;
+  const shopL=Object.values(shop).sort((a,b)=>a.n.localeCompare(b.n)).map(s=>`<li>▢ ${esc(s.n)} – ${Math.round(s.a*10)/10} ${esc(s.u)}</li>`).join('');
+  el.innerHTML=`<div class="ph"><h1>${esc(c.title)}</h1><p>${c.date?'From your coach, '+esc(lhFmt(c.date))+'. ':''}Printed ${esc(lhFmt(todayKey()))} from BioNyx.</p></div>
+    <h2>This week</h2>${sched}${shopL?`<h2>Shopping list for the week</h2><ul class="ps">${shopL}</ul>`:''}${pages.join('')}`;
+  document.documentElement.classList.add('lhprinting','cdprinting'); const done=()=>document.documentElement.classList.remove('lhprinting','cdprinting');
+  try{ window.addEventListener('afterprint',done,{once:true}); }catch(e){}
+  let t0=Date.now(); try{ window.print(); }catch(e){} if(Date.now()-t0<80){ setTimeout(()=>{ done(); toast('Printing isn’t available here. Open BioNyx in Safari or Chrome to print.'); },50); } }
+/* ---- More › Track: Coach plans; search ---- */
+try{ if(!XI.ctplan) XI.ctplan='<rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9h7M8.5 12.5h7M8.5 16h4"/>'; MORE_ICONS.ctplan=XI.ctplan;
+  const g=MORE_GROUPS.find(x=>x&&x.h==='Track'); if(g&&!g.items.some(i=>i&&i.ic==='ctplan')) g.items.push({ic:'ctplan',t:'Coach plans',act:"cdSheet()",modes:['enh','nat']}); }catch(err){}
+try{ if(typeof XMR_KEEP!=='undefined'&&!XMR_KEEP.includes('Coach plans')) XMR_KEEP.push('Coach plans'); }catch(err){}
+/* ==== /X560 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
