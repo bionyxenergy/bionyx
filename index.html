@@ -4408,6 +4408,16 @@ body:has(#resttimer.on) .v3ses{padding-bottom:120px}
 .lhd .lhnow{display:block;font-size:.86em;white-space:nowrap}
 .statuschip.st-lo,.st-lo{background:rgba(217,112,26,.14);color:#9a4f0a}
 :root[data-theme="dark"] .statuschip.st-lo,:root[data-theme="dark"] .st-lo{background:rgba(242,154,92,.16);color:#f6a868}
+.lswr{position:relative;border-radius:16px;overflow:hidden;isolation:isolate}
+.lswr .lswdel{position:absolute;inset:0;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:0 18px;border:0;border-radius:16px;background:#c8313b;color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer;z-index:0}
+.lswr .lswdel .xi{width:20px;height:20px;color:#fff}
+.lswr.far .lswdel{background:#a8222c}
+.lswr:not(.open):not(.drag):not(.gone) .lswdel{visibility:hidden}
+.lswr .lhrow{position:relative;z-index:1;transition:transform .2s ease;touch-action:pan-y pinch-zoom;will-change:transform}
+.lswr.drag .lhrow{transition:none}
+.lswr.gone{transition:opacity .18s ease;opacity:.4}
+.lswhint{margin:-2px 2px 8px;font-size:13px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){.lswr .lhrow{transition:none}}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7679,7 +7689,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.55.0';
+const APP_VERSION='3.55.1';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13309,6 +13319,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.55.1',d:'2026-12-06',items:[['new','Lab results: swipe a test left to delete it, with Undo']]},
   {v:'3.55.0',d:'2026-12-06',items:[['new','Lab results track 11 more markers: IGF-1, prolactin, DHEA-S, PSA, ApoB, GGT, potassium, MCHC, RDW, free T3 and free T4'],['imp','Lab units are written the way labs write them, like ng/dL, mg/dL and U/L, and Low results show in orange instead of green'],['fix','Pasted reports are read like scanned ones, so Labcorp\u2019s \u201cTestosterone, Serum\u201d, other units and \u201c<0.2\u201d results work']]},
   {v:'3.54.3',d:'2026-12-06',items:[['fix','Lab reports: dates like 04/10/2026 on US reports are read month first'],['fix','Lab reports: results reported as below a limit, like LH <0.2, are filled in'],['fix','Lab reports: SHBG split over two lines, free testosterone ranges, \u201c< OR = 29\u201d and ranges on the next line are read'],['new','Choose several reports at once: each is saved as its own test, by date']]},
   {v:'3.54.2',d:'2026-12-06',items:[['fix','Fuel: Snack and Snacks are one slot, so food no longer splits across two'],['fix','Records: plank and carry averages show seconds'],['new','Can you do 5 strict pull-ups? If not, your plan uses Lat Pulldown until you can'],['imp','Lab ranges on pasted and scanned reports understand more units, like \u00b5g/L, ng/L, mU/mL, \u00b5kat/L and mmol/mol']]},
@@ -19877,6 +19888,38 @@ try{ const _x55R=xrRefs; xrRefs=function(t){ return _x55R.call(this,xIgfName(t))
 try{ const _x55T=parseText; parseText=function(txt){ const t=xIgfName(txt).replace(/\b(?:%\s*free|percent\s+free|free)[\s,]*psa\b/gi,'fpsa').replace(/\bpsa[\s,]*(?:\(\s*)?free\b/gi,'fpsa')
       .replace(/\b(?:free\s*t4|t4[\s,]*free)\s*index\b/gi,'t4i').replace(/\brdw[\s-]*sd\b/gi,'rsdw'); return _x55T.call(this,t); }; }catch(err){}
 /* ==== /X550 ==== */
+/* ==== X551 batch-3.55.1: swipe a lab test left to delete it ==== */
+/* A short swipe opens a Delete button behind the row; a long swipe deletes straight away. Either way the toast offers Undo.
+   Tapping elsewhere, or swiping back right, closes an open row. The Delete button inside a test still works with keys and screen readers. */
+const LSW_OPEN=96;
+function lswSet(w,open){ if(!w) return; const r=w.querySelector('.lhrow'); const b=w.querySelector('.lswdel'); w._open=!!open; w.classList.toggle('open',!!open);
+  if(r) r.style.transform=open?`translateX(-${LSW_OPEN}px)`:''; if(b){ b.tabIndex=open?0:-1; b.setAttribute('aria-hidden',open?'false':'true'); } }
+function lswCloseAll(except){ document.querySelectorAll('.lswr.open').forEach(o=>{ if(o!==except) lswSet(o,false); }); }
+function lswGone(w){ const r=w.querySelector('.lhrow'); if(!r||w.classList.contains('gone')) return; const f=w.contains(document.activeElement); const idx=[...document.querySelectorAll('#labhist-body .lhlist .lhrow')].indexOf(r); w.classList.add('gone'); r.style.transform=`translateX(-${w.clientWidth+20}px)`; const id=r.dataset.id;
+  setTimeout(()=>{ lhDelNow(id); if(f){ try{ const rows=document.querySelectorAll('#labhist-body .lhlist .lhrow'); const n=rows[Math.min(idx,rows.length-1)]||document.querySelector('#labhist-body .lhacts .xbtn'); if(n) n.focus(); }catch(e){} } },190); }
+function lhDelNow(id){ const t=lhFind(id); if(!t) return; const i=store.labs.indexOf(t); store.labs=lhAll().filter(x=>x!==t); store.lswUsed=1; saveStore(); lhRender();
+  const undo=()=>{ const L=lhAll().slice(); if(!L.includes(t)) L.splice(Math.min(Math.max(i,0),L.length),0,t); store.labs=L; saveStore(); lhRender(); };
+  toastUndo('Deleted the test from '+lhFmt(lhDay(t)),'Undo',undo); }
+function lswBind(w){ const r=w.querySelector('.lhrow'); if(!r||w._b) return; w._b=1; let st=null; const W=()=>w.clientWidth||320;
+  /* a second finger, a pinch or a cancelled touch puts the row back where it was; only one finger drives a swipe */
+  const abort=()=>{ if(!st) return; const s=st; st=null; w.classList.remove('drag','far'); if(s.h){ w._sw=Date.now(); lswSet(w,s.base<0); } };
+  r.addEventListener('pointerdown',e=>{ if(e.pointerType==='mouse'&&e.button!==0) return; if(!e.isPrimary||st){ abort(); return; } st={id:e.pointerId,x:e.clientX,y:e.clientY,base:w._open?-LSW_OPEN:0,dx:0,h:false}; });
+  r.addEventListener('pointermove',e=>{ if(!st||e.pointerId!==st.id) return; const dx=e.clientX-st.x, dy=e.clientY-st.y;
+    if(!st.h){ if(Math.abs(dx)>10&&Math.abs(dx)>Math.abs(dy)*1.3){ st.h=true; try{ r.setPointerCapture(e.pointerId); }catch(err){} lswCloseAll(w); w.classList.add('drag'); } else if(Math.abs(dy)>10){ st=null; return; } else return; }
+    st.dx=Math.max(-W(),Math.min(0,st.base+dx)); r.style.transform=`translateX(${st.dx}px)`; w.classList.toggle('far',st.dx<-W()*0.55); if(e.cancelable) e.preventDefault(); });
+  r.addEventListener('pointerup',e=>{ if(!st||e.pointerId!==st.id) return; const s=st; st=null; w.classList.remove('drag','far'); if(!s.h) return; w._sw=Date.now();
+    if(s.dx<-W()*0.55) lswGone(w); else lswSet(w,s.dx<-LSW_OPEN*0.5); });
+  r.addEventListener('pointercancel',e=>{ if(st&&e.pointerId===st.id) abort(); });
+  /* a swipe is not a tap, and a tap on an open row just closes it */
+  w.addEventListener('click',e=>{ if(!r.contains(e.target)) return; const swiped=w._sw&&Date.now()-w._sw<300; if(swiped||w._open||(window._lswEat&&Date.now()-window._lswEat<600)){ e.stopPropagation(); e.preventDefault(); window._lswEat=0; if(!swiped&&w._open) lswSet(w,false); } },true);
+  w.querySelector('.lswdel').addEventListener('click',()=>lswGone(w)); }
+function lswWrap(host){ if(!host) return; host.querySelectorAll('.lhlist > .lhrow').forEach(r=>{ const w=document.createElement('div'); w.className='lswr'; r.parentNode.insertBefore(w,r);
+    w.innerHTML=`<button class="lswdel" type="button" tabindex="-1" aria-hidden="true" aria-label="Delete this test">${xi('trash')}<span>Delete</span></button>`; w.appendChild(r); lswBind(w); });
+  const lst=host.querySelector('.lhlist'); if(lst&&!store.lswUsed&&lst.children.length&&!host.querySelector('.lswhint')) lst.insertAdjacentHTML('beforebegin','<p class="lswhint">Swipe a test left to delete it.</p>'); }
+try{ const _lswR=lhRender; lhRender=function(){ const r=_lswR.apply(this,arguments); try{ lswWrap(document.getElementById('labhist-body')); }catch(e){} return r; }; }catch(err){}
+/* a tap outside an open row closes it; if that tap was on another test, it only closes (it doesn't open that test too) */
+document.addEventListener('pointerdown',e=>{ const o=document.querySelector('.lswr.open'); if(o&&!o.contains(e.target)){ lswCloseAll(); window._lswEat=e.target&&e.target.closest&&e.target.closest('.lswr .lhrow')?Date.now():0; } },true);
+/* ==== /X551 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
