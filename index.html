@@ -4554,6 +4554,38 @@ details.cfest>.calc{border:0;padding-left:0;padding-right:0;background:none;box-
 .xll.xldrag{transition:none;position:relative;z-index:5;box-shadow:0 12px 28px rgba(0,0,0,.35);border-color:var(--accent-ink,var(--bio));background:var(--card)}
 .xldragging .xll:not(.xldrag){transition:transform .16s ease}
 @media (prefers-reduced-motion:reduce){.xll,.xldragging .xll:not(.xldrag){transition:none}}
+/* X602 meals: hold and drag */
+.dlrow{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;transition:transform .16s ease}
+.dlrow.dldrag{transition:none;position:relative;z-index:5;box-shadow:0 12px 28px rgba(0,0,0,.35);outline:2px solid var(--accent-ink,var(--bio))}
+.slotrow .dlgrip{display:grid;place-items:center;width:22px;flex:0 0 auto;color:var(--mut);margin-right:-4px;cursor:grab}
+.slotrow .dlgrip .i{width:18px;height:18px}
+.slotrow.kpflash{outline:2px solid var(--accent-ink,var(--bio));transition:outline-color .6s}
+@media (prefers-reduced-motion:reduce){.dlrow{transition:none}}
+/* Home consistency calendar: each day is a hex-shaped button; its fill is a real background so contrast is measurable */
+.hgcal{border:1px solid var(--ln,var(--line));border-radius:18px;background:var(--s1,var(--card));padding:12px 12px 10px;margin-bottom:24px}
+.hgtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.hgtab{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:52px;padding:8px 10px;border-radius:12px;border:1px solid var(--ln,var(--line));background:transparent;color:var(--txt);font:inherit;cursor:pointer;text-align:left}
+.hgtab b{font-size:13px}.hgtab span{font-size:18px;font-weight:800;line-height:1}.hgtab small{font-size:13px;font-weight:600;color:var(--mut)}
+.hgtab.on{border-color:var(--accent-ink,var(--bio));box-shadow:inset 0 0 0 1px var(--accent-ink,var(--bio))}
+.hgwk,.hggrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.hgwk span{text-align:center;font:600 13px/1 var(--mono);color:var(--mut);padding:2px 0 6px}
+.hgd{--hxc:var(--ln2,var(--line));--hxf:var(--ln2,var(--line));position:relative;display:block;aspect-ratio:30/34;min-height:34px;padding:0;border:0;background:var(--hxc);color:var(--txt);cursor:pointer;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hgd .hx{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(var(--hxf),var(--hxf)),var(--s1,var(--card));clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hgd i{font-style:normal;font-size:13px;font-weight:700;line-height:1;color:inherit}
+.hgd.first i{text-transform:uppercase;letter-spacing:.2px}
+.hgd.on.t{--hxc:var(--bio);--hxf:var(--bio);color:#0b0f14}.hgd.on.f{--hxc:#45b8ff;--hxf:#45b8ff;color:#0b0f14}.hgd.on.w{--hxc:var(--txt);--hxf:var(--txt);color:var(--bg)}
+:root:not([data-theme="dark"]) .hgd.on.t{color:#fff}
+.hgd.today{--hxc:var(--accent-ink,var(--bio))}.hgd.today .hx{inset:3px}
+.hgd.fut{cursor:default;--hxc:var(--ln2,var(--line));--hxf:var(--s1,var(--card));color:var(--mut)}.hgd.fut .hx{inset:1.5px}.hgd.fut i{font-weight:500}
+.hgd:focus-visible{outline:none;--hxc:var(--accent-ink,var(--bio))}.hgd:focus-visible .hx{inset:3px}
+.hgkey{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:10px 2px 0}
+.hgk{width:12px;height:12px;border-radius:3px;display:inline-block}.hgk.tdy{background:none;border:2px solid var(--accent-ink,var(--bio))}
+.hgnote{margin-left:auto}
+.hgd.today.on{--hxc:var(--txt)}
+/* X603 */
+.ownadd{width:100%;margin:12px 0 4px;min-height:48px;justify-content:center}
+.msnw .lub[disabled]{opacity:.35}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7826,7 +7858,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',typeof storeJSON==='function'?storeJSON():JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.60.1';
+const APP_VERSION='3.61.0';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -10332,7 +10364,7 @@ function renderExDetail(exId){ const e=exById(exId); if(!e) return ''; const U=w
   if(!sets.length&&!dur.length){ return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}<div class="desc">No sets logged yet. Log this lift in Train and your history, records and charts show up here.</div></div>`; }
   if(dur.length&&!sets.length){ const tot=dur.reduce((a,w)=>a+(+w.dur||0),0); const last=dur[dur.length-1];
     return hd+`<div class="picker-scroll">${exDemo(exId)}${muscleCards(exId)}${exDetailTabs(exId)}<div class="jtiles"><div class="jtile"><div class="v">${dur.length}</div><div class="l">sessions</div></div><div class="jtile"><div class="v">${tot}</div><div class="l">total min</div></div><div class="jtile"><div class="v">${Math.round(tot/dur.length)}</div><div class="l">avg min</div></div></div>
-      <div class="section-title" style="font-size:12px">History</div>${[...dur].reverse().slice(0,40).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur} min</span></div>`).join('')}</div>`; }
+      <div class="section-title" style="font-size:12px">History</div>${[...dur].reverse().slice(0,40).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur} min${wDist(w)}</span></div>`).join('')}</div>`; }
   const prW=sets.reduce((m,w)=>{ const dw=toDispW(w.w,w.unit); return (dw>m.w||(dw===m.w&&+w.reps>m.reps))?{w:dw,reps:+w.reps,d:w.date}:m; },{w:-1e9,reps:0}); if(prW.w<-1e8) prW.w=0;
   const prE=Math.round(sets.reduce((m,w)=>Math.max(m,e1rm(toDispW(w.w,w.unit),w.reps)),0));
   const totSets=sets.length, totVol=Math.round(sets.reduce((a,w)=>a+Math.max(0,toDispW(w.w,w.unit))*(+w.reps||0),0));
@@ -11274,7 +11306,7 @@ function renderTraining(){
   const rowHtml=exId=>{ const e=exById(exId); if(!e) return '';
     if(e.type==='cardio'||e.type==='stretch'){ const kindLab=e.type==='cardio'?'cardio':'stretch';
       const lh=(store.workouts||[]).filter(w=>w.exId===exId).slice().reverse();
-      const dhist=lh.length?`<details class="exform exhist"><summary>Recent (${lh.length})</summary>${lh.slice(0,8).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur!=null?w.dur+' min':(w.w?w.w+' min':'done')}</span><span class="lx" onclick="delWorkout('${w.id}')">×</span></div>`).join('')}</details>`:'';
+      const dhist=lh.length?`<details class="exform exhist"><summary>Recent (${lh.length})</summary>${lh.slice(0,8).map(w=>`<div class="logrow sm"><span class="ld">${w.date}</span><span>${w.dur!=null?w.dur+' min'+wDist(w):(w.w?w.w+' min':'done')}</span><span class="lx" onclick="delWorkout('${w.id}')">×</span></div>`).join('')}</details>`:'';
       return `<div class="exrow"><div class="exhd"><b onclick="openExDetail('${exId}')" style="cursor:pointer" title="History, records & charts">${esc(e.name)}</b><span class="extag">${esc(e.muscle)} · ${kindLab}</span><button class="exrm" style="margin-left:auto" onclick="openSwap('${exId}')" title="Swap for an alternative" aria-label="Swap"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h13M14 4l3 3-3 3M20 17H7M10 14l-3 3 3 3"/></svg></button><button class="exrm" onclick="removeExFromDay('${exId}')" title="Remove" aria-label="Remove"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
         <div class="exlog"><input id="d-${exId}" type="number" min="0" inputmode="numeric" placeholder="minutes"><span style="font-size:12px;color:var(--mut)">min</span><button class="minibtn" onclick="logDuration('${exId}')">Log</button></div>${dhist}</div>`; }
     const s=suggestNext(exId); const l=lastLog(exId); const F=(window.DATA.exForm||{})[exId]; const pt=pendType(exId); const tm=setTypeMeta(pt); const ss=supersetKey(exId);
@@ -13457,6 +13489,8 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.61.0',d:'2026-12-08',items:[['new','Add your own lift from the exercise picker: name, equipment, main muscle, and whether it\u2019s held for time'],['new','Fitbod runs and walks keep their distance. Import the same file again to add it to the ones you already have'],['new','My stack: new schedules, Training days (follows your program) and Every few days. A coach sheet line like \u201cE3D\u201d or \u201ctwice a day\u201d now comes in set up'],['fix','My stack says \u201c1 serving\u201d, not \u201c1 servings\u201d']]},
+  {v:'3.60.2',d:'2026-12-08',items:[['imp','Home: the consistency calendar now has Mon to Sun columns and a date on every day. Pick Trained, Fueled or Weighed above it, and tap any day to see it'],['new','Your meals: hold a meal and drag it up or down to change the order'],['fix','Moving, renaming or adding a meal keeps you right where you were, with the list still open']]},
   {v:'3.60.1',d:'2026-12-08',items:[['new','Incline Barbell Bench Press is a built-in lift. Your Fitbod \u201cBarbell Incline Bench Press\u201d sets move onto it, with their history and records'],['new','Today\u2019s lifts: hold a lift and drag it up or down to change the order. A superset moves as one'],['fix','Pick the right move: the search box stays at the top while you scroll the results']]},
   {v:'3.60.0',d:'2026-12-07',items:[['new','Import your coach\u2019s supplements, vitamins and gear sheet into My stack: amounts, times and days, with the coach\u2019s own words in each item'],['new','Anything unclear on the sheet is flagged for you to check, never guessed quietly'],['new','Print My stack: a week of tick boxes by time of day, the gear week with weekly totals, and an injection log']]},
   {v:'3.59.0',d:'2026-12-07',items:[['new','Tap a food to set how much you had, in grams, ounces, millilitres or cups, and the macros recalculate. Eggs and other foods counted in pieces go up and down one at a time'],['new','Each food says whether it\u2019s weighed raw or cooked, from your plan or from its calories per gram'],['new','Plan changes open to show exactly what changed, and repeats show once'],['new','Tap a day on the Home calendar to see what you trained, ate, drank and weighed'],['new','When your coach\u2019s plan is on, Fuel shows the coach\u2019s targets first, with BioNyx\u2019s estimate below to compare'],['fix','Food names no longer get squeezed by the amount buttons']]},
@@ -13587,7 +13621,7 @@ function workoutDays(){ const by={}; (store.workouts||[]).forEach(w=>{ (by[w.dat
 function workoutDayHTML(day,open){ const U=wUnit(); const byEx={}; const order=[]; day.ws.forEach(w=>{ if(!byEx[w.exId]){ byEx[w.exId]=[]; order.push(w.exId); } byEx[w.exId].push(w); });
   const sets=day.ws.filter(w=>w.reps!=null).length; const vol=Math.round(day.ws.reduce((a,w)=>a+volForEntry(w),0)); const mins=day.ws.reduce((a,w)=>a+(+w.dur||0),0);
   const name=(day.ws.find(w=>w.day)||{}).day||''; const dt=parseLocal(day.date).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
-  const rows=order.map(id=>{ const e=exById(id)||{name:id}; const list=byEx[id]; const txt=list.map(w=>w.dur!=null?`${w.dur} min`:`${blIs(w)?blTxt(w.w,w.unit,1):fmt(toDispW(w.w,w.unit))}×${w.reps}${w.type&&w.type!=='work'?`<small>${esc(stTypeShort(w.type)||w.type)}</small>`:''}`).join(', ');
+  const rows=order.map(id=>{ const e=exById(id)||{name:id}; const list=byEx[id]; const txt=list.map(w=>w.dur!=null?`${w.dur} min${wDist(w)}`:`${blIs(w)?blTxt(w.w,w.unit,1):fmt(toDispW(w.w,w.unit))}×${w.reps}${w.type&&w.type!=='work'?`<small>${esc(stTypeShort(w.type)||w.type)}</small>`:''}`).join(', ');
     return `<button class="wlx" onclick="openExDetail('${id}')"><span class="xlpic b2xl">${b2Pic(id,'thumb')}</span><span class="xlt"><b>${esc(e.name)}</b><small>${txt}</small></span></button>`; }).join('');
   return `<details class="fprow wlday" id="wl-${day.date}" ${open?'open':''}><summary><span class="qic wlic"><b>${parseLocal(day.date).getDate()}</b><small>${parseLocal(day.date).toLocaleDateString(undefined,{month:'short'}).toUpperCase()}</small></span><span class="qt"><b>${esc(name?dayTitle(name):dt)}</b><small>${name?dt+' · ':''}${order.length} lift${order.length===1?'':'s'}${xWorkTxt(day.ws)?' · '+xWorkTxt(day.ws):''}${vol?` · ${vol>=10000?Math.round(vol/1000)+'k':fmtN(vol)} ${U}`:''}${mins?` · ${mins} min`:''}</small></span>${xi('chev','sm')}</summary><div class="fpb">${rows}</div></details>`; }
 function workoutLogHTML(limit){ const days=workoutDays(); if(!days.length) return '';
@@ -17395,7 +17429,7 @@ function msNew(kind,ref){ const otc=(window.DATA&&window.DATA.otc)||[]; let name
 /* the whole sheet re-renders when an option is tapped: keep the scroll position and put focus back on the tapped control */
 function msForm(fk){ const F=MS.f; if(!F) return; const ex=F.id?msS().items.find(i=>i.id===F.id):null; const nameEd=F.kind==='custom';
   const sh=document.getElementById('xsheet-sheet'); const keep=sh&&document.getElementById('xsheet').classList.contains('open')&&sh.querySelector('#ms-dose')?[sh.scrollTop,...[...sh.querySelectorAll('.xbody')].map(e=>e.scrollTop)]:null;
-  const freq=[['daily','Every day'],['eod','Every other day'],['days','Set days'],['week','Times a week']];
+  const freq=[['daily','Every day'],['train','Training days'],['eod','Every other day'],['nd','Every few days'],['days','Set days'],['week','Times a week']]; const ev=Math.min(14,Math.max(2,+F.every||3));
   const n=Math.min(7,Math.max(1,+F.n||1)); const doseV=F.doseTxt!=null?F.doseTxt:(F.dose!=null?msNum(F.dose):'');
   xsheet(sheetHd(ex?'Edit item':'Add to stack','xsheet')+`<div class="xbody lhfm">
     ${nameEd?`<label class="lhf"><span>Name</span><input type="text" id="ms-name" maxlength="60" value="${esc(F.name)}" oninput="MS.f.name=this.value" placeholder="e.g. Magnesium glycinate"></label>`:`<h2 class="msname">${esc(F.name)}</h2>`}
@@ -17404,7 +17438,7 @@ function msForm(fk){ const F=MS.f; if(!F) return; const ex=F.id?msS().items.find
       <label class="lhf"><span>Unit</span><select id="ms-unit" onchange="MS.f.unit=this.value">${(MS_UNITS.includes(F.unit)?MS_UNITS:[F.unit,...MS_UNITS]).map(u=>`<option ${u===F.unit?'selected':''}>${esc(u)}</option>`).join('')}</select></label></div>
     <div class="lhph" id="ms-fl">How often</div><div class="msopts" role="group" aria-labelledby="ms-fl">${freq.map(([k,l])=>`<button class="msopt ${F.freq===k?'on':''}" data-k="f-${k}" aria-pressed="${F.freq===k}" onclick="MS.f.freq='${k}';msForm('f-${k}')">${l}</button>`).join('')}</div>
     ${F.freq==='days'?`<div class="msdays" role="group" aria-label="Days">${MS_DOW.map((d,ix)=>`<button class="msday ${F.days.includes(ix)?'on':''}" data-k="d-${ix}" aria-pressed="${F.days.includes(ix)}" aria-label="${d}" onclick="msDay(${ix})">${d.slice(0,2)}</button>`).join('')}</div>`:''}
-    ${F.freq==='week'?`<div class="msnw"><button class="lub" data-k="n-1" aria-label="Fewer times a week" onclick="MS.f.n=Math.max(1,(+MS.f.n||1)-1);msForm('n-1')">−</button><b aria-live="polite">${n}× a week</b><button class="lub" data-k="n+1" aria-label="More times a week" onclick="MS.f.n=Math.min(7,(+MS.f.n||1)+1);msForm('n+1')">+</button></div>`:''}
+    ${F.freq==='nd'?`<div class="msnw"><button class="lub" data-k="e-1" aria-label="Fewer days apart" ${ev<=2?'disabled':''} onclick="MS.f.every=Math.max(2,(+MS.f.every||3)-1);msForm('e-1')">−</button><b aria-live="polite">Every ${ev} days</b><button class="lub" data-k="e+1" aria-label="More days apart" ${ev>=14?'disabled':''} onclick="MS.f.every=Math.min(14,(+MS.f.every||3)+1);msForm('e+1')">+</button></div>`:''}${F.freq==='train'?`<p class="lhhint">On the days your program has training. It follows your program if the days change.</p>`:''}${F.freq==='week'?`<div class="msnw"><button class="lub" data-k="n-1" aria-label="Fewer times a week" onclick="MS.f.n=Math.max(1,(+MS.f.n||1)-1);msForm('n-1')">−</button><b aria-live="polite">${n}× a week</b><button class="lub" data-k="n+1" aria-label="More times a week" onclick="MS.f.n=Math.min(7,(+MS.f.n||1)+1);msForm('n+1')">+</button></div>`:''}
     <div class="lhph" id="ms-tl">Time of day</div><div class="msopts" role="group" aria-labelledby="ms-tl">${MS_TIMES.map(([k,l])=>`<button class="msopt ${F.time===k?'on':''}" data-k="t-${k}" aria-pressed="${F.time===k}" onclick="MS.f.time='${k}';msForm('t-${k}')">${l}</button>`).join('')}</div>
     <div class="lhtop" style="margin-top:14px"><label class="lhf"><span>Start date</span><input type="date" id="ms-start" value="${esc(F.start)}" onchange="MS.f.start=this.value"></label>
       <label class="lhf"><span>End date <i>(optional)</i></span><input type="date" id="ms-end" value="${esc(F.end||'')}" onchange="MS.f.end=this.value"></label></div>
@@ -17426,7 +17460,7 @@ function msSave(){ const F=MS.f; if(!F) return; const s=msS(); const T=todayKey(
   if(!msDk(start)){ toast('Pick a start date'); return; } if(end&&!msDk(end)){ toast('Pick an end date, or leave it empty'); return; } if(end&&end<start){ toast('The end date is before the start date'); return; }
   if(F.freq==='days'&&!(F.days||[]).length){ toast('Pick at least one day'); return; }
   const unit=(document.getElementById('ms-unit')||{}).value||F.unit; const notes=String((document.getElementById('ms-notes')||{}).value||'').slice(0,300);
-  const rec={kind:F.kind,ref:F.ref,name,dose,unit,freq:F.freq,days:F.freq==='days'?F.days.slice():[],n:F.freq==='week'?Math.min(7,Math.max(1,+F.n||1)):null,time:F.time,start,end,notes};
+  const rec={kind:F.kind,ref:F.ref,name,dose,unit,freq:F.freq,days:F.freq==='days'?F.days.slice():[],n:F.freq==='week'?Math.min(7,Math.max(1,+F.n||1)):null,every:F.freq==='nd'?Math.min(14,Math.max(2,+F.every||3)):null,time:F.time,start,end,notes};
   let fid=null;
   if(F.id){ const i=s.items.find(x=>x.id===F.id); if(!i){ MS.f=null; closeSheet('xsheet'); msRender(); return; } const ch=[];
     if(i.name!==rec.name) ch.push(`renamed to ${rec.name}`);
@@ -20497,13 +20531,13 @@ function fbDate(v){ const s=String(v||'').trim().replace(/^(\d{4}-\d{2}-\d{2})[ 
 function fbHash(s){ let a=0x811c9dc5, b=0x01000193^s.length; for(let i=0;i<s.length;i++){ const c=s.charCodeAt(i); a=Math.imul(a^c,16777619)>>>0; b=Math.imul(b+c,2654435761)>>>0; } return a.toString(36)+b.toString(36).slice(0,4); }
 /* rows → sets in your unit. Each set gets a short fingerprint (time, lift, reps, kilograms, seconds) so a second import of the same history adds nothing twice */
 function fbRead(text){ const L=fbCsv(text); if(L.length<2) return null; const H=L[0].map(h=>h.trim().toLowerCase()); const ix=k=>H.findIndex(h=>h===k||h.startsWith(k));
-  const iD=ix('date'), iE=ix('exercise'), iR=ix('reps'), iW=H.findIndex(h=>/^weight/.test(h)), iS=ix('duration'), iWu=ix('iswarmup'), iMu=ix('multiplier'); if(iD<0||iE<0||iR<0||iW<0) return null;
+  const iD=ix('date'), iE=ix('exercise'), iR=ix('reps'), iW=H.findIndex(h=>/^weight/.test(h)), iS=ix('duration'), iWu=ix('iswarmup'), iMu=ix('multiplier'), iDi=ix('distance'); if(iD<0||iE<0||iR<0||iW<0) return null;
   const kgIn=/kg/.test(H[iW]); const metric=typeof isMetric==='function'&&isMetric(); const unit=metric?'kg':'lb';
   const toKg=v=>kgIn?v:v/2.20462; const toU=v=>{ const kg=toKg(v); return metric?Math.round(kg*4)/4:Math.round(kg*2.20462*2)/2; };
   const out=[]; const names={}; const mul={}; const tm={}; let bad=0;
   for(let r=1;r<L.length;r++){ const c=L[r]; const name=String(c[iE]||'').replace(/\s+/g,' ').trim(); const dt=fbDate(c[iD]);
     if(!name||!dt){ bad++; continue; } const reps=Math.max(0,Math.round(+c[iR]||0)), w=Math.abs(+c[iW]||0), dur=iS>=0?Math.max(0,+c[iS]||0):0;
-    names[name]=(names[name]||0)+1; if(iMu>=0){ const m=String(+c[iMu]||0); (mul[name]=mul[name]||{})[m]=(mul[name][m]||0)+1; } if(!reps&&dur>0&&!w) tm[name]=(tm[name]||0)+1; out.push({name,date:fmtLocal(dt),t:dt.getTime(),reps,w:w>0?toU(w):0,dur,warm:iWu>=0&&/^\s*(true|1|yes)\s*$/i.test(c[iWu]||''),
+    names[name]=(names[name]||0)+1; if(iMu>=0){ const m=String(+c[iMu]||0); (mul[name]=mul[name]||{})[m]=(mul[name][m]||0)+1; } if(!reps&&dur>0&&!w) tm[name]=(tm[name]||0)+1; out.push({name,date:fmtLocal(dt),t:dt.getTime(),reps,w:w>0?toU(w):0,dur,dist:iDi>=0?Math.max(0,+c[iDi]||0):0,warm:iWu>=0&&/^\s*(true|1|yes)\s*$/i.test(c[iWu]||''),
       k:Math.round(dt.getTime()/1000)+'|'+cxNorm(name)+'|'+reps+'|'+Math.round(toKg(w)*10)+'|'+Math.round(dur)}); }
   /* identical rows in the same workout are separate sets: number repeats so each keeps its own fingerprint */
   const seen={}; out.forEach(s=>{ const n=seen[s.k]=(seen[s.k]||0)+1; s.k=fbHash(n>1?s.k+'#'+n:s.k); });
@@ -20565,7 +20599,7 @@ function fbImport(){ if(!FB) return; const pick=fbPick().sort((a,b)=>a.t-b.t); i
   const coBefore=new Set(cxStore().map(r=>r.id)); const ids={}; const timedIds={};
   pick.forEach(s=>{ let id=ids[s.name]; if(!id){ id=ids[s.name]=FB.map[s.name]||fbNew(s.name,!!(FB.F.timed&&FB.F.timed[s.name])); } if(!id) return; const e=exById(id);
     const base={id:'f'+s.k,date:s.date,day:'Fitbod',exId:id,src:batch,fbk:s.k};
-    if((e&&e.type==='cardio')||(FB_CARDIO.test(s.name)&&!s.reps&&!s.w)){ add.push(Object.assign(base,{dur:Math.max(1,Math.round(s.dur/60)),type:'cardio'})); return; }
+    if((e&&e.type==='cardio')||(FB_CARDIO.test(s.name)&&!s.reps&&!s.w)){ add.push(Object.assign(base,{dur:Math.max(1,Math.round(s.dur/60)),type:'cardio'},s.dist>0?{dist:Math.round(s.dist)}:{})); return; }
     const timed=!s.reps&&s.dur>0; if(timed) timedIds[id]=1;
     const o=Object.assign(base,{w:s.w,reps:timed?Math.round(s.dur):s.reps,type:s.warm?'warm':'work',unit});
     if(typeof BL_SETS!=='undefined'&&BL_SETS[id]){ const as=/assist/i.test(s.name)&&s.w>0; if(as) o.w=-s.w; o.lm=as?'assist':s.w>0?'add':'bw'; }
@@ -20623,13 +20657,13 @@ function storeJSON(){ const W=Array.isArray(store.workouts)?store.workouts:[]; i
   rows.forEach(w=>{ const d=fbDay(w.date); if(d<base) base=d; });
   const L=rows.map(w=>{ let e=exI[w.exId]; if(e==null){ e=exI[w.exId]=ex.length; ex.push(w.exId); } const bk=w.src+'/'+(w.unit||''); let b=btI[bk]; if(b==null){ b=btI[bk]=bt.length; bt.push(bk); }
     const t=w.type==='cardio'?'c':w.type==='warm'?'u':'w'; const lm=w.lm==='bw'?'b':w.lm==='add'?'a':w.lm==='assist'?'s':'';
-    return [(fbDay(w.date)-base).toString(36),e.toString(36),b.toString(36),t,t==='c'?'':w.w,t==='c'?'':w.reps,t==='c'?w.dur:'',lm,w.fbk].join('|'); });
-  return JSON.stringify(Object.assign({},store,{workouts:keep,fbHist:{v:1,base,ex,bt,r:L.join(';')}})); }
+    return [(fbDay(w.date)-base).toString(36),e.toString(36),b.toString(36),t,t==='c'?'':w.w,t==='c'?'':w.reps,t==='c'?w.dur:'',lm,w.fbk,t==='c'&&w.dist!=null?w.dist:''].join('|'); });
+  return JSON.stringify(Object.assign({},store,{workouts:keep,fbHist:{v:2,base,ex,bt,r:L.join(';')}})); }
 function fbUnpack(){ const H=store.fbHist; if(H==null) return; const out=[];
-  try{ if(H.v!==1||typeof H.r!=='string'||!Array.isArray(H.ex)||!Array.isArray(H.bt)||typeof H.base!=='number') throw 0;
-    H.r.split(';').forEach(row=>{ if(!row) return; const f=row.split('|'); if(f.length!==9) throw 0; const ex=H.ex[parseInt(f[1],36)], bk=String(H.bt[parseInt(f[2],36)]||''), [src,unit]=bk.split('/'); if(!ex||!src||!f[8]) throw 0;
+  try{ if((H.v!==1&&H.v!==2)||typeof H.r!=='string'||!Array.isArray(H.ex)||!Array.isArray(H.bt)||typeof H.base!=='number') throw 0;
+    H.r.split(';').forEach(row=>{ if(!row) return; const f=row.split('|'); if(f.length!==9&&f.length!==10) throw 0; const ex=H.ex[parseInt(f[1],36)], bk=String(H.bt[parseInt(f[2],36)]||''), [src,unit]=bk.split('/'); if(!ex||!src||!f[8]) throw 0;
       const w={id:'f'+f[8],date:fbDate2(H.base+parseInt(f[0],36)),day:'Fitbod',exId:ex,src,fbk:f[8]};
-      if(f[3]==='c'){ w.dur=+f[6]; w.type='cardio'; } else { w.w=+f[4]; w.reps=+f[5]; if(isNaN(w.w)||isNaN(w.reps)) throw 0; w.type=f[3]==='u'?'warm':'work'; if(unit) w.unit=unit; if(f[7]) w.lm=f[7]==='b'?'bw':f[7]==='a'?'add':'assist'; }
+      if(f[3]==='c'){ w.dur=+f[6]; w.type='cardio'; if(f[9]) w.dist=+f[9]; } else { w.w=+f[4]; w.reps=+f[5]; if(isNaN(w.w)||isNaN(w.reps)) throw 0; w.type=f[3]==='u'?'warm':'work'; if(unit) w.unit=unit; if(f[7]) w.lm=f[7]==='b'?'bw':f[7]==='a'?'add':'assist'; }
       out.push(w); }); }
   catch(e){ /* can't read it (a newer format, or damaged): keep it exactly as saved, and keep a copy the data-loss sheet can offer */
     try{ if(!localStorage.getItem('stacksmart_broken')){ localStorage.setItem('stacksmart_broken',JSON.stringify({fbHist:H})); } if(typeof BNX!=='undefined'&&!BNX.broken) BNX.broken={len:JSON.stringify(H).length,kept:true}; }catch(_){}
@@ -20743,7 +20777,7 @@ function dayTargets(d){ try{ const o=typeof cdOnDate==='function'?cdOnDate(d):nu
   try{ const t=(window.baseTargets||targets)(); return {kcal:t.kcal,p:t.p,cb:t.cb,f:t.f,water:t.water}; }catch(e){ return {}; } }
 function dayPeek(d){ const ws=(store.workouts||[]).filter(w=>w.date===d); const lifts={}; ws.forEach(w=>{ (lifts[w.exId]=lifts[w.exId]||[]).push(w); });
   const U=isMetric()?'kg':'lb'; const liftRows=Object.keys(lifts).map(id=>{ const L=lifts[id], e=exById(id); const nm=e?e.name:id; const card=L.find(w=>w.type==='cardio');
-      if(card){ const mins=L.reduce((a,w)=>a+(+w.dur||0),0); return `<div class="cdf"><span>${esc(nm)}</span><span>${mins} min</span></div>`; }
+      if(card){ const mins=L.reduce((a,w)=>a+(+w.dur||0),0); return `<div class="cdf"><span>${esc(nm)}</span><span>${mins} min${wDist({dist:L.reduce((a,w)=>a+(+w.dist||0),0)})}</span></div>`; }
       const work=L.filter(w=>w.type!=='warm'); const top=work.reduce((b,w)=>(+w.w||0)>(+b.w||0)?w:b,work[0]||L[0]);
       return `<div class="cdf"><span>${esc(nm)}</span><span>${work.length} set${work.length===1?'':'s'}${top&&top.w?' · top '+fdNum(Math.abs(top.w))+' '+(top.unit||U)+(top.w<0?' assist':'')+' × '+top.reps:''}</span></div>`; }).join('');
   const mac=dayMacros(d), tg=dayTargets(d), wat=waterOn(d), meals=mealsOn(d).filter(mealCounts).length; const wt=(store.tracker||[]).filter(e=>e.date===d&&e.weight!=null&&e.weight!=='').pop();
@@ -20826,13 +20860,15 @@ function stOne(r,secName){ const out=[]; const flags=[]; let inferred=false;
   let freq='daily', n=null; let days=stDays(ttxt); let time=stTime(ttxt); let sched=true;
   const twice=/\b(2x|twice|two times)\s*(a |per |\/)?\s*(day|daily)\b|\bbid\b|\bam and pm\b|morning and (night|evening)/i.test(tl+' '+dtxt.toLowerCase());
   const nWk=/(\d)\s*x\s*(a |per |\/)?\s*(week|wk)|\b(twice|two times)\s*(a|per)\s*week|\bonce\s*(a|per)\s*week|\bweekly\b|\bevery week\b/i.exec(tl+' '+dtxt.toLowerCase());
-  if(/\be3d\b|every (3|three|third) days?/i.test(tl)){ freq='days'; days=[]; sched=false; flags.push(`The sheet says every third day. My stack can’t repeat on that rhythm yet, so no days are set. Pick days in My stack, or tick it when you take it.`); }
-  else if(/\beod\b|every other day|alternate days/i.test(tl)){ freq='eod'; days=[]; }
+  const evm=/\be(\d{1,2})d\b|every\s+(\d+|three|four|five|six|seven|third|fourth|fifth)\s+days?/i.exec(tl); let every=null, evBad=false; if(evm){ const W={three:3,four:4,five:5,six:6,seven:7,third:3,fourth:4,fifth:5}; every=+(evm[1]||W[String(evm[2]).toLowerCase()]||evm[2]); if(every===2){ every=null; } else if(!(every>=3&&every<=14)){ every=null; evBad=true; } }
+  if(evBad){ freq='days'; days=[]; sched=false; flags.push(`The sheet says “${ttxt}”. My stack repeats every 2 to 14 days, so no schedule is set. Set it in My stack.`); }
+  else if(every){ freq='nd'; days=[]; }
+  else if(/\beod\b|\be2d\b|every other day|every 2 days|alternate days/i.test(tl)){ freq='eod'; days=[]; }
   else if(days.length){ freq='days'; }
   else if(nWk){ freq='week'; n=nWk[1]?+nWk[1]:/twice|two/i.test(nWk[0])?2:1; }
-  else if(twice){ freq='daily'; flags.push(`The sheet says twice a day. Add a second entry for the other time in My stack${dose!=null?`, and check whether ${dose} ${unit} is each dose or the day’s total`:''}.`); if(dose!=null&&gear){ dose=null; } }
+  else if(twice){ freq='daily'; flags.push(`The sheet says twice a day, so it comes in as a morning and an evening entry${dose!=null?(gear?`. It isn’t clear if ${dose} ${unit} is each shot or the day’s total, so the amount is left blank`:`, ${dose} ${unit} each. Check that’s each dose, not the day’s total`):''}.`); if(dose!=null&&gear){ notes.unshift(`Sheet: ${dtxt}`); dose=null; } }
   else if(/every (day|morning|night|evening)|daily|nightly|each (day|morning|night)/i.test(tl+' '+dtxt.toLowerCase())||(!gear&&time!=='train')){ freq='daily'; }
-  else if(time==='train'){ const td=stTrainDays(); if(td&&!/\bntd|non.?training|off days?|rest days?/i.test(ttxt)){ freq='days'; days=td; inferred=true; } }
+  else if(time==='train'){ const td=stTrainDays(); if(td&&!/\bntd|non.?training|off days?|rest days?/i.test(ttxt)){ freq='train'; days=[]; inferred=true; } }
   else if(gear){ if(/\b(morning|night|evening|bed|am|pm)\b/i.test(tl)) freq='daily'; else { freq='days'; days=[]; sched=false; flags.push(`The sheet doesn’t say how often${ttxt?` (“${ttxt}”)`:''}. No days are set; set the schedule in My stack.`); } }
   /* gear amounts: the dose column is usually the week's total when days are named; a per-shot amount in the timing wins; disagreements are flagged */
   if(gear&&freq==='days'&&days.length&&(dose!=null||conc)){ const per=ST_DOSE.exec(ttxt); const perWk=per&&new RegExp(per[0].replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\s*(\\/\\s*w(ee)?k|a week|per week|weekly)','i').test(ttxt);
@@ -20841,10 +20877,12 @@ function stOne(r,secName){ const out=[]; const flags=[]; let inferred=false;
     else if(per&&perWk){ const wk=stNum(per[1]); const pd=Math.round(wk/k*100)/100; if(Math.abs(dose-pd)>0.01&&Math.abs(dose-wk)>0.01) flags.push(`The sheet says ${dtxt} and “${ttxt}”, which don’t agree. Check the amount with your coach.`); notes.unshift(`${wk} ${unit} a week`); dose=pd; }
     else if(per){ const pd=stNum(per[1]); if(Math.abs(pd*k-dose)>0.01&&Math.abs(pd-dose)>0.01) flags.push(`The sheet says ${dtxt} in the dose column and ${per[0]} per shot on ${k} day${k>1?'s':''} (${Math.round(pd*k*100)/100} a week). Check which is right with your coach.`); if(Math.abs(pd-dose)>0.01) notes.unshift(`${dose} ${unit} a week`); dose=pd; unit=stUnit(per[2])||unit; }
     else if(k>1){ const pd=Math.round(dose/k*100)/100; notes.unshift(`${dose} ${unit} a week`); flags.push(`The sheet gives ${dose} ${unit} with ${k} days, read as ${dose} ${unit} a week: ${pd} ${unit} on each day. Check that’s what your coach means.`); dose=pd; } }
+  if(gear&&freq==='nd'&&dose!=null){ flags.push(`The sheet gives ${dose} ${unit} every ${every} days. It isn’t clear if that’s each shot or a weekly total, so the amount is left blank. Check with your coach and set it in My stack.`); notes.unshift(`Sheet: ${dtxt}`); dose=null; }
   if(gear&&freq==='eod'&&dose!=null){ flags.push(`The sheet gives ${dose} ${unit} every other day. On this kind of sheet the dose column is often the week’s total, so the amount is left blank. Check with your coach and set it in My stack.`); notes.unshift(`Sheet: ${dtxt}`); dose=null; }
   if(gear&&freq==='week'&&(n||1)>1&&dose!=null){ flags.push(`The sheet gives ${dose} ${unit} ${n}× a week. It isn’t clear if that’s each shot or the week’s total, so the amount is left blank. Set it in My stack.`); notes.unshift(`Sheet: ${dtxt}`); dose=null; }
   if(ttxt) notes.push('When: '+ttxt); if(brand&&!/^(any brand|brand of (your )?choice)$/i.test(brand)) notes.push('Brand: '+brand);
-  const base={name:name.slice(0,60),kind,ref,dose,unit,freq,days:freq==='days'?days:[],n:freq==='week'?(n||1):null,time,notes:notes.join(' · ').slice(0,300),sec:secName,flags,src:'coach',inferred,sched};
+  const base={name:name.slice(0,60),kind,ref,dose,unit,freq,days:freq==='days'?days:[],n:freq==='week'?(n||1):null,every:freq==='nd'?every:null,time,notes:notes.join(' · ').slice(0,300),sec:secName,flags,src:'coach',inferred,sched};
+  if(twice&&freq==='daily'&&!days.length){ const ev=/bed|night|sleep/i.test(tl)?['bed','bedtime']:['pm','evening']; out.push(Object.assign({},base,{time:'am',name:base.name+' (morning)'}),Object.assign({},base,{time:ev[0],name:base.name+' ('+ev[1]+')',flags:[]})); return out; }
   const split=/(\d+(?:\.\d+)?)\s*(g|mg)\s*(am|morning)\b.*?(\d+(?:\.\d+)?)\s*(g|mg)\s*(before bed|bed|pm|evening)/i.exec(ttxt);
   if(split){ out.push(Object.assign({},base,{dose:+split[1],unit:stUnit(split[2]),time:'am',name:base.name+' (morning)',flags:[]}),Object.assign({},base,{dose:+split[4],unit:stUnit(split[5]),time:/bed/i.test(split[6])?'bed':'pm',name:base.name+(/bed/i.test(split[6])?' (bedtime)':' (evening)'),flags:[]})); return out; }
   out.push(base); return out; }
@@ -20857,7 +20895,7 @@ function stPairs(L){ const ids=new Set(L.filter(i=>i.kind==='cmp').map(i=>i.ref)
 let STK=null;
 function stOpen(S,file){ const nat=store.mode==='natural'; let L=stItems(S); const gearN=L.filter(i=>i.kind==='cmp').length; if(nat) L=L.filter(i=>i.kind!=='cmp');
   STK={S,L,file,nat,gearN}; stSheet(); }
-function stLine(i){ return [msDose(i)||'Amount not set',msSched(i)+(i.inferred?' (your training days)':''),msTimeLab(i.time)].join(' · '); }
+function stLine(i){ return [msDose(i)||'Amount not set',msSched(i)+(i.inferred?' (follows your program)':''),msTimeLab(i.time)].join(' · '); }
 function stSheet(){ if(!STK) return; const {S,L}=STK; const secs=[...new Set(L.map(i=>i.sec))]; const flags=L.filter(i=>i.flags.length); const pairs=stPairs(L);
   const cur=msS().items.filter(i=>i.src==='coach'&&!msStopped(i,todayKey()));
   xsheet(sheetHd('Supplements and gear','xsheet')+`<div class="xbody ctbody">
@@ -20869,7 +20907,7 @@ function stSheet(){ if(!STK) return; const {S,L}=STK; const secs=[...new Set(L.m
     <div class="lhbtm cdacts"><button class="xbtn ghost" onclick="STK=null;closeSheet('xsheet')">Cancel</button><button class="xbtn" id="st-go" onclick="stApply()">${xi('lncheck')}Add ${L.length} to My stack</button></div></div>`); }
 function stKey(i){ return (i.kind+'|'+(i.ref||'')+'|'+String(i.name).toLowerCase()).replace(/\s+/g,' '); }
 function stApply(){ if(!STK) return; const s=msS(); const T=todayKey(); const L=STK.L; const old=s.items.filter(i=>i.src==='coach'&&!msStopped(i,T)); const revB=(store.revisions||[]).slice(); const lastC=revB.length?revB[revB.length-1].cmp:undefined; const gl=[]; const lines=[]; const seen=new Set(); let add=0, ch=0, stop=0;
-  L.forEach(n=>{ const rec={kind:n.kind,ref:n.ref,name:n.name,dose:n.dose,unit:n.unit,freq:n.freq,days:n.days.slice(),n:null,time:n.time,notes:n.notes};
+  L.forEach(n=>{ const rec={kind:n.kind,ref:n.ref,name:n.name,dose:n.dose,unit:n.unit,freq:n.freq,days:n.days.slice(),n:n.freq==='week'?(n.n||1):null,every:n.freq==='nd'?(n.every||3):null,time:n.time,notes:n.notes};
     const o=old.find(x=>stKey(x)===stKey(n)&&!seen.has(x.id));
     if(o){ seen.add(o.id); const diff=[]; if(o.end){ o.end=''; diff.push('restarted'); } if(msDose(o)!==msDose(rec)) diff.push(`amount ${msDose(o)||'not set'} → ${msDose(rec)||'not set'}`); if(msSched(o)!==msSched(rec)) diff.push(`schedule ${msSched(o)} → ${msSched(rec)}`); if((o.time||'any')!==rec.time) diff.push(`time ${msTimeLab(o.time).toLowerCase()} → ${msTimeLab(rec.time).toLowerCase()}`);
       if(diff.length){ Object.assign(o,rec); msRev('edit',o,`Changed ${o.name}: ${diff.join(', ')}`); (o.kind==='cmp'?gl:lines).push(`${o.name}: ${diff.join(', ')}`); ch++; } else if((o.notes||'')!==rec.notes){ o.notes=rec.notes; } return; }
@@ -20992,6 +21030,111 @@ function xdrUp(e){ if(!XDR) return; const D=XDR; xdrEnd(); const B=D.B.slice(); 
 function xdrCancel(){ if(!XDR) return; xdrEnd(); XDR=null; }
 try{ const _xdrLL=xLiftList; xLiftList=function(){ const r=_xdrLL.apply(this,arguments); try{ xdrBind(); }catch(e){} return r; }; }catch(err){}
 /* ==== /X601 ==== */
+/* ==== X602 batch-3.60.2: Fuel › Plan stays where you are after a change; hold and drag to reorder your meals ==== */
+/* ---------- 1. a re-render of Fuel keeps the open section open, the page where it was, and focus on what you used ---------- */
+try{ const _kpRJ=renderJournal; renderJournal=function(){ let open=[], y=0, keep=false;
+    try{ const host=document.getElementById('journal-body'); keep=!!host&&typeof jView!=='undefined'&&jView==='plan'&&curView==='journal'; if(keep){ open=[...host.querySelectorAll('details.fprow[open]')].map(d=>d.id).filter(Boolean); y=window.scrollY; } }catch(e){}
+    const r=_kpRJ.apply(this,arguments);
+    try{ if(keep&&jView==='plan'&&open.length){ open.forEach(id=>{ const d=document.getElementById(id); if(d) d.open=true; }); window.scrollTo(0,y); } }catch(e){} return r; }; }catch(err){}
+/* moving a meal with ↑ / ↓ keeps focus on the same meal's button, so you can press again */
+try{ const _kpMS=jMoveSlot; jMoveSlot=function(i,dir){ const r=_kpMS.apply(this,arguments); try{ const k=i+dir; const rows=document.querySelectorAll('#fp-meals .slotrow'); const row=rows[k]; if(row){ const b=row.querySelectorAll('.slotctrl button')[dir<0?0:1]; const f=b&&!b.disabled?b:row.querySelectorAll('.slotctrl button')[dir<0?1:0]; if(f) f.focus({preventScroll:true}); row.classList.add('kpflash'); setTimeout(()=>row.classList.remove('kpflash'),700); } }catch(e){} return r; }; }catch(err){}
+/* ---------- 2. a small hold-and-drag helper for lists (used for your meals) ---------- */
+let DL=null;
+function dlBind(rows,drop,opts){ opts=opts||{}; rows.forEach((row,i)=>{ if(row._dl) return; row._dl=1; row.classList.add('dlrow');
+    row.addEventListener('pointerdown',e=>{ if(DL||(e.button!=null&&e.button!==0)) return; if(e.target.closest('button:not(.dlgrip),a,input,select,textarea')) return; const grip=!!e.target.closest('.dlgrip');
+      const sx=e.clientX, sy=e.clientY, pid=e.pointerId; let t=0; const off=()=>{ clearTimeout(t); document.removeEventListener('pointermove',pre); document.removeEventListener('pointerup',off); document.removeEventListener('pointercancel',off); };
+      const pre=ev=>{ if(ev.pointerId===pid&&Math.hypot(ev.clientX-sx,ev.clientY-sy)>8) off(); };
+      document.addEventListener('pointermove',pre); document.addEventListener('pointerup',off); document.addEventListener('pointercancel',off);
+      t=setTimeout(()=>{ off(); dlStart(rows,i,sy,pid,drop); },grip?150:380); },{passive:true}); }); }
+function dlScroller(el){ let s=el.parentElement; while(s&&s!==document.body&&s!==document.documentElement){ const cs=getComputedStyle(s); if(/(auto|scroll)/.test(cs.overflowY)&&s.scrollHeight>s.clientHeight) return s; s=s.parentElement; } return null; }
+function dlStart(rows,i,sy,pid,drop){ rows=rows.filter(r=>r.isConnected); if(!rows[i]) return; const sc=dlScroller(rows[i]); const rects=rows.map(r=>r.getBoundingClientRect()); const gap=rects.length>1?Math.max(0,rects[1].top-rects[0].bottom):6;
+  DL={rows,i,rects,startY:sy,lastY:sy,pid,drop,sc,s0:sc?sc.scrollTop:window.scrollY,h:rects[i].height+gap,target:i,at:0};
+  rows[i].classList.add('dldrag'); rows[i].parentElement.classList.add('dlon'); try{ navigator.vibrate&&navigator.vibrate(12); }catch(e){} try{ window.getSelection().removeAllRanges(); }catch(e){}
+  document.addEventListener('pointermove',dlMove,{passive:false}); document.addEventListener('touchmove',dlTouch,{passive:false}); document.addEventListener('pointerup',dlUp); document.addEventListener('pointercancel',dlCancel); document.addEventListener('click',dlEat,true); }
+function dlTouch(e){ if(DL) e.preventDefault(); }
+function dlEat(e){ e.stopPropagation(); e.preventDefault(); document.removeEventListener('click',dlEat,true); }
+function dlMove(e){ if(!DL||e.pointerId!==DL.pid) return; e.preventDefault(); DL.lastY=e.clientY; dlPaint(); dlAuto(); }
+function dlPaint(){ const so=(DL.sc?DL.sc.scrollTop:window.scrollY)-DL.s0; const dy=DL.lastY-DL.startY+so; DL.rows[DL.i].style.transform=`translateY(${dy}px)`;
+  const mid=r=>(r.top+r.bottom)/2; const my=mid(DL.rects[DL.i])+dy; let t=0; DL.rects.forEach((r,k)=>{ if(k!==DL.i&&mid(r)<my) t++; }); DL.target=t;
+  DL.rows.forEach((row,k)=>{ if(k===DL.i) return; let s=0; if(k>DL.i&&k<=t) s=-DL.h; else if(k<DL.i&&k>=t) s=DL.h; row.style.transform=s?`translateY(${s}px)`:''; }); }
+function dlAuto(){ if(!DL) return; clearTimeout(DL.at); const S=DL.sc; const top=S?S.getBoundingClientRect().top:0, bot=S?S.getBoundingClientRect().bottom:window.innerHeight-((document.querySelector('nav.tabs')||{}).offsetHeight||80);
+  const y=DL.lastY; let v=0; if(y<top+70) v=-Math.ceil((top+70-y)/6); else if(y>bot-70) v=Math.ceil((y-(bot-70))/6); if(!v) return;
+  const b4=S?S.scrollTop:window.scrollY; if(S) S.scrollTop+=v; else window.scrollBy(0,v); const now=S?S.scrollTop:window.scrollY; if(now!==b4){ dlPaint(); DL.at=setTimeout(dlAuto,16); } }
+function dlEnd(){ document.removeEventListener('pointermove',dlMove); document.removeEventListener('touchmove',dlTouch); document.removeEventListener('pointerup',dlUp); document.removeEventListener('pointercancel',dlCancel);
+  setTimeout(()=>document.removeEventListener('click',dlEat,true),0); if(DL){ clearTimeout(DL.at); DL.rows.forEach(r=>{ r.style.transform=''; r.classList.remove('dldrag'); }); try{ DL.rows[0].parentElement.classList.remove('dlon'); }catch(e){} } }
+function dlUp(){ if(!DL) return; const D=DL; dlEnd(); DL=null; if(D.target!==D.i) D.drop(D.i,D.target); }
+function dlCancel(){ if(!DL) return; dlEnd(); DL=null; }
+/* your meals: hold one and drag it */
+function kpSlotDrop(from,to){ const j=ensureJournal(); const before=j.slots.slice(); const name=j.slots[from]; const L=j.slots.slice(); L.splice(from,1); L.splice(to,0,name); j.slots=L; saveStore();
+  try{ logRevision('nutrition','Moved '+name+' to number '+(to+1)+' in your meals'); }catch(e){} renderJournal();
+  try{ const row=document.querySelectorAll('#fp-meals .slotrow')[to]; if(row){ row.classList.add('kpflash'); setTimeout(()=>row.classList.remove('kpflash'),700); } }catch(e){}
+  try{ toastUndo(name+' is now number '+(to+1),'Undo',()=>{ ensureJournal().slots=before; saveStore(); renderJournal(); }); }catch(e){} }
+function kpSlotBind(){ const box=document.querySelector('#fp-meals .slotlist'); if(!box) return; const rows=[...box.querySelectorAll('.slotrow')]; if(rows.length<2) return;
+  rows.forEach((r,i)=>{ if(!r.querySelector('.dlgrip')) r.insertAdjacentHTML('afterbegin',`<span class="dlgrip" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M9 6h.01M9 12h.01M9 18h.01M15 6h.01M15 12h.01M15 18h.01" stroke-width="3" stroke-linecap="round"/></svg></span>`); });
+  dlBind(rows,kpSlotDrop); const hint=box.previousElementSibling; if(hint&&!/hold/i.test(hint.textContent)) hint.insertAdjacentHTML('beforeend',' Hold a meal and drag it to change the order, or use the arrows.'); }
+try{ const _kpRJ2=renderJournal; renderJournal=function(){ const r=_kpRJ2.apply(this,arguments); try{ kpSlotBind(); }catch(e){} return r; }; }catch(err){}
+/* ---------- 3. Home: the consistency calendar reads as a calendar: Mon–Sun columns, a date in each day, one habit at a time ---------- */
+const HG_KINDS=[['train','Trained','t'],['food','Fueled','f'],['weigh','Weighed','w']];
+function hgK(){ const k=store.hgK; return HG_KINDS.some(x=>x[0]===k)?k:'train'; }
+function hgCal(){ const k=hgK(); const T=todayKey(); const t=parseLocal(T); const dow=(t.getDay()+6)%7; const start=new Date(t.getFullYear(),t.getMonth(),t.getDate()-dow-28);
+  const days=[]; for(let i=0;i<35;i++){ const d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i); days.push(fmtLocal(d)); }
+  const S=habitDays(k); const past=days.filter(d=>d<=T); const n=past.filter(d=>S.has(d)).length; const col=HG_KINDS.find(x=>x[0]===k)[2];
+  const verb={train:'trained',food:'food logged',weigh:'weighed in'}[k]; const L=d=>parseLocal(d).toLocaleDateString(undefined,{weekday:'long',month:'short',day:'numeric'});
+  const tabs=HG_KINDS.map(([kk,lab])=>{ const c=past.filter(d=>habitDays(kk).has(d)).length; return `<button aria-pressed="${kk===k}" class="hgtab ${kk===k?'on':''}" onclick="hgSetK('${kk}')"><b>${lab}</b><span>${c}<small>/${past.length}</small></span></button>`; }).join('');
+  const hd=['M','T','W','T','F','S','S'].map((x,i)=>`<span aria-hidden="true">${x}</span>`).join('');
+  const cells=days.map(d=>{ const fut=d>T, on=S.has(d), today=d===T; const dn=+d.slice(8,10); const first=dn===1;
+    const lab=`${L(d)}${today?', today':''}: ${fut?'still to come':on?verb:'nothing logged'}`;
+    const txt=first?esc(parseLocal(d).toLocaleDateString(undefined,{month:'short'})):dn;
+    return fut?`<span class="hgd fut" aria-hidden="true"><span class="hx"><i>${txt}</i></span></span>`
+      :`<button class="hgd ${on?'on '+col:''} ${today?'today':''} ${first?'first':''}" aria-label="${esc(lab)}" onclick="dayPeek('${d}')"><span class="hx" aria-hidden="true"><i>${txt}</i></span></button>`; }).join('');
+  const rng=parseLocal(days[0]).toLocaleDateString(undefined,{month:'short',day:'numeric'})+' – '+parseLocal(days[34]).toLocaleDateString(undefined,{month:'short',day:'numeric'});
+  return `<div class="hgtabs" role="group" aria-label="Show which habit">${tabs}</div><div class="hgwk" aria-hidden="true">${hd}</div><div class="hggrid" role="group" aria-label="${esc(HG_KINDS.find(x=>x[0]===k)[1])}: ${n} of the last ${past.length} days, ${esc(rng)}. Tap a day to see it.">${cells}</div>
+    <div class="hgkey"><span class="hgk tdy"></span>Today<span class="hgnote">Tap a day to see it</span></div>`; }
+function hgSetK(k){ store.hgK=k; saveStore(); const el=document.getElementById('hgcal'); if(el){ el.innerHTML=hgCal(); const b=el.querySelector('.hgtab.on'); if(b) b.focus(); } }
+try{ habitsWidget=function(){ return `<div class="v3sl">Consistency<span class="cnt">5 WEEKS</span></div><div class="hgcal" id="hgcal">${hgCal()}</div>`; }; }catch(err){}
+/* ==== /X602 ==== */
+/* ==== X603 batch-3.61.0: your own lifts, Fitbod distances, training-day and every-few-days schedules, twice-a-day sheet lines, "1 serving" ==== */
+/* ---------- 1. add your own lift from the exercise picker ---------- */
+const OWN_EQ=[['Barbell','barbell'],['Dumbbell','dumbbell'],['Cable','cable'],['Machine','lever-machine'],['Smith machine','smith-machine'],['Kettlebell','kettlebell'],['Band','band-tube'],['Bodyweight','mat'],['Other','mat']];
+const OWN_MG=[['chest','Chest','bench','cable-fly'],['delts','Shoulders','db-shoulder','lat-raise'],['triceps','Triceps','dip','tri-push'],['biceps','Biceps','db-curl','db-curl'],['lats','Lats','lat-pd','cable-pullover'],['upperback','Upper back','cable-row','facepull'],
+  ['traps','Traps','shrug','shrug'],['quads','Quads','squat','leg-ext'],['hams','Hamstrings','rdl','leg-curl'],['glutes','Glutes','hip-thrust','kickback'],['calves','Calves','calf-raise','calf-raise'],['abs','Abs','hang-raise','cable-crunch'],['lowerback','Lower back','back-ext','back-ext'],['forearms','Forearms','ham-curl','ham-curl']];
+function ownLiftForm(prefill,then){ openMiniForm({ title:'Add your own lift', desc:'For a move that isn’t in the list. It works like any other lift: history, records and swaps.',
+    fields:[{key:'n',label:'Name',type:'text',value:prefill||'',placeholder:'e.g. Hammer Strength Row'},
+      {key:'eq',label:'Equipment',type:'select',value:'Barbell',options:OWN_EQ.map(e=>({value:e[0],label:e[0]}))},
+      {key:'mg',label:'Main muscle',type:'select',value:'chest',options:OWN_MG.map(m=>({value:m[0],label:m[1]}))},
+      {key:'k',label:'Kind',type:'select',value:'compound',options:[{value:'compound',label:'Works several muscles (a press, row, squat…)'},{value:'iso',label:'Works one muscle (a curl, raise, extension…)'},{value:'timed',label:'Held for time (a plank, a carry…)'}]}],
+    submitLabel:'Add lift', onSubmit:get=>{ const nm=String(get('n')||'').replace(/\s+/g,' ').trim().slice(0,60); if(nm.length<2){ toast('Give it a name'); return false; }
+      const id=ownLift(nm,get('eq')||'Other',get('mg')||'chest',get('k')||'compound'); if(!id) return false; if(typeof then==='function') then(id); } }); }
+function ownLift(nm,eq,mg,k){ const key=cxNorm(nm); const hit=T.exercises.find(e=>cxNorm(e.name)===key); if(hit){ toast(nm+' is already in BioNyx as '+hit.name); return hit.id; }
+  const M=OWN_MG.find(x=>x[0]===mg)||OWN_MG[0]; const base=(k==='iso'||k==='timed')?M[3]:M[2]; const E=OWN_EQ.find(x=>x[0]===eq)||OWN_EQ[8];
+  let id='co-'+key.replace(/\s+/g,'-').slice(0,48); if(exById(id)){ let h=0; for(const ch of key) h=(h*31+ch.charCodeAt(0))>>>0; id=id.slice(0,42)+'-'+h.toString(36).slice(0,5); }
+  const r={id,name:nm,base:exById(base)?base:'plank',equip:E[0],eqk:E[1],own:1,timed:k==='timed'};
+  cxStore().push(r); cxReg(r); saveStore(); try{ logRevision('training','Added your own lift: '+nm); }catch(err){} return id; }
+try{ const _ownRL=renderExList; renderExList=function(){ const h=_ownRL.apply(this,arguments); const q=(typeof exPickSearch==='string'?exPickSearch:'').trim();
+    return h+`<button class="xbtn ghost ownadd" onclick="ownFromPicker()">${xi('plus')}${q?'Add “'+esc(q.slice(0,40))+'” as your own lift':'Add your own lift'}</button>`; }; }catch(err){}
+function ownFromPicker(){ const q=(typeof exPickSearch==='string'?exPickSearch:'').trim(); const pre=q?q.replace(/\b\w/g,c=>c.toUpperCase()):''; closeExPicker(); setTimeout(()=>ownLiftForm(pre,id=>{ addExToDay(id); toast('Added '+((exById(id)||{}).name||'it')+' to today'); }),80); }
+/* ---------- 2. distances: shown wherever cardio minutes are ---------- */
+function wDist(w){ const m=+(w&&w.dist)||0; if(!(m>0)) return ''; return ' · '+(isMetric()?(Math.round(m/100)/10)+' km':(Math.round(m/1609.34*10)/10)+' mi'); }
+try{ FB_KEYS.add('dist'); }catch(err){}
+/* importing the same Fitbod file again fills in the distance on runs and walks that came in before without one */
+function fbFillable(){ if(!FB) return []; const by={}; (FB.F.sets||[]).forEach(s=>{ if(s.dist>0) by[s.k]=s.dist; }); return (store.workouts||[]).filter(w=>w&&w.fbk&&w.type==='cardio'&&!(+w.dist>0)&&by[w.fbk]).map(w=>[w,by[w.fbk]]); }
+try{ const _ownFI=fbImport; fbImport=function(){ const fill=fbFillable(); fill.forEach(([w,d])=>{ w.dist=Math.round(d); }); const n0=fbPick().length;
+    if(!n0){ if(fill.length){ saveStore(); FB=null; closeSheet('xsheet'); toast('Added the distance to '+fill.length+' run'+(fill.length>1?'s and walks':' or walk')); try{ fbRefresh(); }catch(e){} } return; }
+    return _ownFI.apply(this,arguments); }; }catch(err){}
+try{ const _ownFS=fbSheet; fbSheet=function(){ const r=_ownFS.apply(this,arguments); try{ const n=fbFillable().length; const b=document.getElementById('fb-go'); if(n&&b&&b.disabled){ b.disabled=false; b.innerHTML=xi('lncheck')+'Add distance to '+n+' session'+(n>1?'s':''); }
+      if(n){ const p=document.querySelector('#xsheet .ctbody .cdhd'); if(p) p.insertAdjacentHTML('afterend',`<p class="lhhint">${n} run${n>1?'s and walks':' or walk'} you imported before will get their distance.</p>`); } }catch(e){} return r; }; }catch(err){}
+/* ---------- 3. My stack: "Training days" (follows your program) and "Every few days" ---------- */
+try{ MS_FREQ.push('train','nd'); }catch(err){}
+function msTrainDay(k){ try{ const W=store.program&&store.program.week; if(!Array.isArray(W)||W.length!==7) return true; const d=W[msDow(k)]; return !(d&&d.rest); }catch(e){ return true; } }
+try{ const _ownDue=msDue; msDue=function(i,k){ if(i&&i.freq==='train') return msActive(i,k)&&msTrainDay(k); if(i&&i.freq==='nd'){ if(!msActive(i,k)) return false; const n=Math.min(14,Math.max(2,+i.every||3)); return !i.start||msDiff(i.start,k)%n===0; } return _ownDue.apply(this,arguments); }; }catch(err){}
+try{ const _ownSch=msSched; msSched=function(i){ if(i&&i.freq==='train') return 'Training days'; if(i&&i.freq==='nd') return 'Every '+Math.min(14,Math.max(2,+i.every||3))+' days'; return _ownSch.apply(this,arguments); }; }catch(err){}
+/* "1 servings" reads "1 serving" */
+try{ const _ownDose=msDose; msDose=function(i){ const s=_ownDose.apply(this,arguments); return i&&+i.dose===1?s.replace(/^1 (servings|scoops|caps|tabs|drops|units)$/,(m,u)=>'1 '+u.replace(/s$/,'')):s; }; }catch(err){}
+/* a coach sheet imported in 3.60 put pre-workout items on the training days of that moment; they now follow the program */
+function ownTrainMig(){ try{ if(store.msTrainMig) return false; const s=msS(); const T=todayKey(); const td=(typeof stTrainDays==='function'&&stTrainDays())||null; const same=d=>!!td&&Array.isArray(d)&&d.length===td.length&&d.slice().sort((a,b)=>a-b).join()===td.join();
+    s.items.forEach(i=>{ if(i.src==='coach'&&i.time==='train'&&i.freq==='days'&&!msStopped(i,T)&&same(i.days)){ const w=(String(i.notes||'').match(/When: ([^·]*)/)||[])[1]||''; if(!stDays(w).length&&!/\bntd|non.?training|off days?|rest days?/i.test(w)){ const before=msSched(i); i.freq='train'; i.days=[]; try{ msRev('edit',i,`Changed ${i.name}: schedule ${before} → Training days (now follows your program)`); }catch(e){} } } }); store.msTrainMig=1; return true; }catch(e){ return false; } }
+try{ const _ownLS=loadStore; loadStore=function(){ const r=_ownLS.apply(this,arguments); try{ if(ownTrainMig()) saveStore(); }catch(e){} return r; }; }catch(err){}
+/* ==== /X603 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
