@@ -7900,7 +7900,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',typeof storeJSON==='function'?storeJSON():JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.63.1';
+const APP_VERSION='3.63.2';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -13531,6 +13531,7 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.63.2',d:'2026-12-09',items:[['imp','Gym machine names (Hammer Strength, pec deck, D.Y. row and the like) now work in every exercise search: adding a lift, and Pick the right move, as well as Swap']]},
   {v:'3.63.1',d:'2026-12-09',items:[['imp','Enhanced mode is now called Boosted. Only the name changes: everything in it, and all your data and settings, stay as they were']]},
   {v:'3.63.0',d:'2026-12-09',items:[['new','Swap: search every lift, including the full library, right in the swap list. If it isn’t there, add it as your own lift and swap it in'],['new','Swap: tap a lift’s name, or Preview in its ⋮ menu, to see how it’s done before you swap'],['fix','Train: numbers you type into a set are kept until you log it, even if you refresh or close the app'],['imp','Train: each set sits on one line again, with Load and Reps side by side and labelled in their boxes, and a clearer ⋮ button']]},
   {v:'3.62.1',d:'2026-12-09',items:[['fix','Pick the right move: on iPhone the text cursor stays inside the search box. The box stays still and only the results scroll']]},
@@ -21394,6 +21395,27 @@ try{ const _xswAH=xsActHtml; xsActHtml=function(x){ if(_xsCtx==='swap'&&x){ cons
 xswMenu=function(id){ const x=exById(id); if(!x) return; const pf=ensureTrainPrefs().exPref[id]; const mk=(v,l)=>({ic:pf===v?'check':v==='avoid'?'x':'target',label:l,sub:pf===v?'Tap again to clear':'',fn:()=>swapPref(id,v)});
   actionSheet(x.name,[{ic:'play',label:'Preview this lift',sub:'See how it’s done before you swap',fn:()=>xswPrev(id)},mk('more','Suggest this more often'),mk('less','Suggest this less often'),mk('avoid','Never suggest this')]); };
 /* ==== /X606 ==== */
+/* ==== X608 batch-3.63.2: gym machine names work in every exercise search ==== */
+/* the exercise picker's own BioNyx list: a gym name finds the matching BioNyx lifts too */
+try{ const _gymRL=renderExList; renderExList=function(){ let h=_gymRL.apply(this,arguments); try{ const q=(typeof exPickSearch==='string'?exPickSearch:'').trim(); const vs=q?gymVariants(q):[]; if(!vs.length) return h;
+    const dn=store.program?store.program.trainingDays[trDayIdx]:''; const have=new Set((store.program&&store.program.dayEx&&store.program.dayEx[dn])||[]);
+    const shown=new Set([...String(h).matchAll(/addExToDay\('([^']+)'\)/g)].map(m=>m[1])); const sw=swapFor; swapFor=null; const seen=new Set(); const extra=[];
+    try{ vs.forEach(v=>xswLib1(v).forEach(e=>{ if(!shown.has(e.id)&&!seen.has(e.id)&&(!exFMG.size||(e.mg||[]).some(g=>exFMG.has(g)))&&(!exFEQ.size||exEqTokens(e).some(t=>exFEQ.has(t)))){ seen.add(e.id); extra.push(e); } })); }finally{ swapFor=sw; }
+    if(!extra.length) return h;
+    const sec=`<div class="foodcat gymcat">Matches for your gym’s name · ${extra.length}</div><p class="xswnone xswgym">Also showing “${esc(vs.slice(0,2).join('”, “'))}”.</p>`+extra.slice(0,20).map(e=>`<div class="fpick" onclick="addExToDay('${e.id}')"><div class="fn"><b>${esc(e.name)}</b><div class="fm">${esc(e.muscle||mgLabel((e.mg||[])[0]||''))} · ${e.type==='compound'?'compound':'isolation'} · ${esc(e.equip||'')}</div></div><div class="fk">${have.has(e.id)?'✓':'+'}</div></div>`).join('');
+    const at=['<div class="xsh">','<button class="xbtn ghost ownadd"'].map(k=>h.indexOf(k)).filter(i=>i>=0); const i=at.length?Math.min(...at):h.length; h=h.slice(0,i)+sec+h.slice(i); }catch(e){} return h; }; }catch(err){}
+/* Pick the right move: a gym name also searches the move it stands for */
+try{ const _gymXA=xaQ; xaQ=function(q,quiet,equip){ const vs=quiet?[]:gymVariants(q); if(!vs.length) return _gymXA.apply(this,arguments);
+  clearTimeout(_xaQT); const s=xShort(q).trim(); const L=document.getElementById('rl-list'); if(!L||s.length<3) return; const n=++_xaQN;
+  _xaQT=setTimeout(()=>{ const qs=[s]; vs.forEach(v=>{ const w=xShort(v).trim(); if(w.length>=3&&!qs.includes(w)) qs.push(w); });
+    const loc=w=>{ const ws=w.split(/\s+/); return (XS_CAT||[]).filter(x=>ws.every(t0=>xaNorm(x.name).split(' ').some(t=>t.startsWith(t0)))).slice(0,12).map(x=>({id:x.id,name:x.name,equipment:x.equip||'',target:(x.mg&&x.mg[0])?mgLabel(x.mg[0]):''})); };
+    const local=[].concat(...qs.slice(0,4).map(loc)); let extra=[];
+    const show=done=>{ if(n!==_xaQN) return; const seen=new Set(); const all=local.concat(extra).filter(x=>x&&x.id&&!seen.has(String(x.id))&&seen.add(String(x.id)));
+      if(all.length) L.innerHTML=`<p class="lhhint xswgym">Gym machine names count too. Also searching “${esc(qs.slice(1,3).join('”, “'))}”.</p>`+xaRows(all.slice(0,24)); else if(done) L.innerHTML='<p class="lhhint">No moves match that. Try fewer words, like “incline press”.</p>'; };
+    show(false);
+    Promise.all(qs.slice(0,3).map(w=>xsFetch(rlBase()+'/candidates?name='+encodeURIComponent(w)+(equip?'&equip='+encodeURIComponent(equip):''),9000).then(d=>d&&Array.isArray(d.items)?d.items:[]).catch(()=>null)))
+      .then(rs=>{ if(n!==_xaQN) return; if(rs.every(r=>r===null)&&!local.length){ L.innerHTML='<p class="lhhint">Couldn’t load the list right now. Try again later.</p>'; return; } extra=[].concat(...rs.filter(Boolean)); show(true); }); },300); }; }catch(err){}
+/* ==== /X608 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
