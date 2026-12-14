@@ -4628,6 +4628,48 @@ details.cfest>.calc{border:0;padding-left:0;padding-right:0;background:none;box-
 :root .xswdots{border:1.5px solid var(--line)!important;color:var(--txt)!important;background:var(--card)!important}
 #swappick .xswchips[hidden],#swappick .xswhurt[hidden]{display:none!important}
 :root .settbl .sthd>span{white-space:nowrap;overflow:visible}
+/* X610 work out the load */
+:root button.stplates.stcalc{display:flex;width:100%;min-height:48px;align-items:center;gap:6px;flex-wrap:wrap;text-align:left;cursor:pointer;color:var(--txt);font-family:var(--mono);font-size:10.5px}
+button.stplates.stcalc .stpl-k{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:700;color:var(--mut)}
+button.stplates.stcalc .stpl-k .xi{width:16px;height:16px;color:var(--accent)}
+button.stplates.stcalc:active{background:var(--card)}
+.plchd{margin:0 0 10px}
+.plctot{display:flex;align-items:baseline;justify-content:center;gap:8px;margin:2px 0 4px}
+.plctot b{font-family:var(--disp);font-size:46px;font-weight:900;line-height:1;color:var(--txt)}
+.plctot span{font-family:var(--mono);font-size:13px;color:var(--mut)}
+.plcsum{text-align:center;font-size:12.5px;color:var(--mut);margin:0 0 14px;min-height:18px;overflow-wrap:anywhere}
+.plcstep{margin:0}
+.plcstep button{min-width:52px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;font-weight:800;cursor:pointer;font-family:inherit}
+.plcstep b,.plcinc{flex:1;text-align:center;font-family:var(--mono);font-size:14px;color:var(--txt)}
+.plcinc{color:var(--mut);font-size:12px}
+.plcgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.plcp{min-height:56px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:var(--disp);font-size:20px;font-weight:900;cursor:pointer}
+.plcp:active{background:var(--card2);border-color:var(--accent)}
+.plcrow2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.plcrow2 .xbtn{min-height:46px}
+.plcrow2 .xbtn.on{border-color:var(--accent);color:var(--accent-ink,var(--accent))}
+.plcuse{margin-top:18px}
+/* X612 rate the set where you logged it */
+.sesrirline{padding:2px 10px 12px}
+.sesrirline .sesrir2{margin-top:10px;padding-top:12px}
+#sesrir.rirhid{display:none}
+/* X613 per-set rest */
+.srstot{text-align:center;margin:6px 0 12px}
+.srstot b{font-family:var(--disp);font-size:42px;font-weight:900;color:var(--txt)}
+.srsstep{margin:0}
+.srsstep button{min-width:52px;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:22px;font-weight:800;cursor:pointer;font-family:inherit}
+.srsinc{flex:1;text-align:center;font-family:var(--mono);font-size:12px;color:var(--mut)}
+.srsgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.srsc{min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);font-family:var(--disp);font-size:17px;font-weight:800;cursor:pointer}
+.srsc.on{border-color:var(--accent);color:var(--accent-ink,var(--accent))}
+.srsuse{margin-top:18px}
+.srsclr{margin-top:10px}
+/* X614 keep sheets inside the part of the screen the keyboard leaves you */
+:root{--kbh:0px;--vvh:0px;--vvt:0px}
+:root.kbup .overlay.open{top:var(--vvt,0px);height:var(--vvh,100dvh);bottom:auto;padding-top:0}
+:root.kbup .overlay.open>.sheet{max-height:calc(var(--vvh,100dvh) - 12px)}
+:root.kbup .overlay.open>.sheet.asheet.tall{min-height:0}
+:root.kbup .overlay.open>.sheet{border-radius:20px}
 </style>
 <script>/* ==== C1 text-size-boot ==== */try{var c1s=JSON.parse(localStorage.getItem('stacksmart')||'null');if(c1s&&(c1s.textSize==='large'||c1s.textSize==='larger'))document.documentElement.setAttribute('data-tsize',c1s.textSize);}catch(e){}/* ==== /C1 boot ==== */</script>
 </head>
@@ -7900,7 +7942,7 @@ function migrateStore(){ try{ if(!Array.isArray(store.workouts)) store.workouts=
 let saveWarned=false;
 function saveStore(){ try{ localStorage.setItem('stacksmart',typeof storeJSON==='function'?storeJSON():JSON.stringify(store)); saveWarned=false; }catch(e){ if(!saveWarned){ saveWarned=true; try{ toast('Storage is full, recent changes may not be saved. Export a backup and clear old logs.'); }catch(_){} } } }
 function uid(){ return 's'+Math.random().toString(36).slice(2,9); }
-const APP_VERSION='3.63.2';
+const APP_VERSION='3.65.1';
 function applyTheme(){ try{ const t=(typeof store!=='undefined'&&store.theme)||'auto'; const dark = t==='dark' || (t==='auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches); document.documentElement.setAttribute('data-theme', dark?'dark':'light'); }catch(e){} }
 function setTheme(t){ store.theme=t; saveStore(); applyTheme(); if(document.getElementById('v-saved')) renderSaved&&renderSaved(); toast('Theme: '+(t==='auto'?'Automatic':t==='dark'?'Dark':'Light')); }
 try{ if(window.matchMedia){ window.matchMedia('(prefers-color-scheme:dark)').addEventListener('change',()=>{ if(!store.theme||store.theme==='auto') applyTheme(); }); } }catch(e){}
@@ -10378,10 +10420,10 @@ let swapFor=null;
 /* ---- exercise detail: history, records, charts (tap an exercise name) ---- */
 let exTab='inst';
 function setExTab(t,exId){ exTab=t; const s=document.getElementById('exdetail-sheet'); if(s){ s.innerHTML=renderExDetail(exId); try{ hydrateDemos(); }catch(e){} } }
-function exDetailFetch(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.type==='stretch') return; const m=exMediaGet(e.name); if(m && !m.err && m.loadedDetail) return;
+function exDetailFetch(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.type==='stretch') return; const m=exMediaGet(e.name); if(m && !m.err && m.loadedDetail) return; if(exIsNoMatch(e.name)) return;
   const equip=e.equip||''; const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },9000);
   fetch(exApi()+'?name='+encodeURIComponent(e.name)+(equip?'&equip='+encodeURIComponent(equip):'')+rlPickQ(e.name), ctl?{signal:ctl.signal}:{})
-    .then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to); if(d&&!d.error){ exMediaSet(e.name,{xid:d.id||null,xname:d.name||null,video:d.video||null,image:d.image||null,target:d.target||[],secondary:d.secondary||[],instructions:d.instructions||[],equipment:d.equipment||[],bodyParts:d.bodyParts||[],loadedDetail:1});
+    .then(r=>{ if(r.ok) return r.json(); if(exGone(r.status)) return {error:'not found'}; return Promise.reject(); }).then(d=>{ clearTimeout(to); if(d&&exNoMatch(d)){ exNoMatchHit(e.name); exDetailRepaint(exId); return; } if(d&&!d.error){ exMediaSet(e.name,{xid:d.id||null,xname:d.name||null,video:d.video||null,image:d.image||null,target:d.target||[],secondary:d.secondary||[],instructions:d.instructions||[],equipment:d.equipment||[],bodyParts:d.bodyParts||[],loadedDetail:1});
       const sh=document.getElementById('exdetail'); if(sh&&sh.classList.contains('open')){ const s=document.getElementById('exdetail-sheet'); if(s){ s.innerHTML=renderExDetail(exId); try{ hydrateDemos(); }catch(e){} } } } }).catch(()=>{ clearTimeout(to); }); }
 function exDetailTabs(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.type==='stretch') return exMuscleLine(exId); const m=exMediaGet(e.name)||{};
   const tc=s=>s.toLowerCase().replace(/\b\w/g,c=>c.toUpperCase());
@@ -10393,7 +10435,7 @@ function exDetailTabs(exId){ const e=exById(exId); if(!e||e.type==='cardio'||e.t
   let body='';
   if(tab==='inst'){ if(instr.length) body=`<ol class="exsteps">${instr.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>`;
     else if(F) body=`<div class="ff"><b>Setup &amp; execution.</b> ${F.cue}</div><div class="ff mis"><b>Common mistake.</b> ${F.mistake}</div><div class="ff saf"><b>Stay safe.</b> ${F.safe}</div>`;
-    else body=`<div class="exdetail-empty">Step-by-step loads the first time you're online. Watch the demo above for form.</div>`; }
+    else body=`<div class="exdetail-empty">${exIsNoMatch(e.name)?'No step-by-step for this lift in the library. Watch the demo above for form.':'Step-by-step loads the first time you\u2019re online. Watch the demo above for form.'}</div>`; }
   else if(tab==='target'){ body=`<div class="exmus"><div class="exmus-h">Primary</div>${primary.length?primary.map(x=>`<div class="exmus-row"><span class="musdot"></span>${esc(x)}</div>`).join(''):'<div class="exdetail-empty">—</div>'}</div>`+(secondary.length?`<div class="exmus"><div class="exmus-h">Secondary</div>${secondary.map(x=>`<div class="exmus-row"><span class="musdot sec"></span>${esc(x)}</div>`).join('')}</div>`:''); }
   else { body=`<div class="exmus">${equip.length?equip.map(x=>`<div class="exmus-row"><span class="musdot eq"></span>${esc(x)}</div>`).join(''):'<div class="exdetail-empty">Bodyweight</div>'}</div>`; }
   return `<div class="exdtabs">${tabs}<div class="exdpanel">${body}</div></div>`; }
@@ -11034,7 +11076,7 @@ function fedbMatch(name){ if(!FEDB||!FEDB.length) return null; const norm=s=>s.t
   return bs>=1?best:null; }
 function exDemoFail(img){ const d=img.closest('.exdemo'); if(d) d.innerHTML='<div class="exdemo-note">Image unavailable.</div>'; }
 /* default visual: clean, watermark-free start/end reference photos (they flip between the two positions, so they animate on their own). A ▶ Play button fetches the smoother API animation on demand (that's where the watermark is, so it only appears if you ask for it). Both zoom. */
-let _exDown=false; /* set when the demo-video service can't be reached, so we stop offering a button that can't work */
+let _exDownAt=0; /* when the demo service last failed; exDown() below turns demos back on after a short pause */
 function exPlayBtn(el,name){ const nm=name||(el&&el.getAttribute('data-name'))||'';
   if(el&&el.dataset.novid) return '';
   if(false) return `<a class="explay" href="${demoLink(nm)}" target="_blank" rel="noopener" onclick="event.stopPropagation()" aria-label="Watch a form video"><span class="ptri"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z" class="f"/></svg></span> Watch video<svg class="i sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>`;
@@ -11059,12 +11101,13 @@ function exPlayVideo(el){ if(!el) return; const name=el.getAttribute('data-name'
   el.classList.remove('hasvid'); el.innerHTML=`<div class="exdemo-note">Loading animation…</div>`;
   const ctl=('AbortController'in window)?new AbortController():null; const to=setTimeout(()=>{ if(ctl)ctl.abort(); },9000);
   fetch(exApi()+'?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):'')+rlPickQ(name), ctl?{signal:ctl.signal}:{})
-    .then(r=>r.ok?r.json():Promise.reject()).then(d=>{ clearTimeout(to);
+    .then(r=>{ if(r.ok) return r.json(); if(exGone(r.status)) return {error:'not found'}; return Promise.reject(); }).then(d=>{ clearTimeout(to);
       if(d && !d.error && d.video){ const m={xid:d.id||null,xname:d.name||null,video:d.video,image:d.image||null,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); demoRender(el,m,name); }
       else if(d && !d.error && d.image && rlIsAnim(d.image)){ const m={xid:d.id||null,xname:d.name||null,video:null,anim:d.image,image:d.image,target:d.target||[],secondary:d.secondary||[]}; exMediaSet(name,m); rlAnimRender(el,m,name); }
+      else if(d && exNoMatch(d)){ exMediaSet(name,{err:1}); exNoMatchHit(name); el.dataset.novid='1'; fedbPhoto(el,name); toast('No demo for this lift in the library. Showing the picture.'); rlWrongBtn(el,name,equip); }
       else if(d && !d.error){ exMediaSet(name,{err:1}); el.dataset.novid='1'; fedbPhoto(el,name); toast('No animation for this exercise yet. Showing the picture.'); rlWrongBtn(el,name,equip); }
-      else { _exDown=true; fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the picture.'); } })
-    .catch(()=>{ clearTimeout(to); _exDown=true; fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the picture.'); }); }
+      else { exDownNow(); fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the picture.'); } })
+    .catch(()=>{ clearTimeout(to); exDownNow(); fedbPhoto(el,name); toast('Exercise animations aren\u2019t available right now. Showing the picture.'); }); }
 function exZoomPhoto(img,name){ const src=img&&img.getAttribute&&img.getAttribute('src'); if(src) openZoom(src,name); }
 function exZoomVid(v){ if(!v) return; const src=v.getAttribute('src'); const ov=document.getElementById('imgzoom'); if(!ov||!src) return;
   ov.querySelector('.iz-body').innerHTML=`<button class="iz-x" onclick="closeZoom()" aria-label="Close"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button><video src="${esc(src)}" loop muted playsinline onclick="closeZoom()"></video>`; ov.classList.add('open');
@@ -11239,7 +11282,7 @@ function stPrevSets(exId){ const ws=(store.workouts||[]).filter(w=>w.exId===exId
 function stTodaySets(exId){ return (store.workouts||[]).filter(w=>w.exId===exId && w.date===todayKey() && w.w!=null); }
 function plateFor(total,bar){ total=+total||0; if(!bar) bar=isMetric()?20:45; const plates=isMetric()?[25,20,15,10,5,2.5,1.25]:[45,35,25,10,5,2.5]; let per=(total-bar)/2; const used=[]; if(per>0){ plates.forEach(pl=>{ while(per>=pl-1e-6){ used.push(pl); per-=pl; } }); } return {used,bar,leftover:per>0.02?Math.round(per*2*10)/10:0}; }
 function plateChipsHTML(wDisp){ const bar=isMetric()?20:45; const U=wUnit(); const r=plateFor(wDisp,bar); if(!r.used.length) return `<span class="stpl-k">Just the bar (${bar}${U})</span>`; return `<span class="stpl-k">Bar ${bar} +</span>${r.used.map(pl=>`<span class="plchip">${pl}</span>`).join('')}<span class="stpl-k">per side${r.leftover?` · +${r.leftover} odd`:''}</span>`; }
-function stUpdatePlates(inp){ if(!inp||!inp.classList.contains('st-w')) return; const row=inp.closest('.strow'); if(!row) return; const line=document.getElementById('stpl-'+row.dataset.ex); if(!line) return; const w=parseFloat(inp.value); if(isNaN(w)||w<=0) return; line.innerHTML=plateChipsHTML(w); }
+function stUpdatePlates(inp){ if(!inp||!inp.classList.contains('st-w')) return; const row=inp.closest('.strow'); if(!row) return; if(!plcIsBar(row.dataset.ex)) return; const line=document.getElementById('stpl-'+row.dataset.ex); if(!line) return; const w=parseFloat(inp.value); if(isNaN(w)||w<=0) return; line.innerHTML=plateChipsHTML(w); }
 function stRowHTML(exId,i,committed,prev,ph){ const type=committed?(committed.type||'work'):'work'; const m=setTypeMeta(type); const short=stTypeShort(type);
   const done=!!committed; const wv=done?(Math.round(toDispW(committed.w,committed.unit)*100)/100):''; const rv=done?committed.reps:'';
   const r1=v=>Math.round(v*10)/10;
@@ -11263,7 +11306,7 @@ function setTable(exId){ const target=xSets(exId,effSets()); const today=stToday
   for(let i=0;i<count;i++){ rows+=stRowHTML(exId,i,today[i]||null,prev[i]||null,today[i]?null:stTarget(exId,i,today,prev)); }
   const e=exById(exId); const isBar=e&&/barbell/i.test(e.equip||'');
   const iw=(today[0]&&toDispW(today[0].w,today[0].unit))||(prev[0]&&toDispW(prev[0].w,prev[0].unit))||0;
-  const plateLine=isBar?`<div class="stplates" id="stpl-${esc(exId)}">${iw?plateChipsHTML(iw):'<span class="stpl-k">Type a load to see plates per side</span>'}</div>`:'';
+  const plateLine=plcLine(exId,iw);
   return `<div class="settbl" id="settbl-${esc(exId)}">`
     +`<div class="sthd"><span>Set</span><span>Prev</span><span>Load (${U})</span><span>Reps</span><span></span><span></span></div>`
     +rows+plateLine
@@ -13531,6 +13574,11 @@ function fuelSwipeInit(){ const h=document.getElementById('journal-body'); if(!h
 
 /* ---------- what's new + suggestions ---------- */
 const RELEASES=[
+  {v:'3.65.1',d:'2026-12-12',items:[['fix','With the keyboard up, a sheet now stops at the top of it instead of running underneath, so you can scroll to the end of a list and reach the last buttons']]},
+  {v:'3.65.0',d:'2026-12-11',items:[['new','Every set can have its own rest. Tap a set’s ⋮ and pick Rest after this set, so your first set can rest 30s and a drop set 45s. Anything you leave alone keeps the lift’s usual rest']]},
+  {v:'3.64.1',d:'2026-12-11',items:[['imp','Reps left in the tank now appears right under the set you just logged, so you do not scroll back up to rate it'],['fix','Lifts that came from your coach’s plan now find their own demo. BioNyx looks the move up under shorter names, so a long name like Standing One-Arm Cable Lateral Shoulder Raise still shows the animation instead of only the equipment']]},
+  {v:'3.64.0',d:'2026-12-10',items:[['new','Work out the load: tap the plates you are putting on and BioNyx adds them up, with the bar or carriage, and fills the set for you. It works on a barbell, a machine or a sled, and the line under your sets opens it'],['fix','Warm-up sets you delete stay deleted. Changing your working weight no longer brings them back']]},
+  {v:'3.63.3',d:'2026-12-10',items:[['fix','A lift the demo library doesn’t have now says so, instead of saying demos are unavailable, and your other lifts keep their animations'],['fix','If the demo service does have a hiccup, BioNyx tries again a few minutes later instead of leaving animations off until you reload']]},
   {v:'3.63.2',d:'2026-12-09',items:[['imp','Gym machine names (Hammer Strength, pec deck, D.Y. row and the like) now work in every exercise search: adding a lift, and Pick the right move, as well as Swap']]},
   {v:'3.63.1',d:'2026-12-09',items:[['imp','Enhanced mode is now called Boosted. Only the name changes: everything in it, and all your data and settings, stay as they were']]},
   {v:'3.63.0',d:'2026-12-09',items:[['new','Swap: search every lift, including the full library, right in the swap list. If it isn’t there, add it as your own lift and swap it in'],['new','Swap: tap a lift’s name, or Preview in its ⋮ menu, to see how it’s done before you swap'],['fix','Train: numbers you type into a set are kept until you log it, even if you refresh or close the app'],['imp','Train: each set sits on one line again, with Load and Reps side by side and labelled in their boxes, and a clearer ⋮ button']]},
@@ -14183,7 +14231,7 @@ function a3WarmSteps(exId,W){ W=+W; if(!(W>0)) return []; const e=exById(exId)||
   const barbell=/barbell/i.test(e.equip||''); const bar=barbell?(kg?20:45):0; if(barbell&&W<=bar) return [];
   const g=(store.program&&T.goals[store.program.goal])||{reps:[8,12]}; const topR=(+((g.reps||[])[0])<6)?1:2;
   const steps=[barbell?{w:bar,r:8}:{p:.3,r:8},{p:.4,r:5},{p:.6,r:3},{p:.8,r:topR}]; const out=[]; let last=0;
-  steps.forEach(s=>{ const w=s.w!=null?s.w:Math.round(W*s.p/inc)*inc; if(barbell&&s.w==null&&w<=bar) return; if(w<inc||w>=W) return; if(out.length&&w<last+2*inc-1e-6) return; out.push({w:Math.round(w*100)/100,r:s.r}); last=w; });
+  steps.forEach((s,_si)=>{ const w=s.w!=null?s.w:Math.round(W*s.p/inc)*inc; if(barbell&&s.w==null&&w<=bar) return; if(w<inc||w>=W) return; if(out.length&&w<last+2*inc-1e-6) return; out.push({w:Math.round(w*100)/100,r:s.r,_i:_si}); last=w; });
   return out; }
 function a3WarmHidden(exId){ const s=store.warmSkip; return !!(s&&typeof s==='object'&&s.d===todayKey()&&Array.isArray(s.ids)&&s.ids.includes(exId)); }
 function a3WarmSkip(exId){ let s=store.warmSkip; if(!s||typeof s!=='object'||s.d!==todayKey()||!Array.isArray(s.ids)) s=store.warmSkip={d:todayKey(),ids:[]}; if(!s.ids.includes(exId)) s.ids.push(exId); saveStore(); renderTraining(); toastUndo('Warm-up sets removed','Undo',()=>{ const t=store.warmSkip; if(t&&Array.isArray(t.ids)) t.ids=t.ids.filter(x=>x!==exId); saveStore(); renderTraining(); }); }
@@ -14191,7 +14239,7 @@ function a3WarmSkip(exId){ let s=store.warmSkip; if(!s||typeof s!=='object'||s.d
 const _a3TodayAll=stTodaySets;
 stTodaySets=function(exId){ return _a3TodayAll(exId).filter(w=>w.type!=='warm'); };
 function a3WarmRowHTML(exId,prev,s){ const h=stRowHTML(exId,0,null,prev,{w:s.w,r:s.r});
-  return h.replace('class="strow ','class="strow a3wu ').replace('data-type="work"','data-type="warm"').replace(/<button class="st-setn [^"]*"[^>]*>[^<]*<\/button>/,`<button class="st-setn warm" onclick="stCycleType(this)" title="Set type: Warm-up. Tap to change.">W</button>`); }
+  return h.replace('class="strow ','class="strow a3wu ').replace('data-type="work"','data-type="warm" data-wi="'+(s&&s._i!=null?s._i:'')+'"').replace(/<button class="st-setn [^"]*"[^>]*>[^<]*<\/button>/,`<button class="st-setn warm" onclick="stCycleType(this)" title="Set type: Warm-up. Tap to change.">W</button>`); }
 function a3SetTable(exId){ const target=xSets(exId,effSets()); const all=_a3TodayAll(exId); const work=all.filter(w=>w.type!=='warm'); const warmN=all.length-work.length;
   const prevAll=stPrevSets(exId); const prevWork=prevAll.filter(w=>w.type!=='warm'), prevWarm=prevAll.filter(w=>w.type==='warm'); const U=wUnit();
   let rows='', k=0, j=0;
@@ -14205,7 +14253,7 @@ function a3SetTable(exId){ const target=xSets(exId,effSets()); const all=_a3Toda
   for(let i=work.length;i<count;i++) rows+=stRowHTML(exId,i,null,prevWork[i]||null,stTarget(exId,i,work,prevWork));
   const e=exById(exId); const isBar=e&&/barbell/i.test(e.equip||'');
   const f0=work[0]||prevWork[0]||all[0]||prevAll[0]; const iw=f0?toDispW(f0.w,f0.unit):0;
-  const plateLine=isBar?`<div class="stplates" id="stpl-${esc(exId)}">${iw?plateChipsHTML(iw):'<span class="stpl-k">Type a load to see plates per side</span>'}</div>`:'';
+  const plateLine=plcLine(exId,iw);
   return `<div class="settbl" id="settbl-${esc(exId)}">`
     +`<div class="sthd"><span>Set</span><span>Prev</span><span>Load (${U})</span><span>Reps</span><span></span><span></span></div>`
     +head+rows+plateLine
@@ -18672,7 +18720,7 @@ try{ const _uxSP2=sesPaint; sesPaint=function(){ uxBLCarry(); return _uxSP2.appl
 
 /* plates: worked out from the weight in the next set's row, and a converted weight (lb history shown in kg) snaps to a loadable step */
 try{ const _uxPC=plateChipsHTML; plateChipsHTML=function(w){ let v=+w||0; const st=isMetric()?2.5:5; if(Math.abs(v*2-Math.round(v*2))>0.01) v=Math.round(v/st)*st; return _uxPC.call(this,v); }; }catch(err){}
-function uxPlates(){ try{ document.querySelectorAll('.stplates[id^="stpl-"]').forEach(pl=>{ const t=pl.closest('.settbl'); if(!t) return; const r=[...t.querySelectorAll('.strow')].find(x=>x.dataset.type!=='warm'&&!x.dataset.wid); if(!r) return; const wi=r.querySelector('.st-w'); const v=parseFloat(wi&&(wi.value||wi.getAttribute('placeholder'))); if(v>0) pl.innerHTML=plateChipsHTML(v); }); }catch(e){} }
+function uxPlates(){ try{ document.querySelectorAll('.stplates[id^="stpl-"]').forEach(pl=>{ const t=pl.closest('.settbl'); if(!t) return; if(!plcIsBar((pl.id||'').replace('stpl-',''))) return; const r=[...t.querySelectorAll('.strow')].find(x=>x.dataset.type!=='warm'&&!x.dataset.wid); if(!r) return; const wi=r.querySelector('.st-w'); const v=parseFloat(wi&&(wi.value||wi.getAttribute('placeholder'))); if(v>0) pl.innerHTML=plateChipsHTML(v); }); }catch(e){} }
 try{ const _uxRT3=renderTraining; renderTraining=function(){ const r=_uxRT3.apply(this,arguments); uxPlates(); return r; }; }catch(err){}
 
 /* lab results: a value is flagged the same way everywhere, and a change is "worse" only when it moves away from the healthy range */
@@ -19070,7 +19118,7 @@ function xaResolve(name){ const k=rlKey(name), want=XA_NAME[k]; const ids=xaStor
     .then(hit=>{ if(hit===undefined) return false; ids[k]=hit?String(hit.id):''; try{ const c=exMediaCache(); if(hit&&c[k]) delete c[k]; saveStore(); }catch(e){} return !!hit; }).finally(()=>{ delete _xaBusy[k]; });
   _xaBusy[k]=p; return p; }
 try{ const _xaPV=exPlayVideo; exPlayVideo=function(el){ const a=arguments, t=this; const name=el&&el.getAttribute&&el.getAttribute('data-name'); const k=rlKey(name);
-  if(!name||!XA_NAME[k]||(k in xaStore())||rlPick(name)||_exDown) return _xaPV.apply(t,a);
+  if(!name||!XA_NAME[k]||(k in xaStore())||rlPick(name)||exDown()) return _xaPV.apply(t,a);
   try{ el.classList.remove('hasvid'); el.innerHTML='<div class="exdemo-note">Loading animation…</div>'; }catch(e){}
   xaResolve(name).then(()=>_xaPV.apply(t,a),()=>_xaPV.apply(t,a)); }; }catch(err){}
 /* Not the right move?: start from the library's own name, and let people search every move */
@@ -19146,7 +19194,7 @@ try{ const _xwuE=stEdit; stEdit=function(inp){ const r=_xwuE.apply(this,argument
 /* ---------- set row ⋮: a sheet from the bottom, so nothing hides behind the demo ---------- */
 try{ stMenu=function(btn){ const row=btn&&btn.closest('.strow'); if(!row) return; stMenuClose(); const h=row.querySelector('.st-w')||btn; const logged=row.classList.contains('done');
   const nm=xseTitleAny(row);
-  actionSheet(nm,[{ic:'plus',label:'Duplicate set',fn:()=>{ if(row.isConnected) stDup(h); }},{ic:'down',label:'Add drop set',sub:'About 20% lighter, straight after',fn:()=>{ if(row.isConnected) stDrop(h); }},
+  actionSheet(nm,[...(logged?[]:[{ic:'target',label:'Work out the load',sub:'Add up the plates you are putting on',fn:()=>{ if(row.isConnected) plcOpen(row.dataset.ex,row); }}]),{ic:'clock',label:'Rest after this set',sub:srsSub(row),fn:()=>{ if(row.isConnected) srsOpen(row.dataset.ex,row); }},{ic:'plus',label:'Duplicate set',fn:()=>{ if(row.isConnected) stDup(h); }},{ic:'down',label:'Add drop set',sub:'About 20% lighter, straight after',fn:()=>{ if(row.isConnected) stDrop(h); }},
     {ic:'trash',label:'Delete set',sub:logged?'Removes it from your log':'',danger:true,fn:()=>{ if(!row.isConnected) return; const wid=row.dataset.wid; const rec=wid&&(store.workouts||[]).find(x=>x.id===wid); stDel(h);
       if(rec){ toastUndo('Set deleted','Undo',()=>{ store.workouts=(store.workouts||[]).concat([rec]); saveStore(); try{ renderTraining(); }catch(e){} }); } }}]); }; }catch(err){}
 function xseTitleAny(r){ const tbl=r.closest('.settbl'); const rows=tbl?[...tbl.querySelectorAll('.strow')]:[r]; const warm=(r.dataset.type||'work')==='warm'; const same=rows.filter(x=>((x.dataset.type||'work')==='warm')===warm); return (warm?'Warm-up ':'Set ')+(same.indexOf(r)+1); }
@@ -19215,7 +19263,7 @@ try{ Object.assign(XA_NAME,{'plate-loaded shoulder press':'lever shoulder press'
 
 /* ---------- the lift's picture shows the move and the equipment (the demo), not only the muscles ---------- */
 const _xspBusy={};
-function xSesPicFetch(name,equip){ const k=rlKey(name); if(_xspBusy[k]||_exDown||rlPick(name)==='photo') return; _xspBusy[k]=1;
+function xSesPicFetch(name,equip){ const k=rlKey(name); if(_xspBusy[k]||exDown()||exIsNoMatch(name)||rlPick(name)==='photo') return; _xspBusy[k]=1;
   xaResolve(name).catch(()=>{}).then(()=>xsFetch(exApi()+'?name='+encodeURIComponent(name)+(equip?'&equip='+encodeURIComponent(equip):'')+rlPickQ(name),9000))
     .then(d=>{ if(d&&!d.error&&d.image&&rlIsAnim(d.image)){ exMediaSet(name,{xid:d.id||null,xname:d.name||null,video:null,anim:d.image,image:d.image,target:d.target||[],secondary:d.secondary||[]}); const e=exById(trFocus); if(e&&rlKey(e.name)===k) xSesPic(); } })
     .catch(()=>{}).finally(()=>{ setTimeout(()=>{ delete _xspBusy[k]; },60000); }); }
@@ -21416,6 +21464,267 @@ try{ const _gymXA=xaQ; xaQ=function(q,quiet,equip){ const vs=quiet?[]:gymVariant
     Promise.all(qs.slice(0,3).map(w=>xsFetch(rlBase()+'/candidates?name='+encodeURIComponent(w)+(equip?'&equip='+encodeURIComponent(equip):''),9000).then(d=>d&&Array.isArray(d.items)?d.items:[]).catch(()=>null)))
       .then(rs=>{ if(n!==_xaQN) return; if(rs.every(r=>r===null)&&!local.length){ L.innerHTML='<p class="lhhint">Couldn’t load the list right now. Try again later.</p>'; return; } extra=[].concat(...rs.filter(Boolean)); show(true); }); },300); }; }catch(err){}
 /* ==== /X608 ==== */
+/* ==== X609 batch-3.63.3: a lift the demo library doesn't have says so, and one hiccup no longer stops animations for the rest of the session ==== */
+function exGone(st){ return st===404||st===410; }   /* the library answered: it has nothing under that name. Anything else (401, 403, 429, 5xx) is the service having trouble */
+function exDownNow(){ _exDownAt=Date.now(); }
+function exDown(){ return _exDownAt>0 && (Date.now()-_exDownAt)<3e5; } /* a failure pauses demos for 5 minutes, then BioNyx tries again */
+function exNoMatch(d){ const e=d&&d.error; if(!e) return false; const s=String(typeof e==='string'?e:(e.message||e.code||'')).trim().toLowerCase();
+  return !!s && /not ?found|no match|no result|nothing found|404/.test(s); }
+const EX_NOMATCH=new Set();
+function exNmKey(n){ return String(n||'').toLowerCase().trim(); }
+function exNoMatchHit(n){ if(n) EX_NOMATCH.add(exNmKey(n)); }
+function exIsNoMatch(n){ return EX_NOMATCH.has(exNmKey(n)); }
+function exNoMatchClear(n){ EX_NOMATCH.delete(exNmKey(n)); }
+/* re-open the sheet rather than just rewriting it, so an own lift keeps its Edit and Remove buttons. The name is marked first, so this cannot loop */
+function exDetailRepaint(exId){ try{ const sh=document.getElementById('exdetail'); if(sh&&sh.classList.contains('open')) openExDetail(exId); }catch(e){} }
+/* once you pick the right move for a lift, BioNyx looks it up again */
+try{ const _nmRS=rlSet; rlSet=function(){ try{ if(_rlCtx) exNoMatchClear(_rlCtx.name); }catch(e){} return _nmRS.apply(this,arguments); }; }catch(err){}
+/* ==== /X609 ==== */
+/* ==== X610 batch-3.64.0: work out the load from the plates you're putting on, and warm-ups you delete stay deleted ==== */
+/* ---------- 1. a warm-up row you delete stays gone for the rest of today, whichever one you delete ---------- */
+function a3WarmCutMap(){ let m=store.warmCut; if(!m||typeof m!=='object'||m.d!==todayKey()) m=store.warmCut={d:todayKey(),ex:{}}; if(!m.ex||typeof m.ex!=='object') m.ex={}; return m.ex; }
+function a3WarmCutList(exId){ const m=store.warmCut; if(!m||m.d!==todayKey()||!m.ex) return []; const a=m.ex[exId]; return Array.isArray(a)?a:[]; }
+function a3WarmCut(exId){ return a3WarmCutList(exId).length; }
+function a3WarmCutAdd(exId,i){ if(!exId||!(i>=0)) return; const m=a3WarmCutMap(); const a=Array.isArray(m[exId])?m[exId]:[]; if(!a.includes(i)) a.push(i); m[exId]=a.slice(0,8); saveStore(); }
+function a3WarmCutDrop(exId,i){ if(!exId) return; const m=a3WarmCutMap(); const a=(Array.isArray(m[exId])?m[exId]:[]).filter(x=>x!==i); if(a.length) m[exId]=a; else delete m[exId]; saveStore(); }
+try{ const _wcSteps=a3WarmSteps; a3WarmSteps=function(exId,W){ const out=_wcSteps.apply(this,arguments); if(!Array.isArray(out)) return out;
+  const rm=a3WarmCutList(exId); return rm.length?out.filter(s=>!rm.includes(s._i)):out; }; }catch(err){}
+try{ const _wcDel=stDel; stDel=function(b){ let ex=null,warm=false,wi=-1,tbl=null;
+  try{ const row=b&&b.closest&&b.closest('.strow'); if(row){ ex=row.dataset.ex; tbl=row.closest('.settbl'); warm=(row.dataset.type==='warm')&&!row.classList.contains('done'); wi=row.dataset.wi!=null&&row.dataset.wi!==''?+row.dataset.wi:-1; } }catch(e){}
+  const r=_wcDel.apply(this,arguments);
+  try{ if(warm&&ex&&wi>=0){ a3WarmCutAdd(ex,wi);
+      if(tbl&&!tbl.querySelector('.strow[data-type="warm"]:not(.done)')){ const hd=tbl.querySelector('.a3wuh'); if(hd) hd.remove(); }
+      toastUndo('Warm-up set removed','Undo',()=>{ a3WarmCutDrop(ex,wi); try{ renderTraining(); }catch(e){} }); } }catch(e){}
+  return r; }; }catch(err){}
+/* ---------- 2. work out the load: tap the plates you're putting on ---------- */
+const PLC_LB=[45,35,25,10,5,2.5], PLC_KG=[25,20,15,10,5,2.5,1.25];
+function plcPlates(){ return isMetric()?PLC_KG.slice():PLC_LB.slice(); }
+function plcIsBar(exId){ const e=exById(exId)||{}; return /barbell/i.test(e.equip||''); }
+function plcPerSideGuess(exId){ const e=exById(exId)||{}; const q=(e.equip||'').toLowerCase(); return plcIsBar(exId)||/lever|machine|sled|smith|plate/.test(q); }
+function plcBarMap(){ if(!store.plcBar||typeof store.plcBar!=='object') store.plcBar={}; return store.plcBar; }
+function plcBarDefault(exId){ return plcIsBar(exId)?(isMetric()?20:45):0; }
+function plcBar(exId){ const v=plcBarMap()[exId]; return v==null?plcBarDefault(exId):Math.max(0,+v||0); }
+function plcBarSet(exId,v){ plcBarMap()[exId]=Math.max(0,Math.min(isMetric()?150:350,Math.round((+v||0)*100)/100)); saveStore(); }
+let _PLC=null;
+function plcFind(S){ if(!S) return null; if(S.row&&S.row.isConnected&&!S.row.classList.contains('done')) return S.row;
+  const t=document.getElementById('settbl-'+S.exId); if(!t) return null; const warm=S.type==='warm';
+  const same=[...t.querySelectorAll('.strow')].filter(r=>((r.dataset.type||'work')==='warm')===warm);
+  const r=same[S.ix]; if(r&&!r.classList.contains('done')) return r;
+  return same.find(x=>!x.classList.contains('done'))||[...t.querySelectorAll('.strow')].find(x=>!x.classList.contains('done'))||null; }
+function plcNext(exId,row){ if(row&&row.isConnected) return row; const t=document.getElementById('settbl-'+exId); if(!t) return null;
+  return [...t.querySelectorAll('.strow')].find(r=>!r.classList.contains('done'))||null; }
+function plcOpen(exId,row){ const r=plcNext(exId,row); const inp=r?r.querySelector('.st-w'):null;
+  const bar=plcBar(exId), side=plcPerSideGuess(exId);
+  const cur=inp?parseFloat(inp.value||inp.placeholder||'')||0:0;
+  let lab='',type='work',ix=0;
+  try{ if(r){ lab=xseTitleAny(r); type=r.dataset.type||'work'; const t=r.closest('.settbl'); const same=[...t.querySelectorAll('.strow')].filter(x=>((x.dataset.type||'work')==='warm')===(type==='warm')); ix=Math.max(0,same.indexOf(r)); } }catch(e){}
+  _PLC={exId,row:r,type,ix,bar,side,plates:[],rest:0,lab};
+  if(cur>0) plcSeed(cur);
+  xsheet(sheetHd('Work out the load','xsheet')+`<div class="xbody plcb" id="plc-b">${plcBody()}</div>`); }
+/* hold the number you already had, exactly: plates where they fit, the remainder kept as "left over" */
+function plcSeed(total){ const S=_PLC; const extra=total-S.bar; S.plates=[]; S.rest=0;
+  if(extra<=0){ S.rest=Math.round(extra*100)/100; return; }
+  const unit=S.side?extra/2:extra; const P=plcPlates(); let left=unit;
+  P.forEach(p=>{ while(left>=p-1e-6&&S.plates.length<20){ S.plates.push(p); left-=p; } });
+  S.rest=Math.round(left*(S.side?2:1)*100)/100; if(Math.abs(S.rest)<0.005) S.rest=0; }
+function plcSum(){ return (_PLC.plates||[]).reduce((a,b)=>a+b,0); }
+function plcTotal(){ if(!_PLC) return 0; return Math.round((_PLC.bar+(_PLC.rest||0)+plcSum()*(_PLC.side?2:1))*100)/100; }
+function plcBody(){ const U=wUnit(), P=plcPlates(); const tot=plcTotal(); const e=exById(_PLC.exId)||{};
+  const counts=[]; P.forEach(p=>{ const n=(_PLC.plates||[]).filter(x=>x===p).length; if(n) counts.push(n+'×'+fmt(p)); });
+  const rest=_PLC.rest||0; const inc=incFor(_PLC.exId);
+  let sum=counts.length?esc(counts.join('  +  '))+(_PLC.side?' each side':' in total'):'Tap the plates you are putting on';
+  if(rest) sum=(counts.length?sum+' · ':'')+(rest>0?'+'+fmt(rest):'−'+fmt(Math.abs(rest)))+' '+U+' left over';
+  return `<p class="obsub plchd">${esc(e.name||'This lift')}${_PLC.lab?' · fills <b>'+esc(_PLC.lab)+'</b>':''}</p>
+    <div class="plctot"><b id="plc-t">${fmt(tot)}</b><span>${U}</span></div>
+    <div class="plcsum" id="plc-s">${sum}</div>
+    <div class="xstep plcstep"><button onclick="plcStep(-1)" aria-label="Less weight">−</button><span class="plcinc">${fmt(inc)} ${U} steps</span><button onclick="plcStep(1)" aria-label="More weight">+</button></div>
+    <div class="xsec">Add a plate</div>
+    <div class="plcgrid">${P.map(p=>`<button class="plcp" onclick="plcAdd(${p})" aria-label="Add a ${fmt(p)} ${U} plate">${fmt(p)}</button>`).join('')}</div>
+    <div class="plcrow2"><button class="xbtn ghost" onclick="plcBack()" ${(_PLC.plates||[]).length?'':'disabled'}>Take one off</button><button class="xbtn ghost" onclick="plcClear()">Start again</button></div>
+    <div class="xsec">Bar or carriage</div>
+    <div class="xstep plcstep"><button onclick="plcBarStep(-1)" aria-label="Lighter bar">−</button><b id="plc-bar">${fmt(_PLC.bar)} ${U}</b><button onclick="plcBarStep(1)" aria-label="Heavier bar">+</button></div>
+    <div class="plcrow2"><button class="xbtn ghost ${_PLC.side?'on':''}" onclick="plcSide(1)">Each side</button><button class="xbtn ghost ${_PLC.side?'':'on'}" onclick="plcSide(0)">Total</button></div>
+    <button class="v3begin plcuse" onclick="plcUse()">Use ${fmt(tot)} ${U}<span class="arr"><svg class="arrsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z"/></svg></span></button>
+    <p class="a1fine">Counts what you load, so it works for a bar, a machine or a sled. Set the bar or carriage to 0 if the weight is marked on the stack.</p>`; }
+function plcPaint(){ const b=document.getElementById('plc-b'); if(b&&_PLC) b.innerHTML=plcBody(); }
+function plcAdd(p){ if(!_PLC) return; if((_PLC.plates||[]).length<20) _PLC.plates.push(p); plcPaint(); }
+function plcBack(){ if(!_PLC) return; _PLC.plates.pop(); plcPaint(); }
+function plcClear(){ if(!_PLC) return; _PLC.plates=[]; _PLC.rest=0; plcPaint(); }
+function plcSide(v){ if(!_PLC) return; _PLC.side=!!v; plcPaint(); }   /* keeps the plates, changes what they mean */
+function plcBarStep(d){ if(!_PLC) return; const inc=isMetric()?2.5:5; _PLC.bar=Math.max(0,Math.round((_PLC.bar+d*inc)*100)/100); plcBarSet(_PLC.exId,_PLC.bar); plcPaint(); }
+function plcStep(d){ if(!_PLC) return; const inc=incFor(_PLC.exId); plcSeed(Math.max(0,plcTotal()+d*inc)); plcPaint(); }
+function plcUse(){ const S=_PLC; if(!S) return; const t=plcTotal(); closeSheet('xsheet'); _PLC=null;
+  const r=plcFind(S); const inp=r?r.querySelector('.st-w'):null;
+  if(!inp||inp.readOnly){ toast('That set was already logged. Nothing changed.'); return; }
+  inp.value=t?fmt(t):''; try{ stEdit(inp); }catch(e){} try{ sesPaint(); }catch(e){}
+  toast('Set to '+fmt(t)+' '+wUnit()); }
+/* the line under the sets opens it, on any lift */
+function plcLine(exId,iw){ const inner=(plcIsBar(exId)&&iw)?plateChipsHTML(iw):`<span class="stpl-k">${xi('target')}Work out the load</span>`;
+  return `<button class="stplates stcalc" id="stpl-${esc(exId)}" onclick="plcOpen('${esc(exId)}')" aria-label="Work out the load from the plates">${inner}</button>`; }
+/* ==== /X610 ==== */
+/* ==== X611 batch-3.64.1: a lift from your coach's plan finds its own demo, instead of showing only the equipment ==== */
+const XND_FILL=new Set(['standing','seated','sitting','kneeling','lying','bent','over','alternating','alternate','both','your','the','a','an','with','and','on','at','to','for','style','variation','version','grip','position','hold','each','per','bodyweight']);
+/* the muscle a move is named after is often left out of the library's own name */
+const XND_BODY=new Set(['shoulder','chest','back','leg','arm','bicep','tricep','delt','deltoid','glute','hamstring','quad','calf','calve','ab','core','lat','trap','hip','forearm','knee','pec']);
+/* words that change which exercise it is: whatever BioNyx picks has to have these too */
+const XND_KEEP=new Set(['incline','decline','reverse','close','wide','narrow','sumo','deficit','bulgarian','romanian','overhead','front','hack','preacher','spider','concentration','pause','pin','floor','zercher','goblet','split','single','one','pendlay','landmine','rack','behind','underhand','overhand','neutral',
+  'barbell','dumbbell','cable','machine','lever','smith','kettlebell','band','sled','ez','trap','assisted','weighted']);
+/* different words for the same thing: the library says "lever" where a gym says "machine" */
+const XND_SYN={machine:['machine','lever','smith'],lever:['lever','machine'],smith:['smith','machine'],one:['one','single','unilateral'],single:['single','one','unilateral'],unilateral:['unilateral','one','single']};
+function xndSyn(w){ return XND_SYN[w]||[w]; }
+function xndSing(w){ w=String(w||''); if(/ies$/.test(w)&&w.length>4) return w.slice(0,-3)+'y'; if(/ss$/.test(w)) return w; if(/s$/.test(w)&&w.length>3) return w.slice(0,-1); return w; }
+function xndWords(s){ return String(s||'').toLowerCase().replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function xndList(s){ return xndWords(s).split(' ').filter(Boolean).map(xndSing); }
+function xndCore(name){ return xndList(name).filter(w=>!XND_FILL.has(w)); }
+function xndMust(name){ return xndList(name).filter(w=>XND_KEEP.has(w)); }
+/* a few shorter ways to ask for the same move, most specific first */
+function xndQueries(name){ const out=[]; const add=(q,min)=>{ const w=(Array.isArray(q)?q:xndList(q)).join(' '); const n=w?w.split(' ').length:0;
+    if(w&&n>=(min||2)&&!out.includes(w)&&(n>1||w.length>=4)) out.push(w); };
+  const swap=a=>{ if(!a.some(w=>w==='one'||w==='single')) return null; return a.map(w=>w==='one'?'single':(w==='single'?'one':w)); };
+  let sh=name; try{ sh=xShort(name)||name; }catch(e){}
+  add(xndList(sh));
+  const core=xndCore(name); if(core.length>=2) add(core);
+  const sw=swap(core); if(sw) add(sw);
+  const lean=core.filter(w=>!XND_BODY.has(w)); if(lean.length>=2) add(lean);
+  try{ (gymVariants(name)||[]).slice(0,2).forEach(q=>add(q)); }catch(e){}
+  if(lean.length===1) add(lean,1);
+  return out.slice(0,4); }
+/* only accept a move whose own words all come from the lift's name, and which keeps every word that defines it */
+function xndPick(list,q,name){ const own=new Set(); xndList(name).concat(xndList(q)).forEach(w=>xndSyn(w).forEach(s=>own.add(s))); const qs=xndList(q); const must=xndMust(name);
+  const L=(list||[]).filter(x=>x&&x.id&&x.name);
+  const exact=L.find(x=>xndList(x.name).join(' ')===xndList(name).join(' ')); if(exact) return exact;
+  const ok=L.filter(x=>{ const n=xndList(x.name); return (n.length>=2||(n.length===1&&qs.length===1&&n[0]===qs[0]))&&qs.every(t=>n.includes(t))&&n.every(t=>own.has(t))&&must.every(t=>xndSyn(t).some(s=>n.includes(s))); });
+  ok.sort((a,b)=>xndList(b.name).length-xndList(a.name).length||String(a.name).length-String(b.name).length);
+  return ok[0]||null; }
+const _xndGo={}, XND_FAIL=new Set();
+function xndResolve(name,equip){ const k=rlKey(name);
+  if(!name||rlPick(name)||exDown()) return Promise.resolve(false);
+  if(_xndGo[k]) return _xndGo[k];
+  const qs=xndQueries(name); if(!qs.length){ XND_FAIL.add(k); return Promise.resolve(false); }
+  const end=Date.now()+9000; let i=0, clean=true;
+  const step=()=>{ if(i>=qs.length) return false; if(Date.now()>end){ clean=false; return false; } const q=qs[i++];
+    return xsFetch(rlBase()+'/candidates?name='+encodeURIComponent(q)+(equip?'&equip='+encodeURIComponent(equip):''),4000)
+      .then(d=>{ const hit=xndPick(d&&d.items,q,name); if(!hit) return step();
+        try{ rlPicks()[k]=String(hit.id); const c=exMediaCache(); if(c[k]) delete c[k]; exNoMatchClear(name); saveStore(); }catch(e){}
+        return true; })
+      .catch(()=>{ clean=false; try{ exDownNow(); }catch(e){} return false; });   /* the library is not answering: stop asking, and try again later */
+  };
+  const p=Promise.resolve().then(step).catch(()=>{ clean=false; return false; }).then(ok=>{ if(!ok&&clean) XND_FAIL.add(k); return ok; }).finally(()=>{ delete _xndGo[k]; });
+  _xndGo[k]=p; return p; }
+function xndNeeds(name){ const k=rlKey(name); return !!name&&!rlPick(name)&&!XA_NAME[k]&&!(k in xaStore())&&!XND_FAIL.has(k)&&!exDown(); }
+/* the little picture on the live set card */
+try{ const _xndSPF=xSesPicFetch; xSesPicFetch=function(name,equip){ const t=this,a=arguments;
+  if(xndNeeds(name)&&!_xndGo[rlKey(name)]){ xndResolve(name,equip).then(ok=>{ try{ _xndSPF.apply(t,a); if(ok) xSesPic(); }catch(e){} }); return; }
+  return _xndSPF.apply(t,a); }; }catch(err){}
+/* and the Play demo button, which waits for a lookup already under way */
+try{ const _xndPV=exPlayVideo; exPlayVideo=function(el){ const t=this,a=arguments; const name=el&&el.getAttribute&&el.getAttribute('data-name'); const k=rlKey(name);
+  const going=name&&_xndGo[k];
+  if(!going&&!xndNeeds(name)) return _xndPV.apply(t,a);
+  try{ el.classList.remove('hasvid'); el.innerHTML='<div class="exdemo-note">Looking for this move…</div>'; }catch(e){}
+  const done=()=>{ try{ _xndPV.apply(t,a); }catch(e){} };
+  (going||xndResolve(name,el.getAttribute('data-equip')||'')).then(done,done); }; }catch(err){}
+/* ==== /X611 ==== */
+/* ==== X612 batch-3.64.1: rate the set you just logged right where you logged it ==== */
+function rirRow(){ const tbl=document.querySelector('.v3ses .settbl'); if(!tbl||!trFocus) return null;
+  const l=lastSetToday(trFocus); if(!l||!l.id) return null;
+  const row=[...tbl.querySelectorAll('.strow')].find(r=>r.dataset.wid===l.id);
+  if(!row||row.dataset.type==='warm') return null; return row; }
+function rirInline(scroll){ try{ const tbl=document.querySelector('.v3ses .settbl'); const card=document.getElementById('sesrir');
+  const old=tbl?tbl.querySelector('.sesrirline'):null; const row=rirRow();
+  if(!row){ if(old) old.remove(); if(card) card.classList.remove('rirhid'); return; }
+  const inner=rirBar(trFocus); if(!inner){ if(old) old.remove(); if(card) card.classList.remove('rirhid'); return; }
+  if(card) card.classList.add('rirhid');          /* one place to rate it, not two */
+  let el;
+  if(old&&old.previousElementSibling===row){ if(old.innerHTML!==inner) old.innerHTML=inner; el=old; }
+  else { if(old) old.remove(); row.insertAdjacentHTML('afterend',`<div class="sesrirline">${inner}</div>`); el=row.nextElementSibling; }
+  /* only bring it into view when you have just logged a set, never on an ordinary redraw */
+  if(scroll&&el){ try{ const r=el.getBoundingClientRect(); const bot=innerHeight-((document.querySelector('nav.tabs')||{}).offsetHeight||80);
+    if(r.bottom>bot-8||r.top<64) el.scrollIntoView({block:'center',behavior:'smooth'}); }catch(e){} }
+ }catch(e){} }
+try{ const _rliP=rirPaint; rirPaint=function(){ const r=_rliP.apply(this,arguments); try{ rirInline(); }catch(e){} return r; }; }catch(err){}
+try{ const _rliR=rateSet; rateSet=function(){ const r=_rliR.apply(this,arguments); try{ rirInline(); }catch(e){} return r; }; }catch(err){}
+try{ const _rliL=stLog; stLog=function(){ const r=_rliL.apply(this,arguments); try{ rirInline(true); }catch(e){} return r; }; }catch(err){}
+try{ const _rliD=stDel; stDel=function(){ const r=_rliD.apply(this,arguments); try{ rirInline(); }catch(e){} return r; }; }catch(err){}
+try{ const _rliRT=renderTraining; renderTraining=function(){ const r=_rliRT.apply(this,arguments); try{ rirInline(); }catch(e){} return r; }; }catch(err){}
+/* ==== /X612 ==== */
+/* ==== X613 batch-3.65.0: give each set its own rest, so a first set can rest 30s and a drop set 45s ==== */
+function srsLabel(row){ try{ return xseTitleAny(row); }catch(e){ return 'this set'; } }
+/* keyed by the kind of set and its place among that kind, so a drop set's rest stays with the drop set */
+function srsKey(row){ try{ const tbl=row.closest('.settbl'); const ty=row.dataset.type||'work';
+  const same=[...tbl.querySelectorAll('.strow')].filter(r=>(r.dataset.type||'work')===ty);
+  const i=same.indexOf(row); if(i<0) return null; return ty+i; }catch(e){ return null; } }
+function srsMap(exId){ exMeta(exId); const m=store.exMeta[exId]=store.exMeta[exId]||{}; if(!m.rests||typeof m.rests!=='object') m.rests={}; return m.rests; }
+function srsGet(exId,row){ if(!row) return null;
+  const own=+(row.dataset.srs||0); if(own>0) return own;      /* this row's own choice, so a delete elsewhere cannot move it */
+  if(row.dataset.srs==='0') return null;
+  const k=srsKey(row); if(!k) return null; const m=(exMeta(exId)||{}).rests; const v=m&&+m[k]; return v>0?v:null; }
+function srsSet(exId,row,sec){ const k=row&&srsKey(row); if(!k) return; const m=srsMap(exId);
+  const v=sec>0?Math.max(5,Math.min(900,Math.round(sec))):0;
+  try{ if(v) row.dataset.srs=String(v); else row.dataset.srs='0'; }catch(e){}
+  if(v) m[k]=v; else delete m[k];
+  if(!Object.keys(m).length) delete store.exMeta[exId].rests; saveStore(); }
+/* when you log a set, its own rest wins over the lift's */
+let _srsNext=null;
+try{ const _srsSR=startRest; startRest=function(sec){ const o=_srsNext; _srsNext=null; return _srsSR.call(this,(o>0?o:sec)); }; }catch(err){}
+try{ const _srsLog=stLog; stLog=function(btn){ try{ const row=btn&&btn.closest&&btn.closest('.strow'); if(row&&!row.dataset.wid) _srsNext=srsGet(row.dataset.ex,row); }catch(e){ _srsNext=null; }
+  try{ return _srsLog.apply(this,arguments); } finally { _srsNext=null; } }; }catch(err){}
+/* set it from the set's ⋮ menu */
+const SRS_CHIPS=[30,45,60,90,120,180];
+let _SRS=null;
+function srsFmt(s){ return s>=60?(s%60?Math.floor(s/60)+'m '+(s%60)+'s':Math.floor(s/60)+' min'):s+'s'; }
+function srsOpen(exId,row){ if(!row||!row.isConnected) return; const k=srsKey(row); if(!k) return;
+  const cur=srsGet(exId,row); let fb=0; try{ fb=exRestSec(exId)||xRxRest(exId,row.dataset.type||'work')||restFor(row.dataset.type||'work',T.goals[store.program.goal])||90; }catch(e){ fb=90; }
+  _SRS={exId,row,k,sec:cur||fb,set:!!cur,fb,lab:srsLabel(row)};
+  xsheet(sheetHd('Rest after '+_SRS.lab.toLowerCase(),'xsheet')+`<div class="xbody srsb" id="srs-b">${srsBody()}</div>`); }
+function srsBody(){ const S=_SRS;
+  return `<p class="obsub">${esc((exById(S.exId)||{}).name||'This lift')}. BioNyx starts this countdown when you log ${esc(S.lab.toLowerCase())}.</p>
+    <div class="srstot"><b id="srs-t">${srsFmt(S.sec)}</b></div>
+    <div class="xstep srsstep"><button onclick="srsStep(-15)" aria-label="Fifteen seconds less">−</button><span class="srsinc">15 second steps</span><button onclick="srsStep(15)" aria-label="Fifteen seconds more">+</button></div>
+    <div class="xsec">Quick picks</div>
+    <div class="srsgrid">${SRS_CHIPS.map(s=>`<button class="srsc ${S.sec===s?'on':''}" onclick="srsPick(${s})">${srsFmt(s)}</button>`).join('')}</div>
+    <button class="v3begin srsuse" onclick="srsSave()">Rest ${srsFmt(S.sec)} after this set<span class="arr"><svg class="arrsvg" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.6 5.5v13l10.6-6.5z"/></svg></span></button>
+    <button class="xbtn ghost wide srsclr" onclick="srsClear()">${S.set?'Use the lift’s usual rest ('+esc(srsFmt(S.fb))+')':'Following the lift’s usual rest ('+esc(srsFmt(S.fb))+')'}</button>
+    <p class="a1fine">Only this set changes. Every other set keeps the lift’s rest, which you set under the lift’s name.</p>`; }
+function srsPaint(){ const b=document.getElementById('srs-b'); if(b&&_SRS) b.innerHTML=srsBody(); }
+function srsStep(d){ if(!_SRS) return; _SRS.sec=Math.max(5,Math.min(900,_SRS.sec+d)); srsPaint(); }
+function srsPick(s){ if(!_SRS) return; _SRS.sec=s; srsPaint(); }
+function srsSave(){ const S=_SRS; _SRS=null; closeSheet('xsheet'); if(!S) return; srsSet(S.exId,S.row,S.sec);
+  toast(S.lab+': rest '+srsFmt(S.sec)); }   /* no redraw: your rows, drop sets included, stay as they are */
+function srsClear(){ const S=_SRS; _SRS=null; closeSheet('xsheet'); if(!S) return; if(!S.set) return;
+  srsSet(S.exId,S.row,0); toast(S.lab+': back to the lift’s rest'); }
+function srsSub(row){ try{ const v=srsGet(row.dataset.ex,row); return v?srsFmt(v)+' for this set':'Its own countdown, just for this set'; }catch(e){ return ''; } }
+/* change a set's kind and its rest moves with it, instead of staying filed under the old kind */
+try{ const _srsXst=xstSet; xstSet=function(btn){ let row=null,ex=null,old=null,sec=null;
+  try{ row=btn&&btn.closest&&btn.closest('.strow'); if(row){ ex=row.dataset.ex; old=srsKey(row); sec=srsGet(ex,row); } }catch(e){}
+  const r=_srsXst.apply(this,arguments);
+  try{ if(row&&ex&&sec>0){ const m=srsMap(ex); if(old) delete m[old]; delete row.dataset.srs; srsSet(ex,row,sec); } }catch(e){}
+  return r; }; }catch(err){}
+/* a coach program being undone must not take your rests with it */
+try{ const _srsCU=cpUndo; cpUndo=function(){ let keep={}; try{ Object.keys(store.exMeta||{}).forEach(id=>{ const r=store.exMeta[id]&&store.exMeta[id].rests; if(r&&Object.keys(r).length) keep[id]=JSON.parse(JSON.stringify(r)); }); }catch(e){}
+  const r=_srsCU.apply(this,arguments);
+  try{ Object.keys(keep).forEach(id=>{ store.exMeta[id]=store.exMeta[id]||{}; if(!store.exMeta[id].rests) store.exMeta[id].rests=keep[id]; }); saveStore(); }catch(e){}
+  return r; }; }catch(err){}
+/* ==== /X613 ==== */
+/* ==== X614 batch-3.65.1: when the keyboard is up, a sheet fits the part of the screen you can still see ==== */
+let _kbT=0;
+function kbVV(){ try{ const vv=window.visualViewport; if(!vv) return null;
+  if(Math.abs((vv.scale==null?1:vv.scale)-1)>0.01) return null;        /* pinched in to read: leave everything alone */
+  const h=Math.round(vv.height), t=Math.round(vv.offsetTop||0);
+  const gap=Math.round((window.innerHeight||0)-h-t);
+  return gap>80?{h,t,gap}:null; }catch(e){ return null; } }
+function kbFit(){ try{ const v=kbVV(); const r=document.documentElement; const sig=v?(v.h+'/'+v.t):'0';
+  if(r.dataset.kb===sig) return; r.dataset.kb=sig;
+  if(v){ r.style.setProperty('--vvh',v.h+'px'); r.style.setProperty('--vvt',v.t+'px'); r.style.setProperty('--kbh',v.gap+'px'); r.classList.add('kbup'); }
+  else { r.style.setProperty('--vvh','0px'); r.style.setProperty('--vvt','0px'); r.style.setProperty('--kbh','0px'); r.classList.remove('kbup'); }
+  if(v){ const el=document.activeElement; if(el&&/^(INPUT|TEXTAREA)$/.test(el.tagName)&&el.closest('.overlay.open')){
+    setTimeout(()=>{ try{ const b=el.getBoundingClientRect(); if(b.top<v.t+56||b.bottom>v.t+v.h-8) el.scrollIntoView({block:'center'}); }catch(e){} },60); } }
+ }catch(e){} }
+function kbSoon(){ clearTimeout(_kbT); _kbT=setTimeout(kbFit,80); }
+try{ const vv=window.visualViewport; if(vv){ vv.addEventListener('resize',kbFit); vv.addEventListener('scroll',kbSoon); }
+  window.addEventListener('resize',kbSoon); window.addEventListener('orientationchange',kbSoon);
+  document.addEventListener('focusin',kbSoon,true); document.addEventListener('focusout',()=>{ clearTimeout(_kbT); _kbT=setTimeout(kbFit,220); },true);
+  kbFit(); }catch(err){}
+/* ==== /X614 ==== */
 /* ---------- init ---------- */
 /* optional service worker for durable offline shell caching (no-op if sw.js isn't deployed) */
 if('serviceWorker' in navigator && location.protocol.startsWith('http')){ window.addEventListener('load',()=>{ navigator.serviceWorker.register('sw.js').catch(()=>{}); }); }
